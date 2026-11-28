@@ -1791,7 +1791,7 @@
       // the care loop by a clear gutter and wide enough to contain the
       // full P node rectangles.
       var prevHullActive = groupIsActive('pg_prevention');
-      hullPath('M 950 195 Q 1170 195 1170 360 Q 1170 525 960 555 Q 870 540 895 480',
+      hullPath('M 960 172 Q 1176 172 1176 360 Q 1176 540 972 560 Q 880 545 905 488',
         'group-hull is-prev' + (prevHullActive ? ' is-active' : ' is-dim'));
       // VBC bridge hull — left rail, flush-left so V1 doesn't crowd Triage.
       // Hull is wider at the bottom because V3..V5 cascade rightward.
@@ -1806,23 +1806,48 @@
         .textContent = '① CLINICAL CARE LOOP · C1–C8 — patient workflow, clockwise';
       svgEl('text', { class: 'loop-label fin',  x: 620, y: 622, 'text-anchor': 'middle' })
         .textContent = '② FINANCIAL / REIMBURSEMENT LOOP · F1–F8 — counterclockwise';
-      svgEl('text', { class: 'loop-label prev', x: 1115, y: 170, 'text-anchor': 'end' })
+      svgEl('text', { class: 'loop-label prev', x: 1168, y: 132, 'text-anchor': 'end' })
         .textContent = '③ PREVENTION / MONITORING · P1–P5';
-      svgEl('text', { class: 'loop-label prev sub', x: 1115, y: 183, 'text-anchor': 'end' })
+      svgEl('text', { class: 'loop-label prev sub', x: 1168, y: 147, 'text-anchor': 'end' })
         .textContent = 'feeds C2 triage · receives C8 discharge';
-      svgEl('text', { class: 'loop-label vbc',  x: 115, y: 170, 'text-anchor': 'middle' })
+      svgEl('text', { class: 'loop-label vbc',  x: 115, y: 146, 'text-anchor': 'middle' })
         .textContent = '④ VBC / RISK BRIDGE · V1–V5';
-      svgEl('text', { class: 'loop-label vbc sub', x: 115, y: 183, 'text-anchor': 'middle' })
+      svgEl('text', { class: 'loop-label vbc sub', x: 115, y: 161, 'text-anchor': 'middle' })
         .textContent = 'funds prevention via V5 → C8';
 
-      // Center patient card
-      var cardX = 510, cardY = 245, cardW = 220, cardH = 115;
-      var cg = svgEl('g', { class: 'patient-center', transform: 'translate(' + (cardX + cardW/2) + ',' + (cardY + cardH/2) + ')' });
-      svgEl('rect', { x: -cardW/2, y: -cardH/2, width: cardW, height: cardH, rx: 14, fill: 'rgba(0,0,0,0.55)', stroke: stateInfo ? stateInfo.color : '#4BB5AB', 'stroke-width': 2 }, cg);
-      svgEl('text', { class: 'patient-label', x: 0, y: -34, 'text-anchor': 'middle' }, cg).textContent = 'Patient state';
-      svgEl('text', { class: 'patient-state', x: 0, y: -10, 'text-anchor': 'middle', fill: stateInfo ? stateInfo.color : '#4BB5AB' }, cg).textContent = stateInfo ? stateInfo.label : '';
-      svgEl('text', { class: 'patient-prompt', x: 0, y: 14, 'text-anchor': 'middle' }, cg).textContent = stateInfo ? stateInfo.prompt : '';
-      svgEl('text', { class: 'patient-scenario', x: 0, y: 38, 'text-anchor': 'middle' }, cg).textContent = scenario.scenario || '';
+      // Center patient card: text is wrapped to the card width and the card grows to fit it,
+      // centred where the two loops meet.
+      var cardW = 220, cardX = 510, padX = 16;
+      var cg = svgEl('g', { class: 'patient-center' });
+      var cardRect = svgEl('rect', { x: cardX, y: 0, width: cardW, height: 10, rx: 0, stroke: stateInfo ? stateInfo.color : '#4BB5AB', 'stroke-width': 2 }, cg);
+      function wrapText(cls, text, lineH, startY) {
+        var t = svgEl('text', { class: cls, x: cardX + cardW / 2, y: startY, 'text-anchor': 'middle' }, cg);
+        var words = String(text || '').split(/\s+/).filter(Boolean), line = [], n = 0;
+        function tspan(str) {
+          var ts = svgEl('tspan', { x: cardX + cardW / 2, dy: n === 0 ? 0 : lineH }, t);
+          ts.textContent = str; n++; return ts;
+        }
+        var cur = tspan('');
+        words.forEach(function (w) {
+          line.push(w); cur.textContent = line.join(' ');
+          if (cur.getComputedTextLength() > cardW - padX * 2 && line.length > 1) {
+            line.pop(); cur.textContent = line.join(' ');
+            line = [w]; cur = tspan(w);
+          }
+        });
+        return n;
+      }
+      var y0 = 0;
+      svgEl('text', { class: 'patient-label', x: cardX + cardW / 2, y: y0 + 30, 'text-anchor': 'middle' }, cg).textContent = 'Patient state';
+      svgEl('text', { class: 'patient-state', x: cardX + cardW / 2, y: y0 + 58, 'text-anchor': 'middle', fill: stateInfo ? stateInfo.color : '#4BB5AB' }, cg).textContent = stateInfo ? stateInfo.label : '';
+      var promptLines = wrapText('patient-prompt', stateInfo ? stateInfo.prompt : '', 17, y0 + 84);
+      var scenY = y0 + 84 + (promptLines - 1) * 17 + 26;
+      svgEl('line', { class: 'patient-rule', x1: cardX + padX, x2: cardX + cardW - padX, y1: scenY - 15, y2: scenY - 15 }, cg);
+      var scenLines = wrapText('patient-scenario', scenario.scenario || '', 16, scenY);
+      var cardH = scenY + (scenLines - 1) * 16 + 18 - y0;
+      var cardY = 302 - cardH / 2;
+      cardRect.setAttribute('y', 0); cardRect.setAttribute('height', cardH);
+      cg.setAttribute('transform', 'translate(0,' + cardY + ')');
 
       // Loop arc geometry (used only for routing — no dashed guide ellipses)
       var careCx = 620, careCy = 245, careRx = 360, careRy = 175;
@@ -1861,68 +1886,36 @@
       for (var j = 0; j < DATA.preventionOrbit.length - 1; j++) {
         preventionEdge(DATA.preventionOrbit[j], DATA.preventionOrbit[j + 1]);
       }
-      // Close the prevention loop: P5 → P1 (when both active)
+      // Close the prevention loop: P5 → P1 (when both active), as a return rail along the right edge of
+      // the orbit, clear of the P nodes and of the care loop.
       if (prevActive.P5 && prevActive.P1) {
         var p5 = DATA.preventionOrbit[4], p1 = DATA.preventionOrbit[0];
         svgEl('path', { class: 'prev-link is-active',
-          d: 'M ' + (p5.x - 70) + ' ' + p5.y + ' C ' + 905 + ' ' + 420 + ' ' + 940 + ' ' + 230 + ' ' + (p1.x - 70) + ' ' + p1.y,
+          d: 'M ' + (p5.x + 78) + ' ' + p5.y + ' L 1150 ' + p5.y + ' Q 1172 ' + p5.y + ' 1172 ' + (p5.y - 22) +
+             ' L 1172 ' + (p1.y + 22) + ' Q 1172 ' + p1.y + ' 1150 ' + p1.y + ' L ' + (p1.x + 78) + ' ' + p1.y,
           fill: 'none', stroke: 'rgba(224,122,95,0.55)', 'stroke-width': 1.4, 'marker-end': 'url(#hcl-arrow-prev)', 'stroke-dasharray': '4 4' }, preG);
       }
 
-      // Cross-track bridge edges (data-driven). These remove the
-      // "prevention orbits in space" impression by tying prevention to
-      // Signal/Triage and to Monitor/Discharge.
+      // Cross-track bridges: C8 discharge feeds the prevention orbit. Routed by hand through the gap
+      // between C7 and F7 and the gutter left of the orbit, so no line runs under another node.
       var bridgeG = svgEl('g', { class: 'loop-bridges' });
-      function findAnyStep(id) {
-        return DATA.careLoop.concat(DATA.financialLoop, DATA.preventionOrbit, DATA.vbcBridge)
-          .find(function (s) { return s.id === id; });
-      }
-      function isStepActive(id) {
-        return !!(careActive[id] || finActive[id] || prevActive[id] || vbcActive[id]);
-      }
-      // Route bridge edges so the control point bows away from the
-      // patient card and the loop nodes. Label sits offset from the
-      // control point along the perpendicular so it never overlaps
-      // either the edge or the node text.
-      var patientCx = cardX + cardW / 2, patientCy = cardY + cardH / 2;
+      var BRIDGE_ROUTES = {
+        'C8>P1': 'M 861 386 C 950 330, 1000 330, 998 220',
+        'C8>P2': 'M 861 400 C 920 330, 965 320, 1006 296'
+      };
       (DATA.loopBridgeEdges || []).forEach(function (e) {
-        if (!isStepActive(e.from) || !isStepActive(e.to)) return;
-        var a = findAnyStep(e.from), b = findAnyStep(e.to);
-        if (!a || !b) return;
-        var stroke = e.kind === 'bridge' ? 'rgba(140,192,238,0.65)' : 'rgba(224,122,95,0.55)';
-        var marker = e.kind === 'bridge' ? 'url(#hcl-arrow-bridge)' : 'url(#hcl-arrow-prev)';
-        var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-        var ax = mx - patientCx, ay = my - patientCy;
-        var alen = Math.hypot(ax, ay) || 1;
-        // Push control point outward from patient card center.
-        var bow = 38;
-        var cx = mx + (ax / alen) * bow;
-        var cy = my + (ay / alen) * bow;
-        // Trim endpoints to the node rims so arrowheads do not collide
-        // with the node rectangles.
-        function trim(p, tx, ty, r) {
-          var vx = tx - p.x, vy = ty - p.y;
-          var l = Math.hypot(vx, vy) || 1;
-          return { x: p.x + (vx / l) * r, y: p.y + (vy / l) * r };
-        }
-        var startR = 28, endR = 28;
-        var s = trim(a, cx, cy, startR);
-        var t = trim(b, cx, cy, endR);
-        svgEl('path', {
-          class: 'loop-bridge-edge is-' + e.kind,
-          d: 'M ' + s.x + ' ' + s.y + ' Q ' + cx + ' ' + cy + ' ' + t.x + ' ' + t.y,
-          fill: 'none', stroke: stroke, 'stroke-width': 1.4,
-          'stroke-dasharray': '5 4', 'marker-end': marker
-        }, bridgeG);
-        // Place the label outside the control point, perpendicular to
-        // the chord, so it doesn't sit on top of the curve.
-        var lx = cx + (ax / alen) * 8;
-        var ly = cy + (ay / alen) * 8 - 4;
-        svgEl('text', {
-          class: 'bridge-label', x: lx, y: ly, 'text-anchor': 'middle',
-          fill: e.kind === 'bridge' ? 'rgba(140,192,238,0.85)' : 'rgba(224,122,95,0.85)'
-        }, bridgeG).textContent = e.label;
+        var d = BRIDGE_ROUTES[e.from + '>' + e.to];
+        if (!d) return;
+        var on = (careActive[e.from] || prevActive[e.from]) && (careActive[e.to] || prevActive[e.to]);
+        if (!on) return;
+        var path = svgEl('path', { class: 'loop-bridge-edge is-' + e.kind, d: d, fill: 'none',
+          stroke: 'rgba(224,122,95,0.75)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4', 'marker-end': 'url(#hcl-arrow-prev)' }, bridgeG);
+        svgEl('title', {}, path).textContent = e.label;
       });
+
+      // The patient card paints above loop arrows that skip across the middle (for example F1 → F8),
+      // so a line never runs through its text; step nodes still paint above everything.
+      loopSvgEl.appendChild(cg);
 
       // ----- Step / rail nodes — drawn LAST among the upper-zone layers
       // so every loop node paints on top of edges, hulls, and decorative
@@ -2065,7 +2058,7 @@
       }, parent);
       svgEl('rect', { class: 'bg', width: w, height: h, rx: 8 }, g);
       svgEl('text', { class: 'num', x: 12, y: h / 2 + 4 }, g).textContent = s.id;
-      svgEl('text', { class: 'lbl', x: 30, y: h / 2 + 4 }, g).textContent = s.label;
+      svgEl('text', { class: 'lbl', x: 35, y: h / 2 + 4 }, g).textContent = s.label;
       // Tooltip + click
       g.addEventListener('mouseenter', function (ev) { showTip(tipText(s.id + ' · ' + s.label, s.description || ''), ev.clientX, ev.clientY); });
       g.addEventListener('mouseleave', hideTip);
@@ -2075,7 +2068,7 @@
 
     function drawRailNode(s, kind, isActive, parent) {
       var classes = 'rail-step is-' + kind + (isActive ? ' is-active' : ' is-dim');
-      var w = 168, h = 32;
+      var w = kind === 'prev' ? 152 : 168, h = 32;
       var g = svgEl('g', {
         class: classes,
         transform: 'translate(' + (s.x - w / 2) + ',' + (s.y - h / 2) + ')',
@@ -2083,8 +2076,8 @@
         'data-id': s.id, 'data-kind': kind
       }, parent);
       svgEl('rect', { class: 'bg', width: w, height: h, rx: 8 }, g);
-      svgEl('text', { class: 'num', x: 10, y: h / 2 + 4 }, g).textContent = s.id;
-      svgEl('text', { class: 'lbl', x: 30, y: h / 2 + 4 }, g).textContent = s.label;
+      svgEl('text', { class: 'num', x: 12, y: h / 2 + 4 }, g).textContent = s.id;
+      svgEl('text', { class: 'lbl', x: 35, y: h / 2 + 4 }, g).textContent = s.label;
       g.addEventListener('mouseenter', function (ev) { showTip(tipText(s.id + ' · ' + s.label, s.description || ''), ev.clientX, ev.clientY); });
       g.addEventListener('mouseleave', hideTip);
       g.addEventListener('click', function (ev) { ev.stopPropagation(); selectStep(s.id); });

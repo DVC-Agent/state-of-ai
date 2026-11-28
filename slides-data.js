@@ -32,8 +32,8 @@
       "badge": "LAYER 2",
       "title": "SILICON",
       "accent": "#E8837C",
-      "revenue2026": "$96.2B",
-      "revenueLabel": "NVIDIA Q2 FY2027 revenue",
+      "revenue2026": "$115.8B",
+      "revenueLabel": "NVIDIA Q3 FY2027 revenue",
       "marginRange": "Product mix, scarcity and development cost",
       "growth": "Supply economics"
     },
@@ -88,7 +88,7 @@
   "labLeadership": {
     "anthropic": {
       "runRate": "$16.8B reported Q3 revenue",
-      "enterprise": "43.8% of Ramp businesses pay Anthropic"
+      "enterprise": "44.8% of Ramp businesses pay Anthropic"
     },
     "openai": {
       "runRate": "Nearly $50B annualized September revenue",
@@ -106,7 +106,7 @@
     ],
     "efficientFrontier": [
       {
-        "model": "GPT-6.1 Sol / Claude Sonnet 5.5",
+        "model": "GPT-6.2 Sol / Claude Sonnet 5.5",
         "price": "$2/$10",
         "note": "Standard API input/output"
       },
@@ -192,7 +192,7 @@
     "openai": {
       "product": "OpenAI full-duplex voice",
       "date": "2026 product release",
-      "capability": "Simultaneous listening and speaking; exact SKU names/date removed after source audit."
+      "capability": "Simultaneous listening and speaking."
     },
     "dvcExposure": [
       "FleetWorks",

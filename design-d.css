@@ -531,6 +531,8 @@ html.design-d .d-method .visual-tools { max-width: none; margin: 0; padding: 4px
 html.design-d .d-method .visual-tools button, html.design-d .d-method .visual-tools a { font-size: 13px !important; min-height: 28px; }
 
 /* ---------- Subscribe blocks and inline Apply bars (Nov 25) ---------- */
+/* Follow the Money layer headers: one figure and one caption. The caveat lives in the figure's hover text. */
+html.design-d .mf-layer-header .mf-ai-tax, html.design-d .mf-layer-header .mf-capex-ratio { display: none !important; }
 /* The base .section rule makes every section a full viewport tall and centres its content; a CTA strip must hug its content. */
 html.design-d .d-cta-section { min-height: 0 !important; padding: 48px 0 !important; background: transparent !important; }
 html.design-d .d-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -580,3 +582,53 @@ html.design-d .d-subscribe, html.design-d .d-apply-inline { box-sizing: border-b
 @media (max-width: 760px) {
   html.design-d .d-cta-section > .container { padding-left: 16px !important; padding-right: 16px !important; }
 }
+
+/* Healthcare patient-event map on paper: white canvas, outlined steps, tinted active steps, and a paper
+   halo behind every label so a line never cuts through text. */
+html.design-d .hc-loop, html.design-d .hc-loop-diagram, html.design-d .hc-state-selector { background: #fff !important; }
+html.design-d .hc-loop-diagram { border: 1px solid var(--d-line) !important; }
+html.design-d .hc-loop-svg .loop-step .bg, html.design-d .hc-loop-svg .rail-step .bg {
+  fill: #fff !important; stroke: rgba(29, 37, 62, .18) !important; stroke-width: 1 !important; opacity: 1 !important; rx: 0;
+}
+html.design-d .hc-loop-svg .loop-step .lbl, html.design-d .hc-loop-svg .rail-step .lbl { fill: var(--d-navy) !important; font-weight: 500 !important; opacity: 1 !important; }
+html.design-d .hc-loop-svg .loop-step .num, html.design-d .hc-loop-svg .rail-step .num { opacity: 1 !important; }
+html.design-d .hc-loop-svg .is-dim .num, html.design-d .hc-loop-svg .is-dim .lbl { fill: rgba(29, 37, 62, .4) !important; }
+html.design-d .hc-loop-svg .loop-step.is-active.is-care .bg { fill: rgba(75, 181, 171, .14) !important; stroke: #4BB5AB !important; stroke-width: 1.5 !important; }
+html.design-d .hc-loop-svg .loop-step.is-active.is-care .num { fill: #2B8C83 !important; }
+html.design-d .hc-loop-svg .loop-step.is-active.is-fin .bg { fill: rgba(255, 215, 32, .24) !important; stroke: #D9B300 !important; stroke-width: 1.5 !important; }
+html.design-d .hc-loop-svg .loop-step.is-active.is-fin .num { fill: #8A6E00 !important; }
+html.design-d .hc-loop-svg .rail-step.is-active.is-prev .bg { fill: rgba(244, 182, 169, .3) !important; stroke: #E07A5F !important; stroke-width: 1.5 !important; }
+html.design-d .hc-loop-svg .rail-step.is-active.is-prev .num { fill: #C0523A !important; }
+html.design-d .hc-loop-svg .rail-step.is-active.is-vbc .bg { fill: rgba(140, 192, 238, .22) !important; stroke: #2080D6 !important; stroke-width: 1.5 !important; }
+html.design-d .hc-loop-svg .rail-step.is-active.is-vbc .num { fill: #2080D6 !important; }
+html.design-d .hc-loop-svg .is-focus .bg { stroke: var(--d-navy) !important; stroke-width: 2.5 !important; }
+html.design-d .hc-loop-svg .loop-label, html.design-d .hc-loop-svg .rail-title {
+  font-size: 11px !important; font-weight: 700 !important; letter-spacing: .08em !important;
+  paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round;
+}
+html.design-d .hc-loop-svg .loop-label.care { fill: #2B8C83 !important; }
+html.design-d .hc-loop-svg .loop-label.fin { fill: #8A6E00 !important; }
+html.design-d .hc-loop-svg .loop-label.prev { fill: #C0523A !important; }
+html.design-d .hc-loop-svg .loop-label.vbc { fill: #2080D6 !important; }
+html.design-d .hc-loop-svg .loop-label.sub { font-weight: 400 !important; letter-spacing: 0 !important; text-transform: none !important; fill: var(--d-text2) !important; }
+html.design-d .hc-loop-svg .rail-title { fill: var(--d-navy) !important; }
+html.design-d .hc-loop-svg .group-hull { stroke: rgba(29, 37, 62, .1) !important; }
+html.design-d .hc-loop-svg .loop-arrow.is-fin { stroke: #D9B300 !important; }
+html.design-d .hc-loop-svg #hcl-arrow-fin path { fill: #D9B300 !important; }
+html.design-d .hc-loop-svg .patient-center rect { fill: #fff !important; }
+html.design-d .hc-loop-svg .patient-label { font-size: 11px !important; fill: var(--d-text2) !important; letter-spacing: .1em !important; }
+html.design-d .hc-loop-svg .patient-state { font-size: 22px !important; font-weight: 600 !important; fill: var(--d-navy) !important; }
+html.design-d .hc-loop-svg .patient-prompt { font-size: 13px !important; fill: var(--d-navy) !important; }
+html.design-d .hc-loop-svg .patient-scenario { font-size: 12px !important; font-style: normal !important; fill: var(--d-text2) !important; }
+html.design-d .hc-loop-svg .patient-rule { stroke: var(--d-line); stroke-width: 1; }
+
+/* Services block and healthcare opener: text follows the report's left edge; sources sit small at the bottom right. */
+html.design-d .aa-footer { text-align: left !important; max-width: 760px !important; margin: 32px 0 0 !important; }
+html.design-d .aa-footer-note { margin-top: 8px !important; font-size: 14px !important; line-height: 20px !important; }
+html.design-d #seq-matrix-block .seq-matrix-intro { text-align: left !important; max-width: 760px; }
+html.design-d #seq-matrix-mount > p { max-width: 760px !important; margin: 16px 0 0 !important; text-align: left !important; font-size: 14px !important; line-height: 20px !important; }
+html.design-d #seq-matrix-mount > p ~ p {
+  display: block !important; max-width: 560px !important; margin: 12px 0 0 auto !important; text-align: right !important;
+  font-size: 12px !important; line-height: 16px !important; color: var(--d-text2) !important;
+}
+html.design-d .hc-hero { margin-left: 0 !important; max-width: 760px !important; }

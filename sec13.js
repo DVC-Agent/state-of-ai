@@ -54,7 +54,7 @@
     {n:"Lovi",d:"AI-driven skincare app",c:"health",g:"health-biotech",f:false},
     {n:"Doctronic",d:"AI medical consultation",c:"health",g:"health-biotech",f:true},
     {n:"FitWise",d:"3D pose estimation for fitness",c:"health",g:"health-biotech",f:false},
-    {n:"Kerna Laboratorie",d:"ML for genetic medicines",c:"health",g:"health-biotech",f:false},
+    {n:"Kerna Laboratories",d:"ML for genetic medicines",c:"health",g:"health-biotech",f:false},
     {n:"Hona AI",d:"Health Records AI for clinical notes",c:"health",g:"health-biotech",f:false},
     {n:"Red Sky Health",d:"ML for reducing insurance denials",c:"health",g:"health-biotech",f:false},
     {n:"Curex",d:"AI allergy treatments",c:"health",g:"health-biotech",f:false},
@@ -325,6 +325,8 @@
     cloud.querySelectorAll('.anim-fade').forEach(el => {
       el.classList.add('visible');
     });
+    // Re-rendered cards are new nodes: give them their logos again (logos.js runs once on load).
+    if (window.dvcApplyLogos) window.dvcApplyLogos(cloud);
   }
 
   // Initial render

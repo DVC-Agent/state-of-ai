@@ -2,7 +2,7 @@
 from pathlib import Path
 from collections import Counter
 from bs4 import BeautifulSoup
-import subprocess, json, hashlib
+import subprocess, json, hashlib, re
 
 R=Path(__file__).resolve().parent.parent
 results={}
@@ -11,7 +11,9 @@ for name,cover in [("index.html","#sec-0"),("slides.html","#slide-1")]:
     live=BeautifulSoup((R/name).read_text(),"html.parser")
     ids=lambda soup:{x["id"] for x in soup.select("[id]")}
     assert not ids(base)-ids(live),(name,"Missing original IDs",ids(base)-ids(live))
-    assert str(base.select_one(cover))==str(live.select_one(cover)),(name,"Cover changed")
+    # The slide cover carries the edition month; the cover is otherwise frozen.
+    edition=lambda node: re.sub(r"Scan or visit · [A-Z][a-z]+ 2026","Scan or visit · <edition> 2026",str(node))
+    assert edition(base.select_one(cover))==edition(live.select_one(cover)),(name,"Cover changed")
     duplicate=[k for k,n in Counter(x["id"] for x in live.select("[id]")).items() if n>1]
     assert not duplicate,(name,"Duplicate IDs",duplicate)
     missing=[]

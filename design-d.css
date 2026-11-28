@@ -531,7 +531,8 @@ html.design-d .d-method .visual-tools { max-width: none; margin: 0; padding: 4px
 html.design-d .d-method .visual-tools button, html.design-d .d-method .visual-tools a { font-size: 13px !important; min-height: 28px; }
 
 /* ---------- Subscribe blocks and inline Apply bars (Nov 25) ---------- */
-html.design-d .d-cta-section { padding: 48px 0 !important; background: transparent !important; }
+/* The base .section rule makes every section a full viewport tall and centres its content; a CTA strip must hug its content. */
+html.design-d .d-cta-section { min-height: 0 !important; padding: 48px 0 !important; background: transparent !important; }
 html.design-d .d-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 html.design-d .d-hp-wrap { position: absolute; left: -5000px; }
 html.design-d .d-subscribe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 8px 40px; align-items: center; color: var(--d-navy); }

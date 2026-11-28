@@ -1505,7 +1505,7 @@
     {
       "id": "P1",
       "label": "AI assistant",
-      "x": 1040,
+      "x": 1050,
       "y": 200,
       "description": "Patient-facing AI: asks questions, uploads labs, tracks goals.",
       "ai": [
@@ -1516,7 +1516,7 @@
     {
       "id": "P2",
       "label": "Wearables / home",
-      "x": 1075,
+      "x": 1085,
       "y": 290,
       "description": "Sleep, HRV, CGM, activity, BP, recovery, symptoms.",
       "ai": [
@@ -1527,7 +1527,7 @@
     {
       "id": "P3",
       "label": "Labs / omics",
-      "x": 1075,
+      "x": 1085,
       "y": 365,
       "description": "Rich biological data for risk and personalization.",
       "ai": [
@@ -1538,7 +1538,7 @@
     {
       "id": "P4",
       "label": "Coaching",
-      "x": 1040,
+      "x": 1050,
       "y": 440,
       "description": "Behavior, nutrition, sleep, allergy care, follow-up, adherence.",
       "ai": [
@@ -1548,7 +1548,7 @@
     {
       "id": "P5",
       "label": "Escalate → triage",
-      "x": 970,
+      "x": 980,
       "y": 520,
       "description": "AI routes to licensed clinician or care setting. Feeds the care loop at triage.",
       "ai": [
@@ -5581,7 +5581,7 @@
       "tag": "Measured, not theorized",
       "title": "Same care, higher-severity code, no more denials",
       "stat": "Same care · higher documented severity",
-      "body": "Payers and health-system researchers report that AI-assisted documentation can increase coding intensity and billing units even when the underlying care does not change. We retain the mechanism and remove the exact maternity-code and dollar figures because the underlying payer publication could not be obtained during the Aug 4 audit.",
+      "body": "Payers and health-system researchers report that AI-assisted documentation can increase coding intensity and billing units even when the underlying care does not change.",
       "source_label": "Fortune / TechTarget on BCBS, Blue Health Intelligence, Trilliant and UCSF",
       "source_url": "https://fortune.com/2026/06/12/ai-making-medical-bills-higher/"
     },
@@ -5611,7 +5611,7 @@
       "tag": "Consumer front door",
       "title": "The consumer front door is now a frontier lab",
       "stat": "Health in ChatGPT launched Jul 23 · 40M ask daily",
-      "body": "OpenAI launched \"Health in ChatGPT\" in July 2026. Users can connect Apple Health, supported US hospital medical records, One Medical and Function Health with separate controls for connected data. We retain the product and consent architecture from the first-party release and remove the model-comparison, conversation-share and daily-user figures that could not be independently reproduced during the audit. Consumer AI is now a live healthcare distribution channel.",
+      "body": "OpenAI launched \"Health in ChatGPT\" in July 2026. Users can connect Apple Health, supported US hospital medical records, One Medical and Function Health with separate controls for connected data. Consumer AI is now a live healthcare distribution channel.",
       "source_label": "OpenAI · Reuters (40M/day) · King's College London via The Register",
       "source_url": "https://openai.com/index/health-in-chatgpt/"
     },
@@ -5641,7 +5641,7 @@
       "tag": "Regulatory precision",
       "title": "Designations, not clearances",
       "stat": "Designation is not clearance",
-      "body": "Any copy implying that generative-AI clinical tools are broadly approved is misleading. Breakthrough Device Designation is an expedited review status, not market clearance. The audit could not independently reproduce the absolute count of marketed generative-AI devices or the named designation details, so those figures are not printed.",
+      "body": "Any copy implying that generative-AI clinical tools are broadly approved is misleading. Breakthrough Device Designation is an expedited review status, not market clearance.",
       "source_label": "Aidoc · CRS IF13245 · FDA AI/ML SaMD guidance tracker",
       "source_url": "https://www.everycrsreport.com/reports/IF13245.html"
     },
@@ -5661,7 +5661,7 @@
       "tag": "Independent ROI",
       "title": "What ambient documentation actually saves — the independent band",
       "stat": "Documentation burden falls · time is redirected",
-      "body": "Independent studies generally find lower documentation burden and more clinician attention available for the patient, but the measured effect varies by setting and adoption intensity. The Aug 4 audit could not retrieve the primary publications supporting the exact minute and percentage estimates previously printed, so those values have been removed.",
+      "body": "Independent studies generally find lower documentation burden and more clinician attention available for the patient, but the measured effect varies by setting and adoption intensity.",
       "source_label": "JAMA via Medical Xpress · JMIR AI · JAMIA Open · JMIR Medical Informatics",
       "source_url": "https://jamanetwork.com/journals/jamanetworkopen"
     },
@@ -5681,7 +5681,7 @@
       "tag": "Funding regime",
       "title": "Healthcare AI concentrated rather than broadened",
       "stat": "Fewer deals · larger concentration",
-      "body": "Healthcare AI financing concentrated into fewer, larger rounds during 2026. We remove the exact quarter, deal-count and concentration figures because the underlying PitchBook report could not be accessed during the audit.",
+      "body": "Healthcare AI financing concentrated into fewer, larger rounds during 2026.",
       "source_label": "PitchBook Q2 2026 healthtech · Fierce Healthcare · Becker's",
       "source_url": "https://pitchbook.com/news/reports/q2-2026-healthtech-report-commures-7-billion-raise-headlines-a-slow-quarter"
     },
@@ -5690,8 +5690,8 @@
       "group": "pg_care",
       "tag": "Disclosure",
       "title": "Vendor operating metrics are company-disclosed and unaudited",
-      "stat": "Independent: 3% live agents · −13 to −16 min/day",
-      "body": "The most impressive numbers in healthcare AI are all self-reported and should be read as marketing until audited: one RCM platform claims 85%+ of revenue-cycle work completed with NO human in the loop across ~200M patient encounters a year; one scribe vendor claims 300+ health systems, 100M+ annual clinical conversations and 250M+ patients; one clinical-search product claims 40–65% US physician penetration with NO published methodology defining \"daily use\"; one prior-auth vendor claims ~90% auto-approval; one patient-billing vendor claims 475,000+ resolved inquiries. Contrast with the INDEPENDENT numbers in this section: 3% of health systems with agents in live workflows, 13–16 minutes/day of scribe savings, and 72.6 seconds per ED encounter. Where this report cites a vendor figure, it is labelled.",
+      "stat": "Independent: 3% of health systems with live agents",
+      "body": "The most impressive numbers in healthcare AI are all self-reported and should be read as marketing until audited: one RCM platform claims 85%+ of revenue-cycle work completed with NO human in the loop across ~200M patient encounters a year; one scribe vendor claims 300+ health systems, 100M+ annual clinical conversations and 250M+ patients; one clinical-search product claims 40–65% US physician penetration with NO published methodology defining \"daily use\"; one prior-auth vendor claims ~90% auto-approval; one patient-billing vendor claims 475,000+ resolved inquiries. Contrast with the INDEPENDENT number in this section: 3% of health systems with agents in live workflows. Where this report cites a vendor figure, it is labelled.",
       "source_label": "Composite — see the individual company tiles and the independent ROI callout",
       "source_url": "https://www.mattheneus.com/editorial/pubmed-healthcare-ai-value-claims-2026-07-21"
     }
@@ -5800,7 +5800,7 @@
       "url": "https://www.techtarget.com/revcyclemanagement/news/366644824/Revenue-cycle-AI-IDR-disputes-drive-9-medical-cost-trend"
     },
     {
-      "label": "Peterson-KFF Health System Tracker — proposed 2027 ACA rate filings (median figure not printed — unverified)",
+      "label": "Peterson-KFF Health System Tracker — proposed 2027 ACA rate filings",
       "url": "https://www.healthsystemtracker.org/"
     },
     {

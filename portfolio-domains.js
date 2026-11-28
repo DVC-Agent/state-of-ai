@@ -50,7 +50,7 @@ window.PORTFOLIO_DOMAINS = {
   "Lovi": "lovi.care",
   "Doctronic": "doctronic.ai",
   "FitWise": "thefitwise.com",
-  "Kerna Laboratorie": "kernalabs.ai",
+  "Kerna Laboratories": "kernalabs.ai",
   "Hona AI": "hona.com",
   "Red Sky Health": "redskyhealth.com",
   "Curex": "getcurex.com",

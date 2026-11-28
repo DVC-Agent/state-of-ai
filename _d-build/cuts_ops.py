@@ -416,7 +416,7 @@ replace('Ramp AI Index, Oct 2026 (Sep data)', 'Ramp AI Index, October 2026 data 
 
 
 # Cache version for the D layer files after this round.
-s = s.replace('design-d.css?v=d6', 'design-d.css?v=d13').replace('design-d.js?v=d6', 'design-d.js?v=d7')
+s = s.replace('design-d.css?v=d6', 'design-d.css?v=d14').replace('design-d.js?v=d6', 'design-d.js?v=d7')
 
 
 # ============ Round 2 (Tony, Nov 25 13:43): 1.14, 1.15, 1.16, 1.18, 1.19, 2.9, 2.10, 6.5 ============
@@ -663,7 +663,7 @@ replace('''>Company-disclosed pace, not ARR</div>''', '''>DVC count; a floor, AP
 
 # ============ Application Layer block: 2026 figures from the same DVC count (Tony, Nov 28) ============
 replace('<strong class="tabnum">~$5–8B</strong><span>pure application layer, excluding OpenAI, Anthropic, Suno, Runway and ElevenLabs</span>',
-        '<strong class="tabnum">~$12B</strong><span>pure application layer, excluding OpenAI, Anthropic, Suno, Runway and ElevenLabs</span>',
+        '<strong class="tabnum">~$10B</strong><span>pure application layer: AI-native apps with disclosed revenue, excluding the labs and generative media</span>',
         'App block: pure application layer ~$12B')
 replace('OpenAI targets $70B+ by year-end — ~80% consumer (ChatGPT), ~20% API. API growing fast.',
         'OpenAI targets $70B+ by year-end. About half is consumer (ChatGPT subscriptions and ads) and half enterprise, API included (CFO Sarah Friar, Nov 6 2026).',
@@ -722,7 +722,7 @@ replace('title="Q3 2026 GAAP revenue. From the amended S-1 (Nov 10); GAAP operat
         'title="DVC count, annualized, autumn 2026: the labs’ revenue outside consumer apps. Anthropic consumption revenue $64–67B: its $81B run-rate at Oct 31 less $14–17B of Claude subscriptions (consumption was 79% of nine-month revenue in the amended S-1; gross of cloud-partner sales). OpenAI’s enterprise half, about $25B: API, ChatGPT business plans and Codex (CFO Sarah Friar, Nov 6: half of ~$50B). Consumer subscriptions are counted in Layer 5. A floor: Google, xAI, Mistral, Cohere and open-model hosts do not disclose API revenue.">$89B+</span>',
         'L4 headline value')
 replace('<span class="mf-layer-gm" data-lenses=\'["Anthropic revenue, Q3 2026 GAAP", "Anthropic operating loss, Q3 2026 GAAP", "frontier price per 1M tokens, in / out"]\'>Anthropic revenue, Q3 2026 GAAP</span>',
-        '<span class="mf-layer-gm" data-lenses=\'["lab API and enterprise revenue, 2026", "Anthropic operating loss, Q3 2026 GAAP", "frontier price per 1M tokens, in / out"]\'>lab API and enterprise revenue, 2026</span>\n<span class="mf-capex-ratio tabnum" data-lenses=\'["DVC count; a floor", "One lab, one reported quarter", "List price, not cost per task"]\'>DVC count; a floor</span>',
+        '<span class="mf-layer-gm" data-lenses=\'["lab API and enterprise revenue, 2026", "Anthropic operating loss, Q3 2026 GAAP", "frontier price per 1M tokens, in / out"]\'>lab API and enterprise revenue, 2026</span>',
         'L4 caption + qualifier')
 
 # ============ Layer 2 shows the AI-silicon market, not one company (Tony, Nov 28) ============
@@ -735,8 +735,309 @@ replace('title="Q3 FY2027; reported November 2026. Reported quarterly revenue; d
         'title="DVC count of AI data-centre chip revenue, latest reported quarter × 4: NVIDIA Data Center ~$430B ($107.6B in the quarter to Oct 25, reported Nov 17), Broadcom AI semiconductors ~$67B ($16.7B, quarter to Aug 2; custom XPUs incl. Google TPUs plus AI networking), AMD Instinct GPUs ~$15B (outside estimate; AMD reports only its $8.5B Data Center segment, mostly EPYC CPUs), Marvell data centre ~$9B ($2.17B, quarter to Aug 1). NVIDIA is about 83%. A floor: Broadcom guides $21.7B of AI revenue for the quarter to Nov 1; in-house chips and Chinese accelerators are mostly not counted. HBM memory is inside these figures, not added.">$520B+</span>',
         'L2 headline value')
 replace('<span class="mf-layer-gm" data-lenses=\'["NVIDIA revenue, Q3 FY2027", "NVIDIA gross margin, FY2026", "NVIDIA orders through 2027"]\'>NVIDIA revenue, Q3 FY2027</span>',
-        '<span class="mf-layer-gm" data-lenses=\'["AI-chip revenue run-rate, 2026", "NVIDIA gross margin, FY2026", "NVIDIA orders through 2027"]\'>AI-chip revenue run-rate, 2026</span>\n<span class="mf-capex-ratio tabnum" data-lenses=\'["DVC count; latest quarter × 4", "Market leader, company filing", "Orders, not recognised revenue"]\'>DVC count; latest quarter × 4</span>',
+        '<span class="mf-layer-gm" data-lenses=\'["AI-chip revenue run-rate, 2026", "NVIDIA gross margin, FY2026", "NVIDIA orders through 2027"]\'>AI-chip revenue run-rate, 2026</span>',
         'L2 caption + qualifier')
+
+# sec13.js re-applies company logos after a portfolio filter re-renders the cards.
+replace('sec13.js?v=20261119-visual', 'sec13.js?v=20261128-d', 'sec13 cache version')
+
+# ============ Healthcare: the opening context is shown, not folded (Tony, Nov 28) ============
+replace('<p>Healthcare AI is not one market.</p><details class="copy-detail"><summary>Context and qualifications</summary><p>It enters a <strong class="tabnum">$5.3T</strong>',
+        '<p>Healthcare AI is not one market.</p><p>It enters a <strong class="tabnum">$5.3T</strong>',
+        'Healthcare hero: context unfolded (start)')
+replace('where value can actually be captured.</p></details>\n<p>Follow the money to see where value can be captured.',
+        'where value can actually be captured.</p>\n<p>Follow the money to see where value can be captured.',
+        'Healthcare hero: context unfolded (end)')
+# healthcare.js / healthcare-data.js: patient-event map relaid (card wrap, titles, bridge routes, orbit gutter).
+replace('healthcare.js?v=20261119-visual', 'healthcare.js?v=20261128-d', 'healthcare.js cache version')
+replace('healthcare-data.js?v=20261119-visual', 'healthcare-data.js?v=20261128-d', 'healthcare-data cache version')
+
+# ============ Audit fixes, batch 1 (Tony's picks, Nov 28): A1-A13, B1-B18, B22-B23 ============
+def rep(old, new, label, n=1):
+    global s
+    c = s.count(old)
+    assert c == n, f'{label}: expected {n}, found {c}'
+    s = s.replace(old, new)
+    log.append('replaced: ' + label)
+
+rep('<strong class="tabnum">~$1.1B</strong><span>generative media: Suno, Runway and ElevenLabs</span>',
+    '<strong class="tabnum">~$2.5B</strong><span>generative media: Higgsfield, ElevenLabs, Suno, Runway, HeyGen and Synthesia</span>',
+    'A4 generative media bucket')
+rep('<span class="tabnum">22.5K</span> ★',
+    '<span class="tabnum">26.2K</span> ★',
+    'A5 A2A stars, Oct 16 snapshot')
+rep('12.4K',
+    '16.6K',
+    'A5 AG-UI stars, Oct 16 snapshot', 2)
+rep('Healthcare (~$371B on the CMS insurance and administration line, ~$800–900B of total provider-plus-payer admin drag)',
+    'Healthcare (~$970B of modeled admin cost: $600B on the provider side and $371B in payer operations)',
+    'A12 healthcare admin pool')
+rep('; exact private-company revenue removed pending primary-source confirmation',
+    '',
+    'A13 Suno tooltip leftover')
+rep('1.5 GW active / ~3.7 GW contracted power',
+    '&gt;1.7 GW active / &gt;4.6 GW contracted power',
+    'B1 CoreWeave power')
+rep('~$104B revenue backlog',
+    '~$132.5B revenue backlog',
+    'B1 CoreWeave backlog')
+rep('Source: CoreWeave Q2 2026 results, Aug 11 2026',
+    'Source: CoreWeave Q3 2026 results, Nov 10 2026',
+    'B1 CoreWeave source')
+rep('$582M Q2’26 rev',
+    '$981M Q3’26 rev (~$325M one-off)',
+    'B2 Nebius revenue')
+rep('Source: Nebius Q2 2026 shareholder letter (Aug 12, 2026)',
+    'Source: Nebius Q3 2026 results (Nov 12, 2026)',
+    'B2 Nebius source')
+rep('Google Cloud: <span class="tabnum">$24.8B</span> in Q2 2026, up <span class="tabnum">82%</span> year on year (a ~$99B run rate).',
+    'Google Cloud: <span class="tabnum">$30.7B</span> in Q3 2026, up <span class="tabnum">103%</span> year on year (a ~$123B run rate).',
+    'B3 Google Cloud revenue')
+rep('Alphabet Q2 2026 earnings',
+    'Alphabet Q3 2026 earnings',
+    'B3 Alphabet source')
+rep('<span style="color:#4BB5AB">→ 30.1% (Q4’25)</span>',
+    '<span style="color:#4BB5AB">→ ~36% (Q3’26)</span>',
+    'B4 Google Cloud margin')
+rep('3.60B Family Daily Active People (June 2026)',
+    '3.64B Family Daily Active People (September 2026)',
+    'B5 Meta DAP')
+rep("Amazon's $19.8B/quarter ad business (Q2 2026, +26%)",
+    "Amazon's $19.6B/quarter ad business (Q3 2026, +11%)",
+    'B6 Amazon ads')
+rep('Rufus AI shopping assistant: 250M+ users, 60%+ higher conversion (2025 figures).',
+    'Rufus AI shopping assistant: 300M+ customers used it in 2025, adding about $12B of annualized sales (Amazon, Feb 2026); 60%+ higher conversion.',
+    'B7 Rufus')
+rep('<span class="tabnum" style="color:#FFD720">$5B</span> <span style="color:#6B7280">val (talks)</span>',
+    '<span class="tabnum" style="color:#FFD720">~$8.2B</span> <span style="color:#6B7280">AMD deal (pending)</span>',
+    'B8 World Labs')
+rep('1,000+ enterprise customers at $1M+/yr.',
+    '1,900+ customers spending over $1M a year and ~250 over $10M (S-1, Sep 30).',
+    'B12 Anthropic large customers')
+rep('<span class="ar-task-value tabnum">55% of AI spend</span>',
+    '<span class="ar-task-value tabnum">44% of AI app spend</span>',
+    'B13 coding share')
+rep('<span class="ar-task-evidence">$4B of $7.3B dept. spend — Menlo Ventures</span>',
+    '<span class="ar-task-evidence">$34.0B of $77.3B, Sep 2026 — Menlo Ventures</span>',
+    'B13 coding share source')
+rep('14M+ rides in 2025 · ~500K a week',
+    '15M rides in 2025 · ~500K a week',
+    'B14 Waymo rides (table)')
+rep('Baidu Apollo Go in 28 cities · Pony.ai 1,975 robotaxis (Jun 2026)',
+    'Baidu Apollo Go in 30 cities · Pony.ai 2,768 robotaxis (Sep 2026)',
+    'B15/B16 China row')
+rep('Global footprint of 28 cities;',
+    'Global footprint of 30 cities;',
+    'B15 Baidu cities')
+rep('240M+ fully driverless km.',
+    '390M+ autonomous km (Oct 31, 2026).',
+    'B15 Baidu km')
+rep('Source: Baidu Q2 2026 results',
+    'Source: Baidu Q3 2026 results (Nov 16, 2026)',
+    'B15 Baidu source')
+rep('<span class="pai-av-stat-num">1,975</span>\n<span class="pai-av-stat-label">robotaxis (Jun 2026)</span>',
+    '<span class="pai-av-stat-num">2,768</span>\n<span class="pai-av-stat-label">robotaxis (Sep 2026)</span>',
+    'B16 Pony card')
+rep('Source: Pony.ai Q2 2026 results',
+    'Source: Pony.ai Q3 2026 results (Nov 18, 2026)',
+    'B16 Pony source')
+rep('<span class="pai-av-stat-num">200+</span>\n<span class="pai-av-stat-label">trucks by end 2026</span>',
+    '<span class="pai-av-stat-num">200</span>\n<span class="pai-av-stat-label">trucks by end Feb 2027</span>',
+    'B17 Aurora trucks')
+rep('<span class="pai-av-stat-num">~440K</span>\n<span class="pai-av-stat-label">driverless miles</span>',
+    '<span class="pai-av-stat-num">500K+</span>\n<span class="pai-av-stat-label">commercial driverless miles</span>',
+    'B17 Aurora miles')
+rep('Guides 2026 revenue of $14–16M.',
+    'Expects about $9M of 2026 revenue and more than 1,000 trucks exiting 2027.',
+    'B17 Aurora guide')
+rep('Source: Aurora Q2 2026 shareholder letter',
+    'Source: Aurora Q3 2026 shareholder letter (Oct 28, 2026)',
+    'B17 Aurora source')
+rep('<span class="pai-tier-val">First commercial · GXO, Schaeffler</span>\n<span class="stat-source">Source: Agility S-4/A, 2026</span>',
+    '<span class="pai-tier-val">Nasdaq: AGLT since Nov 2026 · GXO, Schaeffler</span>\n<span class="stat-source">Source: Agility / Churchill Capital XI, Nov 2026</span>',
+    'B18 Agility listing')
+rep('<span class="tabnum">$5.6B val</span>\n<span class="tabnum">~$1.07B raised</span>\n</div>\n<span class="stat-source">Source: TechCrunch, 2025</span>',
+    '<span class="tabnum">$5.6B val · talks at &gt;$11B</span>\n<span class="tabnum">~$1.07B raised</span>\n</div>\n<span class="stat-source">Source: TechCrunch, 2025; Bloomberg (talks), 2026</span>',
+    'B22 Physical Intelligence')
+rep('<span class="pai-stat-num">$15B</span>\n<span class="pai-stat-label">Robotics VC in 2025 <span class="pai-up">↑83% YoY</span></span>\n<span class="stat-source">Source: Crunchbase, Jun 2026</span>',
+    '<span class="pai-stat-num">$18.8B</span>\n<span class="pai-stat-label">Robotics VC in 2026 by mid-June <span class="pai-up">vs $15B in all of 2025</span></span>\n<span class="stat-source">Source: Crunchbase, Jun 22 2026</span>',
+    'B23 Robotics VC headline')
+
+# ============ Audit fixes, batch 2 (Tony's picks, Nov 28): C3-C19 ============
+rep('<strong>Cohere</strong><span class="tabnum accent-teal">GM ~70%</span><span>Best in class</span>',
+    '<strong>Cohere</strong><span class="tabnum accent-teal">GM ~70%</span><span>Enterprise focus</span>',
+    'C3 Cohere label')
+rep('$10B upfront at a $350B valuation',
+    '$10B upfront at the Series G price ($350B pre-money)',
+    'C4 Google into Anthropic')
+rep('Segment operating margins, FY2025: Google Cloud 23.7%, AWS 35.4%, Microsoft Intelligent Cloud 41.4%. Company filings.',
+    'Segment operating margins, latest fiscal year: Google Cloud 23.7% and AWS 35.4% (FY2025), Microsoft Intelligent Cloud 41.4% (FY26, to June 2026). Company filings.',
+    'C10 margin periods')
+rep('cloud operating margin, FY2025',
+    'cloud operating margin, latest fiscal year',
+    'C10 lens caption')
+rep('<span class="ew-macro-val tabnum">$430M</span>\n<span class="ew-macro-desc">spent by Ramp customers on foundation models in Q4 2025 (+126% QoQ)<span class="ew-macro-src">Ramp</span></span>',
+    '<span class="ew-macro-val tabnum">56.8%</span>\n<span class="ew-macro-desc">of businesses in Ramp’s October sample pay for AI<span class="ew-macro-src">Ramp AI Index, Nov 2026</span></span>',
+    'C14 Ramp macro cell')
+rep('<p class="model-name">Gemma 4</p>\n<p class="model-stat tabnum" style="color:#4BB5AB">$2 / $10</p>',
+    '<p class="model-name">Gemma 4</p>\n<p class="model-stat tabnum" style="color:#4BB5AB">Open weights</p>',
+    'C17 Gemma 4 price')
+rep('<p class="model-name">Muse Wonder</p>\n<p class="model-stat tabnum">Muse Wonder</p>',
+    '<p class="model-name">Muse Wonder</p>\n<p class="model-stat tabnum">Price not quoted</p>',
+    'C17 Muse Wonder slot')
+rep('<div class="ar-deploy-bar">\n<div class="ar-deploy-bar-fill" style="--bar-pct:52%;--bar-color:#2080D6"></div>\n<span class="ar-deploy-bar-label tabnum">52%</span>\n</div>\n',
+    '',
+    'C18 drop unsourced 52% bar')
+rep('<div class="ar-deploy-bar">\n<div class="ar-deploy-bar-fill" style="--bar-pct:40%;--bar-color:#FFD720"></div>\n<span class="ar-deploy-bar-label tabnum">40%</span>\n</div>\n',
+    '',
+    'C18 drop unsourced 40% bar')
+rep('<div class="ar-deploy-bar">\n<div class="ar-deploy-bar-fill" style="--bar-pct:15%;--bar-color:#F4B6A9"></div>\n<span class="ar-deploy-bar-label tabnum">15%</span>\n</div>\n',
+    '',
+    'C18 drop unsourced 15% bar')
+rep('$600M ARR (July 2026, company-disclosed)',
+    '$600M ARR (CEO, Sep 24 2026)',
+    'C19 ElevenLabs date')
+rep('<span class="pai-av-stat-num">14M+</span>\n<span class="pai-av-stat-label">rides in 2025</span>',
+    '<span class="pai-av-stat-num">15M</span>\n<span class="pai-av-stat-label">rides in 2025</span>',
+    'B14 Waymo rides (card)')
+
+# ============ Audit fixes, batch 3 (Tony's picks, Nov 28): D1 editorial notes ============
+rep('<p class="model-name">Release-specific weights</p>\n<p class="model-stat tabnum" style="color:#4BB5AB">Verify artifact and license</p>',
+    '<p class="model-name">Muse Wonder</p>\n<p class="model-stat tabnum" style="color:#4BB5AB">Open-weight status not stated</p>',
+    'D1 Meta open-weight card')
+rep('Announcement does not disclose current ARR; no synthetic multiple.',
+    'Announcement does not disclose current ARR.',
+    'D1 Harvey note')
+rep('Company announcement does not state a valuation. Do not label the demonstrated system a humanoid.',
+    'Company announcement does not state a valuation; Bloomberg reported $1.7B.',
+    'D1 Rhoda note (also C23)')
+
+# ============ Audit fixes, batch 4 (Tony's picks, Nov 28): D2, D4-D6, D9 ============
+rep('<span style="display:block;font-size:0.75rem;font-weight:800;letter-spacing:0.13em;color:#F4B6A9;margin-bottom:0.35rem">NEW AUGUST 3, 2026</span>\n',
+    '',
+    'D2 stale NEW badge')
+rep('<span class="tabnum" style="color:#E07A5F;font-weight:700;font-size:0.875rem">n/d</span>',
+    '<span class="tabnum" style="color:#E07A5F;font-weight:700;font-size:0.875rem">not disclosed</span>',
+    'D4 Copilot value')
+rep('<span class="mf-pill-name">ElevenLabs</span>\n<span class="mf-pill-val tabnum" data-visual-metric="voiceEnterprise">55%</span>',
+    '<span class="mf-pill-name">ElevenLabs</span>\n<span class="mf-pill-val tabnum" data-visual-metric="voiceEnterprise">55% enterprise</span>',
+    'D4 ElevenLabs label')
+rep('<div class="mf-pill" data-tooltip="Cursor: illustrative participant in the stack. No current financial metric is asserted here.">\n<span class="mf-pill-name">Cursor</span>\n<span class="mf-pill-val tabnum">Company example</span>',
+    '<div class="mf-pill" data-tooltip="Cursor: ~$4.6B annualized revenue in Q3 2026 (SpaceX 10-Q, annualized by DVC). Mostly end-user seats.">\n<span class="mf-pill-name">Cursor</span>\n<span class="mf-pill-val tabnum">~$4.6B</span>',
+    'D5 L5 pill Cursor')
+rep('<div class="mf-pill" data-tooltip="Salesforce AI: illustrative participant in the stack. No current financial metric is asserted here.">\n<span class="mf-pill-name">Salesforce AI</span>\n<span class="mf-pill-val tabnum">Company example</span>',
+    '<div class="mf-pill" data-tooltip="Salesforce AI: Agentforce ARR above $1.5B (Aug 26, 2026). Enterprise seats plus usage.">\n<span class="mf-pill-name">Salesforce AI</span>\n<span class="mf-pill-val tabnum">$1.5B+</span>',
+    'D5 L5 pill Salesforce AI')
+rep('<div class="mf-pill" data-tooltip="Grammarly: illustrative participant in the stack. No current financial metric is asserted here.">\n<span class="mf-pill-name">Grammarly</span>\n<span class="mf-pill-val tabnum">Company example</span>',
+    '<div class="mf-pill" data-tooltip="Grammarly: More than $700M of annual revenue (Superhuman CEO, Mar 2026), mostly writing-assistant seats.">\n<span class="mf-pill-name">Grammarly</span>\n<span class="mf-pill-val tabnum">$700M+</span>',
+    'D5 L5 pill Grammarly')
+rep('<div class="mf-pill" data-tooltip="GitHub Copilot: illustrative participant in the stack. No current financial metric is asserted here.">\n<span class="mf-pill-name">GitHub Copilot</span>\n<span class="mf-pill-val tabnum">Company example</span>',
+    '<div class="mf-pill" data-tooltip="GitHub Copilot: Microsoft does not disclose GitHub Copilot revenue.">\n<span class="mf-pill-name">GitHub Copilot</span>\n<span class="mf-pill-val tabnum">not disclosed</span>',
+    'D5 L5 pill GitHub Copilot')
+rep('<div class="mf-pill" data-tooltip="Suno: illustrative participant in the stack. No current financial metric is asserted here.">\n<span class="mf-pill-name">Suno</span>\n<span class="mf-pill-val tabnum">Company example</span>',
+    '<div class="mf-pill" data-tooltip="Suno: $300M ARR (CEO, Feb 2026).">\n<span class="mf-pill-name">Suno</span>\n<span class="mf-pill-val tabnum">$300M</span>',
+    'D5 L5 pill Suno')
+rep('<div class="mf-pill" data-tooltip="Runway: illustrative participant in the stack. No current financial metric is asserted here.">\n<span class="mf-pill-name">Runway</span>\n<span class="mf-pill-val tabnum">Company example</span>',
+    '<div class="mf-pill" data-tooltip="Runway: $200M ARR (Bloomberg, Sep 8 2026).">\n<span class="mf-pill-name">Runway</span>\n<span class="mf-pill-val tabnum">$200M</span>',
+    'D5 L5 pill Runway')
+rep('<div class="mf-pill" data-tooltip="Replit: illustrative participant in the stack. No current financial metric is asserted here.">\n<span class="mf-pill-name">Replit</span>\n<span class="mf-pill-val tabnum">Company example</span>',
+    '<div class="mf-pill" data-tooltip="Replit: No 2026 revenue figure disclosed; $9B valuation (Mar 2026).">\n<span class="mf-pill-name">Replit</span>\n<span class="mf-pill-val tabnum">not disclosed</span>',
+    'D5 L5 pill Replit')
+rep('The Information via Reuters (revenue, Aug 23, 2026)',
+    'Semafor (revenue, CEO, Nov 16, 2026)',
+    'D6 Perplexity source')
+rep('stat-source">Source: Anthropic Series G announcement, 2026</span>\n</div>\n</div>\n<!-- Card 3: Manus -->',
+    'stat-source">Source: Anthropic Series G announcement (Feb 2026); amended S-1 (Nov 2026)</span>\n</div>\n</div>\n<!-- Card 3: Manus -->',
+    'D6 Claude Code source')
+rep('Matched OpenAI o1 on the main reasoning benchmarks',
+    'Came close to OpenAI o1 on the main reasoning benchmarks',
+    'D9 R1 wording')
+rep('Baidu is open-sourcing Ernie.',
+    'Baidu open-sourced Ernie in 2025.',
+    'D9 Ernie tense')
+rep('is the first autonomous market generating real contracted revenue.',
+    'is one of the first autonomous markets with real contracted revenue, alongside paid robotaxi rides.',
+    'D9 trucking claim')
+
+rep('<span class="pai-av-stat-num">$1B</span>\n<span class="pai-av-stat-label">raised</span>',
+    '<span class="pai-av-stat-num">$750M</span>\n<span class="pai-av-stat-label">Series C, plus up to ~$250M from Uber</span>',
+    'D9 Waabi raised')
+rep('portfolio-domains.js?v=20261119-visual',
+    'portfolio-domains.js?v=20261128-d',
+    'portfolio-domains cache version (Kerna Laboratories)')
+
+# Comscore behaviour-layer callout: Q2 2026 report (B9-B11)
+rep('<!-- The application layer is becoming a behavior layer (Comscore Q1 2026) -->',
+    '<!-- The application layer is becoming a behavior layer (Comscore Q2 2026) -->',
+    'B9 comment')
+rep('ChatGPT still anchors the category — <strong class="tabnum">244M</strong> desktop conversations in March 2026, up <strong class="tabnum">55%</strong> year over year.',
+    'ChatGPT still anchors the category, but its lead is narrowing: <strong class="tabnum">168M</strong> desktop conversations in June 2026, and its share of AI prompts fell from <strong class="tabnum">70%</strong> to <strong class="tabnum">50%</strong> between January and June as Gemini rose to <strong class="tabnum">30%</strong>.',
+    'B9 ChatGPT desktop')
+rep('Claude is the breakout: 22M desktop conversations in March 2026, up 1,858% versus October 2025.',
+    'Claude is the breakout: its prompt share rose from 2% to 11% in the first half, with 22.3M desktop conversations in June 2026 after a peak near 40M in April.',
+    'B10 Claude desktop')
+rep('AI assistant tools reached <strong class="tabnum">36%</strong> of desktop users and <strong class="tabnum">23%</strong> of mobile users in Q1 2026.',
+    'AI assistant tools reached <strong class="tabnum">35%</strong> of desktop users and <strong class="tabnum">29%</strong> of mobile users in June 2026.',
+    'B11 assistant reach')
+rep('<span class="stat-source">Source: <a href="https://www.comscore.com/Insights/Press-Releases/2026/6/Comscore-s-Q1-2026-AI-Intelligence-Report" rel="noopener" target="_blank">Comscore Q1 2026 AI Intelligence Report</a></span>',
+    '<span class="stat-source">Source: <a href="https://finviz.com/news/394155/comscores-latest-ai-intelligence-report-shows-competition-intensifying-as-claude-and-gemini-gain-ground-on-chatgpt" rel="noopener" target="_blank">Comscore Q2 2026 AI Intelligence Report</a> (Sep 22, 2026); AI Overviews figure from the <a href="https://www.comscore.com/Insights/Press-Releases/2026/6/Comscore-s-Q1-2026-AI-Intelligence-Report" rel="noopener" target="_blank">Q1 2026 report</a></span>',
+    'B9 Comscore source')
+
+# narrative-data.js changed (ElevenLabs label, Harvey and Rhoda notes)
+rep('narrative-data.js?v=20261119-visual', 'narrative-data.js?v=20261128-d', 'narrative-data cache version')
+
+# ============ Audit fixes, batch 5 (Tony's picks, Nov 28; source-checked): A11, B19-B21, C5, C6, C9, D7 ============
+rep('Total disclosed ecosystem financing: $33.8B in rounds NVIDIA participated in.',
+    'NVIDIA’s own filings: it bought $58.1B of equity securities in the nine months to Oct 25, 2026 (vs $4.95B a year earlier) and held $65.5B of private stakes.',
+    'A11 NVIDIA total')
+rep('Foundation models: $20.9B in round sizes. Apps: $5.3B. Cloud/infra: $3.5B. Robotics: $3.3B. Even fusion energy (Commonwealth Fusion: $863M).',
+    'In 2025 the rounds it joined raised about $33.8B in total (round sizes, not NVIDIA’s cheques; DVC tally): foundation models $20.9B, apps $5.3B, cloud/infra $3.5B, robotics $3.3B, even fusion (Commonwealth Fusion, $863M).',
+    'A11 NVIDIA 2025 tally caption')
+rep('<span class="ew-macro-val tabnum">88%</span>\n<span class="ew-macro-desc">of orgs use AI in at least one function (up from 78%)<span class="ew-macro-src">McKinsey State of AI, Nov 2025</span></span>',
+    '<span class="ew-macro-val tabnum">89%</span>\n<span class="ew-macro-desc">of orgs use AI in at least one function (up from 88%)<span class="ew-macro-src">McKinsey State of AI, Aug 2026</span></span>',
+    'B19 McKinsey macro cell')
+rep('88% of organisations use AI in at least one function (McKinsey, Nov 2025)',
+    '89% of organisations use AI in at least one function (McKinsey, Aug 2026)',
+    'B19 McKinsey table')
+rep('~12B FSD miles (Q2 2026) · 1M unsupervised miles (Sep 2026)',
+    '~18B FSD miles (Nov 2026) · ~2M unsupervised robotaxi miles (Q3 2026)',
+    'B20 Tesla table')
+rep('<span class="pai-av-stat-num">~12B</span>\n<span class="pai-av-stat-label">FSD miles (Q2 2026)</span>',
+    '<span class="pai-av-stat-num">~18B</span>\n<span class="pai-av-stat-label">FSD miles (Nov 2026)</span>',
+    'B20 Tesla FSD card')
+rep('<span class="pai-av-stat-num">1M</span>\n<span class="pai-av-stat-label">unsupervised mi (Sep 2026)</span>',
+    '<span class="pai-av-stat-num">~2M</span>\n<span class="pai-av-stat-label">unsupervised mi (Q3 2026)</span>',
+    'B20 Tesla unsupervised card')
+rep('Tesla says its robotaxis passed 1M unsupervised miles on Sep 3, 2026.</p>',
+    'Tesla says its robotaxis passed 1M unsupervised miles on Sep 3 and nearly 2M by Sep 30, 2026.</p>',
+    'B20 Tesla card text')
+rep('<span class="stat-source">Source: Tesla Q2 2026 Update, Electrek, Sep 2026</span>',
+    '<span class="stat-source">Source: Tesla Q3 2026 Update (Oct 21, 2026); Tesla FSD safety tracker, Nov 2026</span>',
+    'B20 Tesla source')
+rep('<span class="pai-av-stat-num">35</span>\n<span class="pai-av-stat-label">driverless trucks</span>',
+    '<span class="pai-av-stat-num">37</span>\n<span class="pai-av-stat-label">driverless trucks (Q3 2026)</span>',
+    'B21 Kodiak count')
+rep('Driverless trucks run for Atlas Energy in the Permian Basin (100-truck order targeted by mid-2027);',
+    'Driverless trucks run for Atlas Energy in the Permian Basin (100-truck order targeted by mid-2027), and DTL Transport signed for 75 more;',
+    'B21 Kodiak orders')
+rep('<span class="stat-source">Source: Kodiak, Runtime Wire, Oct 2026</span>',
+    '<span class="stat-source">Source: Kodiak Q3 2026 results (Nov 5, 2026)</span>',
+    'B21 Kodiak source')
+rep('The San Francisco Bay Area alone captured <strong class="tabnum" style="color:#4BB5AB">$122B</strong>, more than 75% of US AI funding on Crunchbase’s count.',
+    'The San Francisco Bay Area alone raised <strong class="tabnum" style="color:#4BB5AB">$122B</strong> in 2025, more than three quarters of US AI funding (Crunchbase, Dec 2025).',
+    'C5 Bay Area period')
+rep('<div class="pai-shipment-fill pai-shipment-fill--china" data-width="80">\n<span>China 80%</span>\n</div>\n<div class="pai-shipment-fill pai-shipment-fill--row" data-width="20">\n<span>RoW 20%</span>',
+    '<div class="pai-shipment-fill pai-shipment-fill--china" data-width="87">\n<span>China ~87%</span>\n</div>\n<div class="pai-shipment-fill pai-shipment-fill--row" data-width="13">\n<span>RoW ~13%</span>',
+    'C6 China share (Omdia)')
+rep('<span class="debt-num tabnum">&gt;$85B</span>\n<span class="debt-label">Alphabet borrowings alone since May 2025, including a 100-year bond, plus $20.3B of notes in Q2 2026</span>',
+    '<span class="debt-num tabnum">~$100B</span>\n<span class="debt-label">Alphabet debt after ~$20B more issued post-Q1, including a 100-year sterling bond (CFO, Jun 3, 2026); separate from its $84.75B equity raise in June</span>',
+    'C9 Alphabet debt vs equity')
+rep('<p class="model-name">GPT-6.2 Sol / Luna</p>',
+    '<p class="model-name">GPT-6.2 Sol / GPT-6 Luna</p>',
+    'D7 OpenAI model names')
+
+# evidence-visuals.js: benchmark table dated (C2)
+rep('evidence-visuals.js?v=20261119-visual', 'evidence-visuals.js?v=20261128-d', 'evidence-visuals cache version')
 
 # Last: cache version for design-d.js after the cover-module copy change (kept at the end so earlier anchors still match).
 s = s.replace('<script src="design-d.js?v=d7"></script>', '<script src="design-d.js?v=d8"></script>')

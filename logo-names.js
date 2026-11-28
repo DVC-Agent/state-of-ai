@@ -29,6 +29,7 @@ window.LOGO_NAMES = {
   'Claude Code': 'claude.ai',
   'Claude Fable 5': 'claude.ai',
   'Codex 2.0': 'openai.com',
+  'Cognition': 'cognition.ai',
   'Coinbase AgentKit': 'coinbase.com',
   'Collectly — DVC portfolio': 'collectly.co',
   'CoreWeave': 'coreweave.com',

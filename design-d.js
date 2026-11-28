@@ -505,7 +505,7 @@
     var mn = el('aside', 'd-mod-news'); mn.setAttribute('aria-label', 'Latest edition');
     mn.appendChild(el('p', 'd-t-ui', 'Latest edition · figures updated November 19, 2026'));
     var mnBody = el('div');
-    mnBody.appendChild(el('p', 'd-t-h2', 'Original visuals. A shorter path.'));
+    mnBody.appendChild(el('p', 'd-t-h2', 'Anthropic\u2019s IPO, $730B of capex, cheaper frontier models.'));
     if (news) { strip(news); news.className = 'd-news-link'; news.appendChild(phosphor(PH_RIGHT, 16)); mnBody.appendChild(news); }
     mn.appendChild(mnBody);
     mods.appendChild(mn);

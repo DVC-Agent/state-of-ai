@@ -416,7 +416,7 @@ replace('Ramp AI Index, Oct 2026 (Sep data)', 'Ramp AI Index, October 2026 data 
 
 
 # Cache version for the D layer files after this round.
-s = s.replace('design-d.css?v=d6', 'design-d.css?v=d12').replace('design-d.js?v=d6', 'design-d.js?v=d7')
+s = s.replace('design-d.css?v=d6', 'design-d.css?v=d13').replace('design-d.js?v=d6', 'design-d.js?v=d7')
 
 
 # ============ Round 2 (Tony, Nov 25 13:43): 1.14, 1.15, 1.16, 1.18, 1.19, 2.9, 2.10, 6.5 ============
@@ -638,3 +638,105 @@ s = s[:aj] + subscribe_block('report-end', 'module', 'Get the next edition', 'We
 log.append('subscribe module at the end')
 
 replace('<script src="analytics.js?v=a4"></script>', '<script src="analytics.js?v=a5"></script><script src="subscribe.js?v=s3"></script>', 'subscribe.js loaded; analytics cache bump')
+
+
+# ============ Layer 5 shows the market, not one company (Tony, Nov 28) ============
+# DVC's own bottom-up count (research Nov 28, 2026), not a third-party market report. Counted, latest 2026 disclosures:
+#   labs' own apps ~$39-42B: ChatGPT consumer ~$25B (CFO Friar, CNBC Nov 6: 50% consumer of ~$50B end-Sep, FT/CNBC Oct 8);
+#     Claude subscriptions $14-17B (amended S-1 Nov 10/17: subscriptions $6.9B = 21% of 9M revenue; x $81B run-rate at Oct 31).
+#   independent AI-native apps ~$13.1B: Cursor ~$4.6B (SpaceX 10-Q, $608M Aug 14-Sep 30 annualized), Higgsfield $1.35B (Oct),
+#     Cognition ~$1B (Bloomberg Sep 25), Perplexity $1B (Nov 16), Superhuman $700M+, Lovable $600M, ElevenLabs $600M, Sierra,
+#     Harvey, Manus $400M+ each, OpenEvidence, Glean, Suno ~$300M each, Genspark $250M, Legora, HeyGen, Runway ~$200M each,
+#     Synthesia $150M, Decagon $100M+.
+#   incumbents' disclosed AI ARR ~$3.4B: Salesforce Agentforce $1.5B+, Workday $750M+, Adobe AI-first $650M+, Kling ~$500M.
+#   Sum $55.5-58.5B -> shown as "$55B+" (a floor; Copilot, Gemini, Midjourney and other undisclosed revenue not counted).
+replace('''data-lenses='["&gt;$1B", "30–75%", "56.8%"]' data-lens-titles='["September 2026 four-week revenue pace. Latest four weeks multiplied by 13. Company-disclosed run-rate, not contracted ARR or trailing-year revenue.", ''',
+        '''data-lenses='["$55B+", "30–75%", "56.8%"]' data-lens-titles='["DVC count of disclosed annualized revenue, latest 2026 figures (most from Sep–Nov). The labs’ own apps, about $39–42B: ChatGPT consumer about $25B (half of OpenAI’s ~$50B, per its CFO on Nov 6) and Claude subscriptions $14–17B (21% of revenue in Anthropic’s amended S-1). Independent AI-native apps, about $13B: Cursor ~$4.6B, Higgsfield, Cognition and Perplexity about $1B each, and 15 more. Incumbents’ disclosed AI revenue, about $3.4B: Salesforce Agentforce, Workday, Adobe, Kling. Labs’ API revenue is excluded. A floor: Microsoft 365 Copilot, Gemini subscriptions, Midjourney and other undisclosed revenue are not counted.", ''',
+        'L5 Scale lens: $55B+ DVC count')
+replace('''title="September 2026 four-week revenue pace. Latest four weeks multiplied by 13. Company-disclosed run-rate, not contracted ARR or trailing-year revenue.">&gt;$1B</span>''',
+        '''title="DVC count of disclosed annualized revenue, latest 2026 figures (most from Sep–Nov). The labs’ own apps, about $39–42B: ChatGPT consumer about $25B (half of OpenAI’s ~$50B, per its CFO on Nov 6) and Claude subscriptions $14–17B (21% of revenue in Anthropic’s amended S-1). Independent AI-native apps, about $13B: Cursor ~$4.6B, Higgsfield, Cognition and Perplexity about $1B each, and 15 more. Incumbents’ disclosed AI revenue, about $3.4B: Salesforce Agentforce, Workday, Adobe, Kling. Labs’ API revenue is excluded. A floor: Microsoft 365 Copilot, Gemini subscriptions, Midjourney and other undisclosed revenue are not counted.">$55B+</span>''',
+        'L5 headline value')
+replace('''data-lenses='["Higgsfield revenue pace, Sep 2026", ''', '''data-lenses='["disclosed AI-app revenue, 2026", ''', 'L5 Scale caption (lens data)')
+replace('''>Higgsfield revenue pace, Sep 2026</span>''', '''>disclosed AI-app revenue, 2026</span>''', 'L5 Scale caption (initial text)')
+replace('''data-lenses='["Company-disclosed pace, not ARR", ''', '''data-lenses='["DVC count; a floor, API excluded", ''', 'L5 Scale qualifier (lens data)')
+replace('''>Company-disclosed pace, not ARR</div>''', '''>DVC count; a floor, API excluded</div>''', 'L5 Scale qualifier (initial text)')
+
+# ============ Application Layer block: 2026 figures from the same DVC count (Tony, Nov 28) ============
+replace('<strong class="tabnum">~$5–8B</strong><span>pure application layer, excluding OpenAI, Anthropic, Suno, Runway and ElevenLabs</span>',
+        '<strong class="tabnum">~$12B</strong><span>pure application layer, excluding OpenAI, Anthropic, Suno, Runway and ElevenLabs</span>',
+        'App block: pure application layer ~$12B')
+replace('OpenAI targets $70B+ by year-end — ~80% consumer (ChatGPT), ~20% API. API growing fast.',
+        'OpenAI targets $70B+ by year-end. About half is consumer (ChatGPT subscriptions and ads) and half enterprise, API included (CFO Sarah Friar, Nov 6 2026).',
+        'App block: OpenAI consumer/enterprise split')
+replace('data-tooltip="$4B ARR (June 2026) — 100% end-user (IDE seats).',
+        'data-tooltip="~$4.6B annualized: $608M of revenue from Aug 14 to Sep 30, 2026 in SpaceX’s Q3 10-Q, annualized by DVC; $4B ARR in June 2026. 100% end-user (IDE seats).',
+        'App block: Cursor tooltip')
+replace('<span class="tabnum" style="color:#E07A5F;font-weight:700;font-size:0.875rem">$4B</span>',
+        '<span class="tabnum" style="color:#E07A5F;font-weight:700;font-size:0.875rem">~$4.6B</span>',
+        'App block: Cursor value')
+replace('$700M+ annual revenue as of May 2025 — writing-assistant seats. Parent company renamed Superhuman in Oct 2025',
+        'More than $700M annual revenue (Superhuman CEO, CNBC, Mar 11 2026), mostly writing-assistant seats. Parent company renamed Superhuman in Oct 2025',
+        'App block: Grammarly tooltip')
+replace('$600M ARR (July 2026, company-disclosed) — ~60% API',
+        '$600M ARR (CEO, Sep 24 2026) — ~60% API',
+        'App block: ElevenLabs date')
+replace('~$150M annualized revenue estimate — mixed API and professional-user business. Estimate; not company-audited.',
+        '$200M ARR (Bloomberg, Sep 8 2026) — mixed API and professional-user business.',
+        'App block: Runway tooltip')
+replace('<span class="tabnum" style="color:#A0A8BC;font-weight:700;font-size:0.875rem">~$150M</span>',
+        '<span class="tabnum" style="color:#A0A8BC;font-weight:700;font-size:0.875rem">$200M</span>',
+        'App block: Runway value')
+replace('<div class="explosion-pill" data-tooltip="$253M ARR was Replit’s last company figure (2025); $9B valuation (Mar 2026), 50M+ users, targeting a $1B run-rate by end-2026. Vibe coding platform" style="position:relative;display:inline-flex;align-items:center;gap:0.6rem;padding:0.65rem 1.1rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:0;cursor:default;transition:all 0.25s ease">\n<span style="color:#E8E9ED;font-weight:600;font-size:0.875rem">Replit</span>\n<span class="tabnum" style="color:#A0A8BC;font-weight:700;font-size:0.875rem">$253M</span>\n<span style="font-size:0.75rem;color:#FFD720;opacity:0.8">● end-user</span>\n</div>',
+        '',
+        'App block: drop Replit (no 2026 revenue figure)')
+replace('<div class="explosion-pill" data-tooltip="Agentforce ARR above $1.5B (Aug 26 2026, +240% Y/Y; wider definition than the earlier $800M) — enterprise seats plus usage" style="position:relative;display:inline-flex;align-items:center;gap:0.6rem;padding:0.65rem 1.1rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:0;cursor:default;transition:all 0.25s ease">\n<span style="color:#E8E9ED;font-weight:600;font-size:0.875rem">Salesforce AI</span>\n<span class="tabnum" style="color:#F4B6A9;font-weight:700;font-size:0.875rem">$1.5B+</span>\n<span style="font-size:0.75rem;color:#FFD720;opacity:0.8">● enterprise</span>\n</div>',
+        '<div class="explosion-pill" data-tooltip="Agentforce ARR above $1.5B (Aug 26 2026, +240% Y/Y; wider definition than the earlier $800M) — enterprise seats plus usage" style="position:relative;display:inline-flex;align-items:center;gap:0.6rem;padding:0.65rem 1.1rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:0;cursor:default;transition:all 0.25s ease">\n<span style="color:#E8E9ED;font-weight:600;font-size:0.875rem">Salesforce AI</span>\n<span class="tabnum" style="color:#F4B6A9;font-weight:700;font-size:0.875rem">$1.5B+</span>\n<span style="font-size:0.75rem;color:#FFD720;opacity:0.8">● enterprise</span>\n</div>\n<div class="explosion-pill" data-tooltip="~$1B annualized revenue at the September 2026 pace (Bloomberg, Sep 25 2026) — Devin and Windsurf coding agents, sold as developer and enterprise seats" style="position:relative;display:inline-flex;align-items:center;gap:0.6rem;padding:0.65rem 1.1rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:0;cursor:default;transition:all 0.25s ease">\n<span style="color:#E8E9ED;font-weight:600;font-size:0.875rem">Cognition</span>\n<span class="tabnum" style="color:#F4B6A9;font-weight:700;font-size:0.875rem">~$1B</span>\n<span style="font-size:0.75rem;color:#FFD720;opacity:0.8">● end-user</span>\n</div>',
+        'App block: add Cognition after Salesforce AI')
+replace('<p class="d-note">Source: company disclosures, press reports, DVC analysis. “Pure application layer” = companies with own distribution, excluding model providers and generative media.</p>',
+        '<p class="d-note">Source: company disclosures, filings and press reports, latest 2026 figures; DVC count. “Pure application layer” = AI-native companies with own distribution and disclosed revenue, excluding model providers and generative media.</p>',
+        'App block: source note')
+replace('<p class="ar-card-stat tabnum">$4B ARR (Jun 2026) · acquired by SpaceX for $60B, closed Aug 14 2026</p>\n<p class="ar-card-desc">$1B run-rate (late 2025) → $2B+ (Feb 2026)</p>',
+        '<p class="ar-card-stat tabnum">~$4.6B annualized (Q3 2026) · acquired by SpaceX for $60B, closed Aug 14 2026</p>\n<p class="ar-card-desc">$1B run-rate (late 2025) → $4B (Jun 2026) → ~$4.6B (Q3 2026)</p>',
+        'Agents chapter: Cursor card')
+
+# logo-names.js gained Cognition (application-layer pill): bump its cache version.
+replace('logo-names.js?v=20261119-visual', 'logo-names.js?v=20261128-d', 'logo-names cache version')
+
+# ============ Layer 4 API shares: Menlo 2026 report instead of end-2025 (Tony, Nov 28) ============
+replace('<h4>API Market Share (Menlo Ventures, end-2025)</h4>\n<div class="mf-share-bars">\n<div class="mf-share-bar" style="--bar-pct:40%; --bar-color:#D4A574"><span class="mf-share-label">Anthropic</span><span class="mf-share-val tabnum">40%</span></div>\n<div class="mf-share-bar" style="--bar-pct:27%; --bar-color:#10A37F"><span class="mf-share-label">OpenAI</span><span class="mf-share-val tabnum">27%</span></div>\n<div class="mf-share-bar" style="--bar-pct:21%; --bar-color:#4285F4"><span class="mf-share-label">Google</span><span class="mf-share-val tabnum">21%</span></div>\n<div class="mf-share-bar" style="--bar-pct:12%; --bar-color:#A0A8BC"><span class="mf-share-label">Others</span><span class="mf-share-val tabnum">12%</span></div>',
+        '<h4 title="Share of enterprise LLM API spend, estimated from the proportion of production API usage in a survey of nearly 400 US enterprises (Sep 8–26, 2026). A year earlier: Anthropic 40%, OpenAI 27%, Google 21%. Others = xAI and open-source models (Kimi, DeepSeek, GLM), just under 5%. Menlo Ventures, 2026: The State of Enterprise AI (Nov 3, 2026).">Enterprise API spend share (Menlo Ventures, Sep 2026)</h4>\n<div class="mf-share-bars">\n<div class="mf-share-bar" style="--bar-pct:55%; --bar-color:#D4A574"><span class="mf-share-label">Anthropic</span><span class="mf-share-val tabnum">55%</span></div>\n<div class="mf-share-bar" style="--bar-pct:31%; --bar-color:#10A37F"><span class="mf-share-label">OpenAI</span><span class="mf-share-val tabnum">31%</span></div>\n<div class="mf-share-bar" style="--bar-pct:9%; --bar-color:#4285F4"><span class="mf-share-label">Google</span><span class="mf-share-val tabnum">9%</span></div>\n<div class="mf-share-bar" style="--bar-pct:5%; --bar-color:#A0A8BC"><span class="mf-share-label">Others</span><span class="mf-share-val tabnum">5%</span></div>',
+        'L4 API shares: Menlo Sep 2026')
+
+# ============ Anthropic Q1–Q3 2026 total: amended S-1 gives $4,731M + $11,555M + $16,956M = $33,242M (Tony check, Nov 28) ============
+replace('<span class="tabnum" style="color:#151B2E;font-size:0.75rem;font-weight:700">$33.1B</span>',
+        '<span class="tabnum" style="color:#151B2E;font-size:0.75rem;font-weight:700">$33.2B</span>',
+        'Anthropic Q1-Q3 total $33.2B')
+
+# ============ Layer 4 shows the model-layer market, not one company (Tony, Nov 28) ============
+# Labs' revenue outside consumer apps: Anthropic $81B run-rate (Oct 31) less $14-17B subscriptions = $64-67B consumption;
+# OpenAI enterprise half ~$25B (CFO Friar, Nov 6). Sum $89-92B -> "$89B+". Consumer apps are in Layer 5, so no overlap.
+replace('<span class="mf-layer-rev tabnum" data-lenses=\'["$16.96B", "−$567M", "$8 / $40"]\' data-lens-titles=\'["Q3 2026 GAAP revenue. From the amended S-1 (Nov 10); GAAP operating loss $567M. A reported quarter is not an exit run-rate; the separate $81B run-rate at Oct 31 is a different metric.", ',
+        '<span class="mf-layer-rev tabnum" data-lenses=\'["$89B+", "−$567M", "$8 / $40"]\' data-lens-titles=\'["DVC count, annualized, autumn 2026: the labs’ revenue outside consumer apps. Anthropic consumption revenue $64–67B: its $81B run-rate at Oct 31 less $14–17B of Claude subscriptions (consumption was 79% of nine-month revenue in the amended S-1; gross of cloud-partner sales). OpenAI’s enterprise half, about $25B: API, ChatGPT business plans and Codex (CFO Sarah Friar, Nov 6: half of ~$50B). Consumer subscriptions are counted in Layer 5. A floor: Google, xAI, Mistral, Cohere and open-model hosts do not disclose API revenue.", ',
+        'L4 Scale lens: $89B+')
+replace('title="Q3 2026 GAAP revenue. From the amended S-1 (Nov 10); GAAP operating loss $567M. A reported quarter is not an exit run-rate; the separate $81B run-rate at Oct 31 is a different metric.">$16.96B</span>',
+        'title="DVC count, annualized, autumn 2026: the labs’ revenue outside consumer apps. Anthropic consumption revenue $64–67B: its $81B run-rate at Oct 31 less $14–17B of Claude subscriptions (consumption was 79% of nine-month revenue in the amended S-1; gross of cloud-partner sales). OpenAI’s enterprise half, about $25B: API, ChatGPT business plans and Codex (CFO Sarah Friar, Nov 6: half of ~$50B). Consumer subscriptions are counted in Layer 5. A floor: Google, xAI, Mistral, Cohere and open-model hosts do not disclose API revenue.">$89B+</span>',
+        'L4 headline value')
+replace('<span class="mf-layer-gm" data-lenses=\'["Anthropic revenue, Q3 2026 GAAP", "Anthropic operating loss, Q3 2026 GAAP", "frontier price per 1M tokens, in / out"]\'>Anthropic revenue, Q3 2026 GAAP</span>',
+        '<span class="mf-layer-gm" data-lenses=\'["lab API and enterprise revenue, 2026", "Anthropic operating loss, Q3 2026 GAAP", "frontier price per 1M tokens, in / out"]\'>lab API and enterprise revenue, 2026</span>\n<span class="mf-capex-ratio tabnum" data-lenses=\'["DVC count; a floor", "One lab, one reported quarter", "List price, not cost per task"]\'>DVC count; a floor</span>',
+        'L4 caption + qualifier')
+
+# ============ Layer 2 shows the AI-silicon market, not one company (Tony, Nov 28) ============
+# Latest quarter x4: NVIDIA DC $107.6B (Q3 FY27, to Oct 25, IR Nov 17) = $430.4B; Broadcom AI semis $16.7B (Q3 FY26, to Aug 2, 8-K Sep 2) = $66.8B;
+# AMD Instinct ~$3.68B (S&P estimate; DC segment $8.546B) = ~$14.7B; Marvell DC $2.17B (Q2 FY27, to Aug 1) = $8.7B. Sum $520.6B -> "$520B+".
+replace('<span class="mf-layer-rev tabnum" data-lenses=\'["$115.8B", "71.1%", "$1T+"]\' data-lens-titles=\'["Q3 FY2027; reported November 2026. Reported quarterly revenue; data center $107.6B. Q4 guided to $130B ±3%. Not annual revenue or a hardware TAM.", ',
+        '<span class="mf-layer-rev tabnum" data-lenses=\'["$520B+", "71.1%", "$1T+"]\' data-lens-titles=\'["DVC count of AI data-centre chip revenue, latest reported quarter × 4: NVIDIA Data Center ~$430B ($107.6B in the quarter to Oct 25, reported Nov 17), Broadcom AI semiconductors ~$67B ($16.7B, quarter to Aug 2; custom XPUs incl. Google TPUs plus AI networking), AMD Instinct GPUs ~$15B (outside estimate; AMD reports only its $8.5B Data Center segment, mostly EPYC CPUs), Marvell data centre ~$9B ($2.17B, quarter to Aug 1). NVIDIA is about 83%. A floor: Broadcom guides $21.7B of AI revenue for the quarter to Nov 1; in-house chips and Chinese accelerators are mostly not counted. HBM memory is inside these figures, not added.", ',
+        'L2 Scale lens: $520B+')
+replace('title="Q3 FY2027; reported November 2026. Reported quarterly revenue; data center $107.6B. Q4 guided to $130B ±3%. Not annual revenue or a hardware TAM.">$115.8B</span>',
+        'title="DVC count of AI data-centre chip revenue, latest reported quarter × 4: NVIDIA Data Center ~$430B ($107.6B in the quarter to Oct 25, reported Nov 17), Broadcom AI semiconductors ~$67B ($16.7B, quarter to Aug 2; custom XPUs incl. Google TPUs plus AI networking), AMD Instinct GPUs ~$15B (outside estimate; AMD reports only its $8.5B Data Center segment, mostly EPYC CPUs), Marvell data centre ~$9B ($2.17B, quarter to Aug 1). NVIDIA is about 83%. A floor: Broadcom guides $21.7B of AI revenue for the quarter to Nov 1; in-house chips and Chinese accelerators are mostly not counted. HBM memory is inside these figures, not added.">$520B+</span>',
+        'L2 headline value')
+replace('<span class="mf-layer-gm" data-lenses=\'["NVIDIA revenue, Q3 FY2027", "NVIDIA gross margin, FY2026", "NVIDIA orders through 2027"]\'>NVIDIA revenue, Q3 FY2027</span>',
+        '<span class="mf-layer-gm" data-lenses=\'["AI-chip revenue run-rate, 2026", "NVIDIA gross margin, FY2026", "NVIDIA orders through 2027"]\'>AI-chip revenue run-rate, 2026</span>\n<span class="mf-capex-ratio tabnum" data-lenses=\'["DVC count; latest quarter × 4", "Market leader, company filing", "Orders, not recognised revenue"]\'>DVC count; latest quarter × 4</span>',
+        'L2 caption + qualifier')
+
+# Last: cache version for design-d.js after the cover-module copy change (kept at the end so earlier anchors still match).
+s = s.replace('<script src="design-d.js?v=d7"></script>', '<script src="design-d.js?v=d8"></script>')

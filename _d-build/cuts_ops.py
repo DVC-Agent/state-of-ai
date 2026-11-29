@@ -1039,5 +1039,19 @@ rep('<p class="model-name">GPT-6.2 Sol / Luna</p>',
 # evidence-visuals.js: benchmark table dated (C2)
 rep('evidence-visuals.js?v=20261119-visual', 'evidence-visuals.js?v=20261128-d', 'evidence-visuals cache version')
 
+# ============ Slide check fixes that also apply to the report (Nov 29): Crane restart cost and date, Reflection weights ============
+rep('data-lenses=\'["485 TWh", "~$16B", "45 GW"]\'',
+    'data-lenses=\'["485 TWh", "~$1.6B", "45 GW"]\'',
+    'L1 Crane cost (lens value)')
+rep('835 MW Three Mile Island Unit 1 restart under a 20-year PPA, about $16B, targeted online 2028.',
+    '835 MW Three Mile Island Unit 1 restart under a 20-year PPA, about $1.6B, on track for the second half of 2027 (Constellation, Q3 2026 call).',
+    'L1 Crane lens title')
+rep('restart, ~$16B, online 2028</span>',
+    'restart, ~$1.6B, online targeted H2 2027</span>',
+    'L1 Crane energy card')
+rep('Announced <strong>Beam</strong> on Oct 5 (501B parameters, 23B active, weights promised later in October, waitlist only);',
+    'Announced <strong>Beam</strong> on Oct 5 (501B parameters, 23B active) and released the weights on Oct 16;',
+    'Reflection weights released')
+
 # Last: cache version for design-d.js after the cover-module copy change (kept at the end so earlier anchors still match).
-s = s.replace('<script src="design-d.js?v=d7"></script>', '<script src="design-d.js?v=d8"></script>')
+s = s.replace('<script src="design-d.js?v=d7"></script>', '<script src="design-d.js?v=d9"></script>')

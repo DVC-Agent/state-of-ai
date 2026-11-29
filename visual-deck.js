@@ -7,7 +7,6 @@
     D.hyperscalerCapex.y2026Label='$730B';
     D.labLeadership.anthropic.runRate=M.anthropicRevenue.display+' reported Q3 revenue';
     D.labLeadership.openai.runRate=M.openaiRevenue.display+' annualized September pace';
-    D.stackLayers[0].revenueLabel='Higgsfield annualized pace · September 29';
     D.stackLayers[2].revenue2026='$730B';
     D.vibeCoding.forEach(function(c){
       if(c.name==='Cursor'){c.stat='Inference-heavy tool';c.desc='Tool economics differ from high-margin SaaS. Not a service operator.';}

@@ -1,0 +1,21 @@
+/* Design D for the slideshow: rules only the deck needs, loaded after design-d.css. */
+
+/* Slide 2 opener: the house scene keeps its own colours (data-d-raw on the SVG); on Paper the pre-dawn
+   stars read as faint navy points instead of white ones. */
+html.design-d #houseSvg .sky-star { fill: #1D253E; }
+html.design-d #houseSvg { filter: none; }
+
+/* Slide 15 (three attack angles): the headline row was allowed to shrink to 20px, so the cards covered the title.
+   The headline keeps its height; the card stage takes the remaining space and scrolls inside it if needed. */
+html.design-d .slide[data-slide="15"] .iframe-headline { min-height: auto !important; }
+html.design-d .slide[data-slide="15"] .slide-attack-stage { min-height: 0; overflow-y: auto; }
+
+/* Slide 4 (the stack): the step pips are fixed to the bottom edge and sat on top of the caption line.
+   The caption moves up to clear them. */
+html.design-d .su-foot { margin-bottom: 48px; }
+
+/* Closing slide (Invest with us): reuses the cover layout; the call to action is the report's primary button. */
+html.design-d #slide-19 .slide-inner { max-height: none !important; overflow: visible !important; }
+html.design-d #slide-19 .cover-cta { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+html.design-d #slide-19 .cover-cta-url { font-size: 14px; line-height: 20px; color: var(--d-text2); }
+html.design-d #slide-19 .cover-cta-url a { color: var(--d-navy); text-decoration: underline; text-underline-offset: 3px; }

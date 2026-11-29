@@ -368,6 +368,9 @@
     });
     memo.set(el, mm);
   }
+  /* Elements that keep their own colours: the slideshow's QR code, and any subtree marked data-d-raw
+     (the slideshow's night-to-day opener is drawn for a dark sky). */
+  var RAW = '[data-d-raw], .cover-qr-svg';
   function processEl(el) {
     if (!el || el.nodeType !== 1) return;
     var tag = el.tagName;
@@ -376,6 +379,7 @@
       if (/stylesheet/.test(el.rel)) { if (el.sheet) processSheet(el.sheet); el.addEventListener('load', function () { processSheet(el.sheet); }); }
       return;
     }
+    if (el.closest && el.closest(RAW)) return;
     if (el.hasAttribute('style')) processDecl(el.style, null, el);
     if (el instanceof SVGElement) processAttrs(el);
   }

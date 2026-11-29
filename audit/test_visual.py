@@ -27,8 +27,8 @@ report=BeautifulSoup((R/"index.html").read_text(),"html.parser")
 assert len(report.select(".visual-chapter"))==7
 assert [x["id"] for x in report.select(".visual-chapter")]==["sec-stack","sec-agents","sec-business","sec-services","sec-health","sec-physical","sec-investing"]
 deck=BeautifulSoup((R/"slides.html").read_text(),"html.parser")
-assert len(deck.select(".slide"))==18
-assert [x["id"] for x in deck.select(".slide")]==[f"slide-{n}" for n in [1,2,3,4,5,6,7,8,9,10,11,12,13,15,14,16,17,18]]
+assert len(deck.select(".slide"))==19  # 18 content slides plus the closing "Invest with us" slide
+assert [x["id"] for x in deck.select(".slide")]==[f"slide-{n}" for n in [1,2,3,4,5,6,7,8,9,10,11,12,13,15,14,16,17,18,19]]
 manifest=json.loads((R/"audit/visual-preservation.json").read_text())
 for surface in ["report","deck"]:
     for selector,count in manifest[surface].items():

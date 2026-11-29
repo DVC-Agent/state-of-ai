@@ -5,8 +5,8 @@
       "badge": "LAYER 5",
       "title": "APPLICATIONS",
       "accent": "#4ECDC4",
-      "revenue2026": ">$1B",
-      "revenueLabel": "Higgsfield annualized pace · September 24",
+      "revenue2026": "$55B+",
+      "revenueLabel": "Disclosed AI-app revenue, 2026 · DVC count",
       "marginRange": "Inference, human review, support and pricing",
       "growth": "Task economics"
     },
@@ -14,8 +14,8 @@
       "badge": "LAYER 4",
       "title": "FOUNDATION MODELS",
       "accent": "#4CB5AB",
-      "revenue2026": "$16.8B",
-      "revenueLabel": "Anthropic reported Q3 2026 revenue",
+      "revenue2026": "$89B+",
+      "revenueLabel": "Lab API and enterprise revenue, 2026 · DVC count",
       "marginRange": "Serving costs and partner distribution",
       "growth": "Serving economics"
     },
@@ -23,8 +23,8 @@
       "badge": "LAYER 3",
       "title": "CLOUD & INFRA",
       "accent": "#4A90D9",
-      "revenue2026": "~$733B",
-      "revenueLabel": "Selected-four CY2026 capex midpoint",
+      "revenue2026": "$730B",
+      "revenueLabel": "2026 capex guidance, top four",
       "marginRange": "Utilization, leases, depreciation and financing",
       "growth": "Asset economics"
     },
@@ -32,8 +32,8 @@
       "badge": "LAYER 2",
       "title": "SILICON",
       "accent": "#E8837C",
-      "revenue2026": "$115.8B",
-      "revenueLabel": "NVIDIA Q3 FY2027 revenue",
+      "revenue2026": "$520B+",
+      "revenueLabel": "AI-chip revenue run-rate, 2026 · DVC count",
       "marginRange": "Product mix, scarcity and development cost",
       "growth": "Supply economics"
     },
@@ -241,7 +241,7 @@
       "domain": "cursor.com",
       "letter": "C",
       "name": "Cursor",
-      "stat": "$4B ARR",
+      "stat": "~$4.6B annualized (Q3 2026)",
       "color": "#FF8C42",
       "desc": "$60B all-stock acquisition by SpaceX, signed Jun 16 and closed Aug 14"
     },

@@ -18,7 +18,7 @@
 <!-- GSAP 3.12 -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <link href="brand.css?v=20261119-visual" rel="stylesheet"/>
-<script src="evidence-additions-data.js?v=20261119-visual"></script><script src="evidence-visuals.js?v=20261128-d"></script><link href="evidence-visuals.css?v=20261119-visual" rel="stylesheet"/><link href="visual-deck.css?v=20261119-visual" rel="stylesheet"/></head>
+<script src="evidence-additions-data.js?v=20261119-visual"></script><script src="evidence-visuals.js?v=20261128-d"></script><link href="evidence-visuals.css?v=20261119-visual" rel="stylesheet"/><link href="visual-deck.css?v=20261119-visual" rel="stylesheet"/><link id="design-d-css" href="design-d.css?v=d14" rel="stylesheet"/><link href="design-d-slides.css?v=s6" rel="stylesheet"/><script src="design-d.js?v=d9"></script></head>
 <body>
 <!-- Top progress bar -->
 <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -118,7 +118,7 @@
 <a class="dive-deeper" data-slide-link="1">→ Full report</a>
 </section><section class="slide" data-position="2" data-slide="2" id="slide-2">
 <div class="slide-inner slide-1">
-<svg aria-hidden="true" class="house-svg" id="houseSvg" viewbox="0 0 800 500">
+<svg aria-hidden="true" class="house-svg" data-d-raw="" id="houseSvg" viewbox="0 0 800 500">
 <defs>
 <radialgradient cx="50%" cy="50%" id="sunGlow" r="50%">
 <stop offset="0%" stop-color="#FFE6A8" stop-opacity="0.95"></stop>
@@ -432,7 +432,7 @@
 </div>
 <div class="tk-item" style="--tk-c:#4285F4">
 <span class="tk-item-num tabnum">1B</span>
-<span class="tk-item-label"><strong>GOOGLE GEMINI</strong> MAU; AI Mode past <strong>1B</strong> MAU; ~<strong>90%</strong> of the F100 on Gemini Enterprise; <strong>22B tokens/min</strong> through the APIs.</span>
+<span class="tk-item-label"><strong>GOOGLE GEMINI</strong> MAU; AI Mode past <strong>1B</strong> MAU; ~<strong>90%</strong> of the F100 on Gemini Enterprise; <strong>nearly 32B tokens/min</strong> through the APIs (Q3 2026).</span>
 </div>
 <div class="tk-item" style="--tk-c:#1877F2">
 <span class="tk-item-num tabnum">1.2B</span>
@@ -473,7 +473,7 @@
 </div>
 <div class="mb-row">
 <div class="mb-row-top"><span class="mb-model">GPT-6.2 Astra</span><span class="mb-price tabnum">$8/$40</span></div>
-<span class="mb-note">Nov 17, 20% below GPT-6 Astra · OpenAI’s top tier still matches Anthropic’s price point. GPT-5.6 Sol (Jul 9, billed as 54% more token-efficient on coding) is on a $4/$20 promotion through at least Nov 21 (standard $5/$30).</span>
+<span class="mb-note">Nov 17, 20% below GPT-6 Astra · OpenAI’s top tier still matches Anthropic’s price point.</span>
 </div>
 </div>
 <span class="mb-lane-foot">The top eased 20% while the floor fell 10×.</span>
@@ -502,8 +502,8 @@
 <span class="mb-note">Generally available Oct 13 at an introductory price, $4/$20 from Dec 1; leads 12 of 18 benchmarks in Google’s table. Flash 3.6/3.8: $0.75/$3.75 through Dec 31.</span>
 </div>
 <div class="mb-row">
-<div class="mb-row-top"><span class="mb-model">Meta Muse Spark 1.1</span><span class="mb-price tabnum">$1.25/$4.25</span></div>
-<span class="mb-note">Meta's <strong>first paid Model API</strong>. Its first frontier model, <strong>Muse Wonder</strong> ($4/$20, 1M context), followed on Oct 12.</span>
+<div class="mb-row-top"><span class="mb-model">Meta Muse Spark 1.3</span><span class="mb-price tabnum">$1.25/$4.25</span></div>
+<span class="mb-note">Meta's <strong>first paid Model API</strong>. Its first frontier model, <strong>Muse Wonder</strong>, followed on Oct 12; Meta has not published its price.</span>
 </div>
 </div>
 </div>
@@ -520,7 +520,7 @@
 </div>
 <div class="mb-row">
 <div class="mb-row-top"><span class="mb-model">Qwen3.8 · DeepSeek V4-Pro</span><span class="mb-price tabnum">2.4T · 1.6T</span></div>
-<span class="mb-note">Qwen3.8 2.4T-A95B (Aug 12) and DeepSeek V4-Pro 1.6T / 49B (Aug 13, MIT). West answers: Meta Muse Spark Open 816B (Oct 15), Reflection Beam (Oct 16).</span>
+<span class="mb-note">Qwen3.8 2.4T-A95B (Aug 12) and DeepSeek V4-Pro 1.6T / 49B (Aug 13, MIT; its API now routes to V4.1-Flash). West answers: Meta Muse Spark Open 816B (Oct 15), Reflection Beam (Oct 16).</span>
 </div>
 </div>
 <span class="mb-lane-foot">Open weights now win on scale and ownability — not on price.</span>
@@ -717,9 +717,9 @@
 </div>
 <div class="sp-gap">
 <div class="sp-gap-row">
-<span class="sp-gap-label">Committed across 13 hyperscaler nuclear deals</span>
+<span class="sp-gap-label">Contracted by big tech for new US nuclear (2025)</span>
 <div class="sp-gap-track">
-<div class="sp-gap-fill sp-gap-fill--committed" data-target="100"><span class="tabnum">9.8 GW</span></div>
+<div class="sp-gap-fill sp-gap-fill--committed" data-target="100"><span class="tabnum">10 GW+</span></div>
 </div>
 </div>
 <div class="sp-gap-row">
@@ -742,7 +742,7 @@
 </div>
 <div class="sp-bridge-item">
 <span class="sp-bridge-num tabnum">H2 2027–28</span>
-<span class="sp-bridge-label"><strong>Three Mile Island / Crane</strong> — 835 MW on a 20-year PPA, ~$16B restart. Produces no power until H2 2027 at the earliest.</span>
+<span class="sp-bridge-label"><strong>Three Mile Island / Crane</strong> — 835 MW on a 20-year PPA, ~$1.6B restart. Produces no power until H2 2027 at the earliest.</span>
 </div>
 </div>
 </div>
@@ -780,15 +780,15 @@
 </div>
 <div class="aa-layer-detail">
 <div class="aa-detail-tools">
-<span class="aa-tool-chip aa-tool-chip--dvc aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">CopilotKit <span class="aa-stars tabnum">38.1K ★</span> <span class="aa-dvc-badge">DVC</span></span>
-<span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">Vercel AI SDK <span class="aa-stars tabnum">27.4K ★</span></span>
-<span class="aa-tool-chip aa-tool-chip--dvc aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">AG-UI <span class="aa-stars tabnum">16.6K ★</span> <span class="aa-dvc-badge">DVC</span></span>
+<span class="aa-tool-chip aa-tool-chip--dvc aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">CopilotKit <span class="aa-stars tabnum">39.0K ★</span> <span class="aa-dvc-badge">DVC</span></span>
+<span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">Vercel AI SDK <span class="aa-stars tabnum">28.3K ★</span></span>
+<span class="aa-tool-chip aa-tool-chip--dvc aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">AG-UI <span class="aa-stars tabnum">22.1K ★</span> <span class="aa-dvc-badge">DVC</span></span>
 <span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">Streamlit</span>
 <span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">Gradio</span>
 </div>
 <div class="aa-detail-stat">
-<span class="aa-stat-number tabnum">16.6K</span>
-<span class="aa-stat-label">GitHub ★ in 17 months — AG-UI is becoming the standard event protocol for agent-to-user interaction.</span>
+<span class="aa-stat-number tabnum">22.1K</span>
+<span class="aa-stat-label">GitHub ★ in 19 months — AG-UI is becoming the standard event protocol for agent-to-user interaction.</span>
 </div>
 </div>
 </div>
@@ -810,7 +810,7 @@
 </div>
 <div class="aa-layer-detail">
 <div class="aa-detail-tools">
-<span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">LangGraph <span class="aa-stars tabnum">129K ★</span></span>
+<span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">LangGraph <span class="aa-stars tabnum">45.6K ★</span></span>
 <span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">CrewAI</span>
 <span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">AutoGen</span>
 <span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">Semantic Kernel</span>
@@ -840,7 +840,7 @@
 </div>
 <div class="aa-layer-detail">
 <div class="aa-detail-tools">
-<span class="aa-tool-chip aa-tool-chip--dvc aa-tool-chip--funded aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">mem0 <span class="aa-stars tabnum">67.3K ★</span> <span class="aa-dvc-badge">DVC</span></span>
+<span class="aa-tool-chip aa-tool-chip--dvc aa-tool-chip--funded aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">mem0 <span class="aa-stars tabnum">69.6K ★</span> <span class="aa-dvc-badge">DVC</span></span>
 <span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">Letta / MemGPT</span>
 <span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">Zep</span>
 <span class="aa-tool-chip aa-tool-chip--funded aa-tool-chip--has-tip" data-tip="&lt;strong&gt;Kite&lt;/strong&gt;&lt;br&gt;Memory &amp; context management for AI agents.">Kite</span>
@@ -867,7 +867,7 @@
 <div class="aa-layer-detail">
 <div class="aa-detail-tools">
 <span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">MCP</span>
-<span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">A2A <span class="aa-stars tabnum">26.2K ★</span></span>
+<span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">A2A <span class="aa-stars tabnum">26.7K ★</span></span>
 <span class="aa-tool-chip aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">Function Calling</span>
 <span class="aa-tool-chip aa-tool-chip--funded aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">Browserbase</span>
 <span class="aa-tool-chip aa-tool-chip--funded aa-tool-chip--has-tip" data-tip="Illustrative agent-stack company. Current operating or financing metrics are not inferred.">Composio</span>
@@ -967,7 +967,7 @@
 </div>
 </div>
 </div>
-<span class="stat-source" style="text-align:center">Sources: Crunchbase, TechCrunch, GitHub, npm, PyPI · 2025–2026</span>
+<span class="stat-source" style="text-align:center">Sources: Crunchbase, TechCrunch, GitHub (stars as of Nov 29, 2026), npm, PyPI · 2025–2026</span>
 </div>
 </div>
 <a class="dive-deeper" data-slide-link="10">→ Dive deeper</a>
@@ -987,7 +987,7 @@
 <span class="cc-lane-from">Independent tool</span>
 <span class="cc-lane-arrow">↓</span>
 <span class="cc-lane-to">Cursor → SpaceX (xAI)</span>
-<span class="cc-lane-note"><strong>$4B ARR</strong>; $60B all-stock acquisition signed <strong>Jun 16</strong> and <strong>closed Aug 14</strong>. The IDE and frontier-model ambitions now sit inside one public-company structure.</span>
+<span class="cc-lane-note"><strong>~$4.6B annualized (Q3)</strong>; $60B all-stock acquisition signed <strong>Jun 16</strong> and <strong>closed Aug 14</strong>. The IDE and frontier-model ambitions now sit inside one public-company structure.</span>
 </div>
 <div class="cc-lane">
 <span class="cc-lane-from">Model-layer surface</span>
@@ -1008,7 +1008,7 @@
 <span class="cc-lane-note">Meta entered coding directly on <strong>Jul 9</strong> with Muse Spark 1.1 at $1.25/$4.25 — its first paid Model API.</span>
 </div>
 </div>
-<p class="cc-flow-sub" style="margin-top:9px">Margin note: Cursor’s reported gross margin is close to negative on token pass-through, which makes a <strong style="color:#E8E9ED">~15× LTM ARR</strong> acquisition multiple the expected outcome for this cost structure, not a discount.</p>
+<p class="cc-flow-sub" style="margin-top:9px">Margin note: Cursor’s reported gross margin is close to negative on token pass-through, which makes a price of <strong style="color:#E8E9ED">about 15× its ARR at signing</strong> ($4B in June) the expected outcome for this cost structure, not a discount.</p>
 </div>
 <p class="slide-source">Source: <a href="https://www.sonarsource.com/state-of-code-developer-survey-report.pdf" rel="noopener" target="_blank">SonarSource 2026 State of Code Developer Survey</a> (42% AI-authored code, 72% daily use among triers). Stack Overflow 2026 — 73% of AI-assistant users use them daily (Oct 6) — as secondary signal.</p>
 </div>
@@ -1205,7 +1205,7 @@
 <span class="hcs-gate-title">LIABILITY</span>
 <span class="hcs-gate-sub">decides what gets deployed</span>
 <ul class="hcs-gate-list">
-<li><strong class="tabnum">76.6%</strong> of harmful errors across every tested clinical AI were <strong>omissions</strong>, with potential for severe harm in up to <strong>24.6%</strong> of cases — NOHARM, 100 real cases across 10 specialties and 31 models; not peer-reviewed, disputed.</li>
+<li>More than <strong class="tabnum">80%</strong> of harmful errors across the tested clinical AI were <strong>omissions</strong>, with potential for severe harm in up to <strong>24.6%</strong> of cases — NOHARM v4, 1,100 tasks across 20 LLMs and 4 clinical tools; not peer-reviewed.</li>
 <li>OpenAI sued for the <strong>unauthorized practice of medicine</strong> one day before Health in ChatGPT launched.</li>
 </ul>
 </div>
@@ -1249,7 +1249,7 @@
 <div class="tk-strip" style="margin-top:14px">
 <div class="tk-strip-head">
 <span class="tk-strip-tag" style="background:#F4B6A9">FUNDING RAN AHEAD OF DELIVERY</span>
-<span class="tk-strip-warn">Humanoid funding hit $8.6B in 2026 by late July — 1.8× all of 2025 — with two public-market events. The delivery ledger has not moved with the cap table.</span>
+<span class="tk-strip-warn">Humanoid funding reached $11.9B in 2026 through Nov 23, more than double 2025’s $4.8B (Dealroom), with two public-market events. The delivery ledger has not moved with the cap table.</span>
 </div>
 <div class="tk-items">
 <div class="tk-item" style="--tk-c:#FFD720">
@@ -1258,7 +1258,7 @@
 </div>
 <div class="tk-item" style="--tk-c:#2080D6">
 <span class="tk-item-num tabnum">~$2.5B</span>
-<span class="tk-item-label"><strong>AGILITY ROBOTICS</strong> going public via SPAC, raising $620M+ gross expected — the S-4 is effective (Oct 13) and holders vote on Nov 2 — and its CEO declined to promise a home robot.</span>
+<span class="tk-item-label"><strong>AGILITY ROBOTICS</strong> listed on Nasdaq (AGLT) in November through its SPAC merger, with about $465M of gross proceeds, and its CEO declined to promise a home robot.</span>
 </div>
 <div class="tk-item" style="--tk-c:#8CC0EE">
 <span class="tk-item-num">PUBLIC-MARKET PLANS</span>
@@ -1313,14 +1313,38 @@
 <p class="kl-kicker">Not a bubble — a repricing with a mechanism. Public markets have started marking the private book, and concentration (OpenAI + Anthropic took <strong>43%</strong> of every H1 2026 venture dollar) is now market structure rather than a warning. You are not late to a trend; you are early to a restructuring.</p>
 </div>
 <a class="dive-deeper" data-slide-link="18">→ Dive deeper</a>
+</section><section class="slide slide--cover slide--closing" data-position="19" data-slide="19" id="slide-19">
+<div class="slide-inner cover-inner">
+<div aria-hidden="true" class="cover-blocks">
+<div class="cover-block cover-block--white">
+<span class="cover-wordmark">Davidovs<br/>Venture<br/>Collective</span>
+</div>
+<div class="cover-block cover-block--teal"></div>
+<div class="cover-block cover-block--salmon"></div>
+<div class="cover-block cover-block--gold"></div>
+<div class="cover-block cover-block--navy"></div>
+<div class="cover-block cover-block--blue"></div>
+</div>
+<div class="cover-content">
+<p class="cover-eyebrow">DVC</p>
+<h1 class="cover-title">INVEST WITH US</h1>
+<p class="cover-subtitle">DVC invests across the AI stack.</p>
+<p class="cover-tagline">Applications, models, infrastructure, silicon and energy: the five layers in this report.</p>
+<div class="cover-cta">
+<a class="d-btn d-btn-primary" href="https://app.theoss.ai/invest?utm_source=state-of-ai&amp;utm_medium=slides-end&amp;utm_campaign=soai-nov-2026" rel="noopener" target="_blank">Apply to invest with us →</a>
+<span class="cover-cta-url">or visit <a href="https://app.theoss.ai/invest?utm_source=state-of-ai&amp;utm_medium=slides-end&amp;utm_campaign=soai-nov-2026" rel="noopener" target="_blank">app.theoss.ai/invest</a></span>
+</div>
+</div>
+</div>
+<a class="dive-deeper" data-slide-link="19">→ Full report</a>
 </section></main>
 <!-- Hint at bottom -->
 <div class="nav-hint">← →  Space  ·  Esc to exit</div>
 <script src="logo-names.js?v=20261128-d"></script>
 <script src="logos.js?v=20261119-visual"></script>
-<script src="slides-data.js?v=20261128-d"></script>
+<script src="slides-data.js?v=20261129-d"></script>
 <script src="attack-angles.js?v=20261119-visual"></script>
-<script src="visual-deck.js?v=20261119-visual"></script><script src="slides.js?v=20261119-visual"></script>
+<script src="visual-deck.js?v=20261129-d"></script><script src="slides.js?v=20261119-visual"></script>
 <script>
 /* Slide 12 — Three attack angles: scroll affordance wiring.
  * Toggles data-can-scroll / data-at-bottom on the wrapper so CSS can

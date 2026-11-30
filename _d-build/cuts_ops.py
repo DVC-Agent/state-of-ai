@@ -1229,10 +1229,11 @@ rep('design-d.css?v=d14', 'design-d.css?v=d16', 'Nov 30 · design-d.css cache ve
 
 # ============ Logic audit, Nov 30 (Tony's picks: all but 3, 11, 12; the three "Where the money flows" rivers stay untouched) ============
 # ---- Group A · figures that contradicted each other ----
-# 2 · The application-layer intro no longer claims the apps take most of the value; the first tile shows the pass-through it is built on.
+# 2 · The application-layer thesis stays as Nick wrote it (Tony, Nov 30: with ChatGPT and Claude counted as applications it holds);
+# one sentence ties it to the figures beside it, and the first tile shows the API pass-through.
 rep('<p class="d-lede">Top AI application companies by annualized recurring revenue. The application layer is the fastest-growing segment of AI revenue; in every past computing wave it is where most value accrued.</p>',
-    '<p class="d-lede">The biggest AI products by annualized revenue. Two labs take most of what users pay for AI; the AI-native application layer is about $13B of disclosed revenue.</p>',
-    'audit 2 · application-layer intro')
+    '<p class="d-lede">Top AI application companies by annualized revenue. The application layer is the fastest-growing segment of AI revenue; in every past computing wave it is where most value accrued. Counting ChatGPT and Claude, users pay AI applications about $57B a year; AI-native apps outside the labs are about $13B of that.</p>',
+    'audit 2 · application-layer intro: thesis kept, tied to the figures')
 rep('<div><strong class="tabnum">~$35B</strong><span>flows to inference and infrastructure: 30–75% of app revenue is consumed by compute</span></div>',
     '<div><strong class="tabnum">~$7B</strong><span>of app revenue goes back to the labs as API fees: 40–60% for AI-native apps, more for coding agents (DVC estimate)</span></div>',
     'audit 2 · pass-through tile')
@@ -1249,10 +1250,11 @@ rep('Waymo already delivers ~500,000 paid rides per week with ~3,871 vehicles',
 # 14, 15 · Macro tiles: the Ramp figure once; the Gartner total (hardware and construction included) is not comparable with Layer 5.
 drop('of businesses in Ramp’s October sample pay for AI', 'audit 14 · duplicate Ramp tile')
 drop('projected worldwide AI spending in 2026', 'audit 15 · Gartner tile')
-# 17 · Subscriptions are a third of the labs' revenue by the report's own count.
+# 17 · The subscriptions thesis stays (Tony, Nov 30: a flat subscription is an on-ramp; the revenue does not cover the compute behind it).
+# Figures: subscriptions ~$40B a year for the two labs; Anthropic compute $9,863M in Q3 (S-1/A), against $14-17B a year of Claude subscriptions.
 rep('<p class="biz-paradigm-desc">Useful on-ramp / distribution bundle — not the value-capture engine.</p>',
-    '<p class="biz-paradigm-desc">Subscriptions bring the two labs about $40B a year (ChatGPT ~$25B, Claude $14–17B). Ads are about $1B.</p>',
-    'audit 17 · subscriptions card')
+    '<p class="biz-paradigm-desc">Useful on-ramp / distribution bundle — not the value-capture engine. ChatGPT and Claude subscriptions bring about $40B a year, while Anthropic’s compute bill alone was $9.9B in Q3, more than twice its subscription revenue.</p>',
+    'audit 17 · subscriptions card: thesis kept, with the figures behind it')
 # 18 · One spelling for Higgsfield's run-rate; ElevenLabs shows revenue like its neighbours.
 rep('<span class="mf-pill-val tabnum" data-visual-metric="voiceEnterprise">55% enterprise</span>', '<span class="mf-pill-val tabnum">$600M</span>', 'audit 18 · ElevenLabs pill value')
 rep('data-tooltip="55% · Revenue mix disclosed September 30, 2026. Enterprise share of company revenue, not share of the voice market.">\n<span class="mf-pill-name">ElevenLabs</span>',
@@ -1279,10 +1281,7 @@ remove('<div class="pai-market-arrow anim-fade">', 'audit 37 · humanoid $0.5B t
 # ---- Group D · stale ----
 # 44 · Groq is inside NVIDIA's own inference architecture now (licence and acqui-hire, Dec 2025).
 rep('<span class="chip">Cerebras</span><span class="chip">Groq LPU</span>', '<span class="chip">Cerebras</span>', 'audit 44 · Groq out of challengers')
-# 46 · The trillion-dollar AI companies exist, on usage fees and subscriptions.
-rep('<strong>The next trillion-dollar company might run on a business model we haven\'t seen yet.</strong> Subscriptions, usage-based pricing, ads, marketplaces, agent-to-agent payments — AI is still auditioning revenue models, and the winners may not look like any software company that came before.',
-    '<strong>The first trillion-dollar AI companies run on two old models: usage fees and subscriptions.</strong> Anthropic listed at about $1.5T on API consumption and subscriptions; OpenAI, last valued at $1.25T, adds business plans and a young ads line. Outcome pricing and agent-to-agent payments are still being tested.',
-    'audit 46 · Business Models opener')
+# 46 · The Business Models lead stays as Nick wrote it (Tony, Nov 30: a public valuation is not a business model; the thesis is about models still to come).
 # 47 · "Branding restraint" (Mythos, GPT-5.5-Cyber) is two model generations old.
 drop('A new pattern: branding restraint.', 'audit 47 · branding restraint')
 # ---- Group E · text ----
@@ -1428,7 +1427,7 @@ rep('<span class="stat-source">Source: NVIDIA GTC, 2025–2026</span>',
 rep('<span class="pai-tier-val accent-teal">FSD neural nets</span>\n<span class="stat-source">Source: Tesla Q2 2026 Update</span>',
     '<span class="pai-tier-val accent-teal">In production at Fremont; no deliveries</span>\n<span class="stat-source">Source: Tesla Q3 2026 Update, Oct 21</span>', 'audit 29 · Tesla Optimus')
 # 42 + 19 · Meta, in order and up to November 2026.
-rep('<span class="rabbit-hole-title">Meta: Weakest AI Can Still Win</span>', '<span class="rabbit-hole-title">Meta: Distribution First, Models Catching Up</span>', 'audit 42 · Meta title')
+# The title "Meta: Weakest AI Can Still Win" stays (Tony, Nov 30); only the body is brought up to November 2026.
 rep('Meta can stuff AI into Facebook, Instagram, WhatsApp, Messenger, ad tools, smart glasses and creator tools across billions of users — even with a weaker model.',
     'Meta can put AI into Facebook, Instagram, WhatsApp, Messenger, ad tools, smart glasses and creator tools across billions of users, even with a weaker model. Muse, its personal agent, launched on Sep 8, 2026 and passed 10M accounts in the US and Canada by Oct 21, about a quarter of them daily users.',
     'audit 42 · Meta distribution + Muse')

@@ -911,7 +911,7 @@ function appendSafeTipMarkup(target, markup) {
     // ── 3. model logos band (rotating) ──
     // Aug 3, 2026 flagship set — the point of the rotation is that the model
     // underneath the application is interchangeable.
-    const modelPool = ['Claude Fable 5', 'GPT-5.6 Sol', 'Grok 4.5', 'Gemini 3.6 Flash', 'Kimi K3', 'DeepSeek V4', 'Muse Spark 1.1', 'Claude Sonnet 5'];
+    const modelPool = ['Claude Fable 5.2', 'GPT-6.2 Astra', 'Gemini 4 Carbon', 'Grok 4.7', 'Kimi K3', 'DeepSeek V4.1', 'Muse Wonder', 'Claude Opus 5.5'];
     const modelSlots = 5;
     const modelY = 440;
     const modelTexts = [];
@@ -1101,11 +1101,11 @@ function appendSafeTipMarkup(target, markup) {
     window.addEventListener('resize', hideTip);
   }
 
-  // ─── SLIDE 9 — Vibe coding cards ───
+  // ─── SLIDE 11 — Personal agents cards ───
   ANIMATIONS[11] = function () {
     const grid = document.getElementById('vibeGrid');
     if (!grid || grid.children.length) return;
-    (D.vibeCoding || []).forEach(c => {
+    (D.personalAgents || []).forEach(c => {
       const card = document.createElement('div');
       card.className = 'vibe-card' + (c.dvc ? ' vibe-card--dvc' : '');
       card.innerHTML = `

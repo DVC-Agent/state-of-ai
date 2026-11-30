@@ -7,20 +7,15 @@
     D.hyperscalerCapex.y2026Label='$730B';
     D.labLeadership.anthropic.runRate=M.anthropicRevenue.display+' reported Q3 revenue';
     D.labLeadership.openai.runRate=M.openaiRevenue.display+' annualized September pace';
-    D.stackLayers[2].revenue2026='$730B';
-    D.vibeCoding.forEach(function(c){
-      if(c.name==='Cursor'){c.stat='Inference-heavy tool';c.desc='Tool economics differ from high-margin SaaS. Not a service operator.';}
-      if(c.name==='Claude Code'){c.stat='Model + coding surface';c.desc='Runtime, distribution and tool access matter alongside model capability.';}
-      if(c.name==='Work + Codex'){c.stat='Platform distribution';c.desc='A coding surface inside a broader enterprise product.';}
-      if(c.name==='Muse Spark'){c.name='Meta';c.stat='Muse Wonder';c.desc='October model release. No unverified price or weight-status inference.';}
-    });
+    D.stackLayers[2].revenue2026='$1.1T';
   }
   // Preserve the original barbell and all model-lane rows. The presentation
   // shows the relationship first; the release catalog opens on demand.
   var laneLabels=[
     'Astra · Fable',
     'Sol · Sonnet · Luna · Haiku',
-    'DeepSeek · Kimi · GLM'
+    'DeepSeek · Kimi · GLM',
+    'Mythos · pre-release review · cyber models'
   ];
   document.querySelectorAll('#slide-6 .mb-lane').forEach(function(lane,i){
     var rows=Array.from(lane.querySelectorAll('.mb-row'));if(!rows.length)return;

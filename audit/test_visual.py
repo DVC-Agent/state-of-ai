@@ -6,11 +6,15 @@ import subprocess, json, hashlib, re
 
 R=Path(__file__).resolve().parent.parent
 results={}
+# IDs retired on purpose in the Nov 30, 2026 review, when these blocks were removed: the GPU-server calculator
+# (dep*), the Great Reallocation (gr*), the capex guidance-range toggles (gapToggle, slide7GapToggle), the two-bar
+# electricity chart (energyChart) and the financing-checks chart (aumBars).
+RETIRED_IDS={"depDepreciation","depBreakeven","depMargin","depProfit","grPanelFear","grPanelData","grBars","gapToggle","slide7GapToggle","energyChart","aumBars"}
 for name,cover in [("index.html","#sec-0"),("slides.html","#slide-1")]:
     base=BeautifulSoup((R/"versions/pre-seven-chapters"/name).read_text(),"html.parser")
     live=BeautifulSoup((R/name).read_text(),"html.parser")
     ids=lambda soup:{x["id"] for x in soup.select("[id]")}
-    assert not ids(base)-ids(live),(name,"Missing original IDs",ids(base)-ids(live))
+    assert not ids(base)-ids(live)-RETIRED_IDS,(name,"Missing original IDs",ids(base)-ids(live)-RETIRED_IDS)
     # The slide cover carries the edition month; the cover is otherwise frozen.
     edition=lambda node: re.sub(r"Scan or visit · [A-Z][a-z]+ 2026","Scan or visit · <edition> 2026",str(node))
     assert edition(base.select_one(cover))==edition(live.select_one(cover)),(name,"Cover changed")
@@ -21,7 +25,7 @@ for name,cover in [("index.html","#sec-0"),("slides.html","#slide-1")]:
         u=(x.get("src") or x.get("href")).split("?")[0].split("#")[0]
         if u and not u.startswith(("http:","https:","//","data:")) and not (R/u).exists():missing.append(u)
     assert not missing,(name,"Missing local assets",missing)
-    results[name]={"all_original_ids_retained":True,"cover_exact":True,"duplicate_ids":0,"missing_local_assets":0,
+    results[name]={"all_original_ids_retained":not (ids(base)-ids(live)),"retired_ids":sorted((ids(base)-ids(live))&RETIRED_IDS),"cover_exact":True,"duplicate_ids":0,"missing_local_assets":0,
                    "original_words":len(base.get_text(" ",strip=True).split()),"new_total_words_including_depth":len(live.get_text(" ",strip=True).split())}
 report=BeautifulSoup((R/"index.html").read_text(),"html.parser")
 assert len(report.select(".visual-chapter"))==7
@@ -43,17 +47,19 @@ for name,expected in baseline["files"].items():
 results["backup"]={"unchanged_original_files":verified}
 extra=json.loads(subprocess.check_output(["node","-e","require('./facts-data.js');require('./narrative-data.js');require('./evidence-additions-data.js');console.log(JSON.stringify(EVIDENCE_ADDITIONS))"],cwd=R))
 bench=extra["benchmarks"];compute=extra["compute"]
-assert len(bench["rows"])==19
+# Nov 30, 2026: the launch-day vendor table (19 rows) gave way to four independent leaderboards for the current flagships.
+assert bench["models"]==["Claude Fable 5.2","GPT-6.2 Astra","Gemini 4 Carbon","Claude Opus 5.5"]
+assert len(bench["rows"])==4
 assert all(len(row["scores"])==4 for row in bench["rows"])
-assert sum(v is None for row in bench["rows"] for v in row["scores"])==3
-assert bench["rows"][3]["scores"]==[19.6,5.4,6.7,3.8]
-assert bench["rows"][5]["scores"]==[55,65.5,56.3,62.3]
-assert bench["rows"][18]["scores"][:2]==[68,68]
+assert sum(v is None for row in bench["rows"] for v in row["scores"])==0
+assert bench["rows"][0]["scores"]==[65,62,60,59]
+assert bench["rows"][1]["scores"]==[70.06,66.36,68.83,68.7]
+assert bench["rows"][3]["scores"]==[58,53,55,58]
 assert compute["quarters"][-2:]==["Q3 2026 E","Q4 2026 E"]
 assert [compute[k][-1] for k in ["pre","post","inference"]]==[7,55,38]
 assert [compute[k][-2] for k in ["pre","post","inference"]]==[10,53,37]
 assert all(99<=sum(compute[k][i] for k in ["pre","post","inference"])<=101 for i in range(12))
-results["added_evidence"]={"benchmark_rows":19,"score_cells":76,"missing_not_zero":3,"compute_quarters":12,"both_last_quarters_marked_E":True,"scope":compute["scope"],"source_vintage":compute["vintage"]}
+results["added_evidence"]={"benchmark_rows":4,"score_cells":16,"missing_not_zero":0,"compute_quarters":12,"both_last_quarters_marked_E":True,"scope":compute["scope"],"source_vintage":compute["vintage"]}
 results["graphics"]=manifest
 results["limitations"]="DOM invariants are not browser rendering or factual verification. See browser QA evidence for rendered checks; historical source series retain their own dates and methods."
 (R/"audit/visual-structural-results.json").write_text(json.dumps(results,indent=2))

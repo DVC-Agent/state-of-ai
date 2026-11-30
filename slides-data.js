@@ -5,8 +5,8 @@
       "badge": "LAYER 5",
       "title": "APPLICATIONS",
       "accent": "#4ECDC4",
-      "revenue2026": "$55B+",
-      "revenueLabel": "Disclosed AI-app revenue, 2026 · DVC count",
+      "revenue2026": "~$57B",
+      "revenueLabel": "AI applications, 2026, ChatGPT and Claude included · DVC count",
       "marginRange": "Inference, human review, support and pricing",
       "growth": "Task economics"
     },
@@ -14,8 +14,8 @@
       "badge": "LAYER 4",
       "title": "FOUNDATION MODELS",
       "accent": "#4CB5AB",
-      "revenue2026": "$89B+",
-      "revenueLabel": "Lab API and enterprise revenue, 2026 · DVC count",
+      "revenue2026": "~$110B",
+      "revenueLabel": "Lab API and enterprise revenue, 2026",
       "marginRange": "Serving costs and partner distribution",
       "growth": "Serving economics"
     },
@@ -23,8 +23,8 @@
       "badge": "LAYER 3",
       "title": "CLOUD & INFRA",
       "accent": "#4A90D9",
-      "revenue2026": "$730B",
-      "revenueLabel": "2026 capex guidance, top four",
+      "revenue2026": "$1.1T",
+      "revenueLabel": "2026 data-centre capex, all buyers",
       "marginRange": "Utilization, leases, depreciation and financing",
       "growth": "Asset economics"
     },
@@ -54,16 +54,16 @@
   },
   "inferenceCost": [],
   "inferenceCostDrop": null,
-  "inferenceBarbell": "Small models $0.10/$0.50; workhorse $2/$10; premium $10/$50; list prices, not cost per successful task.",
+  "inferenceBarbell": "Small models $0.10/$0.50; workhorse $2/$10; premium $8/$40; list prices, not cost per successful task.",
   "appLayer": [
     {
       "name": "Anthropic",
-      "val": "$16.8B Q3",
+      "val": "$81B run-rate",
       "color": "#4CB5AB"
     },
     {
       "name": "OpenAI",
-      "val": "~$50B pace",
+      "val": "~$70B pace",
       "color": "#4CB5AB"
     },
     {
@@ -81,26 +81,26 @@
     },
     {
       "name": "ElevenLabs",
-      "val": "55% enterprise",
+      "val": "$600M ARR",
       "color": "#4CB5AB"
     }
   ],
   "labLeadership": {
     "anthropic": {
-      "runRate": "$16.8B reported Q3 revenue",
+      "runRate": "$81B run-rate at October 31, 2026",
       "enterprise": "44.8% of Ramp businesses pay Anthropic"
     },
     "openai": {
-      "runRate": "Nearly $50B annualized September revenue",
-      "caveat": "Prior nearly $70B figure corrected October 8"
+      "runRate": "About $70B annualized at the end of September, partner sales included",
+      "caveat": "About $50B on OpenAI’s own net basis (FT, October 8)"
     },
     "disclosure": "Private results are reported and unaudited; accounting scope and periods differ."
   },
   "modelBarbell": {
     "premiumAgentic": [
       {
-        "model": "Claude Fable 5.1 / GPT-6 Astra",
-        "price": "$10/$50",
+        "model": "Claude Fable 5.2 / GPT-6.2 Astra",
+        "price": "$8/$40",
         "note": "Standard input/output per million tokens"
       }
     ],
@@ -116,7 +116,7 @@
         "note": "Haiku up to 100K input tokens; higher above threshold"
       },
       {
-        "model": "Gemini 4 Argon",
+        "model": "Gemini 4 Carbon",
         "price": "$2/$10 introductory",
         "note": "Through November 30; then $4/$20"
       },
@@ -236,55 +236,47 @@
       "desc": "Auth, permissions, sandboxes"
     }
   ],
-  "vibeCoding": [
-    {
-      "domain": "cursor.com",
-      "letter": "C",
-      "name": "Cursor",
-      "stat": "~$4.6B annualized (Q3 2026)",
-      "color": "#FF8C42",
-      "desc": "$60B all-stock acquisition by SpaceX, signed Jun 16 and closed Aug 14"
-    },
-    {
-      "domain": "claude.ai",
-      "letter": "A",
-      "name": "Claude Code",
-      "stat": "Sonnet 5 default",
-      "color": "#D4A574",
-      "desc": "Default surface for Sonnet 5 from Jul 1 · ~$2.5B annualized"
-    },
-    {
-      "domain": "lovable.dev",
-      "letter": "L",
-      "name": "Lovable",
-      "stat": "$600M annualized revenue",
-      "color": "#7C4DFF",
-      "desc": "September 24 company disclosure. No current employee denominator."
-    },
-    {
-      "domain": "openai.com",
-      "letter": "O",
-      "name": "Work + Codex",
-      "stat": "~10M WAU",
-      "color": "#10A37F",
-      "desc": "OpenAI platform bundle · doubled from 6M in nine days"
-    },
-    {
-      "domain": "meta.com",
-      "letter": "M",
-      "name": "Muse Spark",
-      "stat": "$1.25/$4.25",
-      "color": "#1877F2",
-      "desc": "Meta entered coding Jul 9 — its first paid Model API"
-    },
+  "personalAgents": [
     {
       "domain": "wabi.ai",
       "letter": "W",
       "name": "Wabi",
-      "stat": "$20M pre-seed",
+      "stat": "$1.25B valuation",
       "color": "#4ECDC4",
-      "desc": "Software creation, reimagined",
+      "desc": "Builds mini-apps for you and your group chats · $55M Series A, Oct 29",
       "dvc": true
+    },
+    {
+      "domain": "meta.com",
+      "letter": "M",
+      "name": "Muse (Meta)",
+      "stat": "10M+ accounts",
+      "color": "#1877F2",
+      "desc": "Email, travel, forms and purchases, also in WhatsApp · US and Canada, Oct 21"
+    },
+    {
+      "domain": "instinct.com",
+      "letter": "I",
+      "name": "Instinct",
+      "stat": "$10B valuation",
+      "color": "#FF8C42",
+      "desc": "Its own phone and computer; you text or call it · $1B Series C, Sep 28"
+    },
+    {
+      "domain": "poke.com",
+      "letter": "P",
+      "name": "Poke",
+      "stat": "100M+ messages in 3 months",
+      "color": "#7C4DFF",
+      "desc": "Lives in your texts and messages you first · bought by Cognition, Jul 23"
+    },
+    {
+      "domain": "openclaw.ai",
+      "letter": "O",
+      "name": "OpenClaw",
+      "stat": "395K GitHub stars",
+      "color": "#E07A5F",
+      "desc": "Open-source agent you host yourself · stars, not users"
     }
   ],
   "vibeStats": {

@@ -15,7 +15,7 @@ html.design-d .slide[data-slide="15"] .slide-attack-stage { min-height: 0; overf
 html.design-d .su-foot { margin-bottom: 48px; }
 
 /* Closing slide (Invest with us): reuses the cover layout; the call to action is the report's primary button. */
-html.design-d #slide-19 .slide-inner { max-height: none !important; overflow: visible !important; }
-html.design-d #slide-19 .cover-cta { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-html.design-d #slide-19 .cover-cta-url { font-size: 14px; line-height: 20px; color: var(--d-text2); }
-html.design-d #slide-19 .cover-cta-url a { color: var(--d-navy); text-decoration: underline; text-underline-offset: 3px; }
+html.design-d .slide--closing .slide-inner { max-height: none !important; overflow: visible !important; }
+html.design-d .slide--closing .cover-cta { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+html.design-d .slide--closing .cover-cta-url { font-size: 14px; line-height: 20px; color: var(--d-text2); }
+html.design-d .slide--closing .cover-cta-url a { color: var(--d-navy); text-decoration: underline; text-underline-offset: 3px; }

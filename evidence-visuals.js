@@ -7,24 +7,25 @@
     if(!el || el.dataset.benchMounted)return;el.dataset.benchMounted='true';
     var b=D.benchmarks,all=false;
     el.classList.add('benchmark-picture');
-    el.innerHTML='<div class="evidence-picture-head"><div><h3>Different jobs. Different leaders.</h3><p>Google’s Gemini 4 Argon launch table, Oct 13, 2026: 19 results on 18 benchmarks. Task performance, not a universal model ranking.</p></div><button class="evidence-switch" type="button" aria-pressed="false">All 19 results</button></div><div class="bench-grid-scroll"><div class="bench-grid"></div></div><div class="bench-readout" aria-live="polite">Click a score for its measurement rules.</div><details class="evidence-method"><summary>How to read this comparison</summary><p>Google’s selected suite combines third-party leaderboards and vendor-computed results. Reasoning budgets, harnesses and even score types differ. Do not average the rows, treat a blank as zero, or translate a benchmark score into a share of an occupation automated.</p><p><a target="_blank" rel="noopener noreferrer" href="'+b.source+'">Google DeepMind model card ↗</a> · <a target="_blank" rel="noopener noreferrer" href="'+b.methodology+'">Evaluation methodology ↗</a></p></details>';
+    el.innerHTML='<div class="evidence-picture-head"><div><h3>Four flagships, a few points apart.</h3><p>Independent leaderboards, checked Nov 30, 2026. Claude Fable 5.2 leads or ties on all four; fourth place is 3 to 6 points behind. Task performance, not a universal model ranking.</p></div><button class="evidence-switch" type="button" aria-pressed="false" hidden>All results</button></div><div class="bench-grid-scroll"><div class="bench-grid"></div></div><div class="bench-readout" aria-live="polite">Click a score for its measurement rules.</div><details class="evidence-method"><summary>How to read this comparison</summary><p>These are third-party leaderboards. Reasoning budgets, harnesses and score types differ: two rows are index points, two are percentages. Do not average the rows or translate a score into a share of an occupation automated.</p><p><a target="_blank" rel="noopener noreferrer" href="'+b.source+'">Artificial Analysis ↗</a> · <a target="_blank" rel="noopener noreferrer" href="'+b.methodology+'">Vals Index ↗</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.tbench.ai/leaderboard">Terminal-Bench ↗</a></p></details>';
     var grid=el.querySelector('.bench-grid'),readout=el.querySelector('.bench-readout'),toggle=el.querySelector('.evidence-switch');
     function render(){
       var indexes=all?b.rows.map(function(_,i){return i;}):b.defaultRows;
-      grid.innerHTML='<div class="bench-column-label">Benchmark</div>'+['Gemini<br>Argon','GPT-6<br>Astra','Claude<br>Fable','Claude<br>Opus'].map(function(n,i){return '<div class="bench-column-label" title="'+b.models[i]+'">'+n+'</div>';}).join('');
+      grid.innerHTML='<div class="bench-column-label">Benchmark</div>'+['Claude<br>Fable 5.2','GPT-6.2<br>Astra','Gemini 4<br>Carbon','Claude<br>Opus 5.5'].map(function(n,i){return '<div class="bench-column-label" title="'+b.models[i]+'">'+n+'</div>';}).join('');
       indexes.forEach(function(index){
         var row=b.rows[index],max=Math.max.apply(null,row.scores.filter(function(v){return v!==null;}));
         var label=document.createElement('div');label.className='bench-row-label';label.textContent=row.name;grid.appendChild(label);
         row.scores.forEach(function(score,j){
           var cell=document.createElement('button');cell.type='button';cell.className='bench-score'+(score===max?' is-leading':'');
-          cell.setAttribute('aria-label',row.name+', '+b.models[j]+': '+(score===null?'not reported':score.toFixed(1)+' percent'));
+          var shown=score===null?'Not reported':(row.points?String(score):score.toFixed(1)+'%');
+          cell.setAttribute('aria-label',row.name+', '+b.models[j]+': '+shown);
           cell.style.setProperty('--score',String((score===null?0:score)/100));
-          cell.innerHTML='<span>'+(score===null?'Not reported':score.toFixed(1)+'%')+'</span>';
-          cell.addEventListener('click',function(){readout.innerHTML='<strong>'+esc(row.name)+'</strong> · '+esc(b.models[j])+': '+(score===null?'not reported':score.toFixed(1)+'%')+'. '+esc(row.method)+' <a href="'+b.methodology+'" target="_blank" rel="noopener noreferrer">Method ↗</a>';});
+          cell.innerHTML='<span>'+shown+'</span>';
+          cell.addEventListener('click',function(){readout.innerHTML='<strong>'+esc(row.name)+'</strong> · '+esc(b.models[j])+': '+shown+'. '+esc(row.method)+' <a href="'+b.methodology+'" target="_blank" rel="noopener noreferrer">Method ↗</a>';});
           grid.appendChild(cell);
         });
       });
-      toggle.textContent=all?'Six task checks':'All 19 results';toggle.setAttribute('aria-pressed',String(all));
+      toggle.textContent=all?'Key rows':'All results';toggle.hidden=b.rows.length<=b.defaultRows.length;toggle.setAttribute('aria-pressed',String(all));
       el.classList.toggle('is-full-bench',all);
     }
     toggle.addEventListener('click',function(){all=!all;render();});render();

@@ -700,7 +700,7 @@ replace('<p class="ar-card-stat tabnum">$4B ARR (Jun 2026) · acquired by SpaceX
         'Agents chapter: Cursor card')
 
 # logo-names.js gained Cognition (application-layer pill): bump its cache version.
-replace('logo-names.js?v=20261119-visual', 'logo-names.js?v=20261128-d', 'logo-names cache version')
+replace('logo-names.js?v=20261119-visual', 'logo-names.js?v=20261130-d', 'logo-names cache version')
 
 # ============ Layer 4 API shares: Menlo 2026 report instead of end-2025 (Tony, Nov 28) ============
 replace('<h4>API Market Share (Menlo Ventures, end-2025)</h4>\n<div class="mf-share-bars">\n<div class="mf-share-bar" style="--bar-pct:40%; --bar-color:#D4A574"><span class="mf-share-label">Anthropic</span><span class="mf-share-val tabnum">40%</span></div>\n<div class="mf-share-bar" style="--bar-pct:27%; --bar-color:#10A37F"><span class="mf-share-label">OpenAI</span><span class="mf-share-val tabnum">27%</span></div>\n<div class="mf-share-bar" style="--bar-pct:21%; --bar-color:#4285F4"><span class="mf-share-label">Google</span><span class="mf-share-val tabnum">21%</span></div>\n<div class="mf-share-bar" style="--bar-pct:12%; --bar-color:#A0A8BC"><span class="mf-share-label">Others</span><span class="mf-share-val tabnum">12%</span></div>',
@@ -1053,5 +1053,804 @@ rep('Announced <strong>Beam</strong> on Oct 5 (501B parameters, 23B active, weig
     'Announced <strong>Beam</strong> on Oct 5 (501B parameters, 23B active) and released the weights on Oct 16;',
     'Reflection weights released')
 
+# ============ Tony's review, Nov 30: blocks that add nothing ============
+# 2 · The Anthropic quarterly-revenue bars open chapter 2 without a point (the run-rate and the S-1 figures are in the stack).
+drop('Anthropic: reported quarterly revenue', 'Nov 30 · Anthropic quarterly-revenue bars')
+# 5 · The capex chart shows the four guidance midpoints; the switch to published ranges goes.
+remove('<div class="capex-gap-toggle">', 'Nov 30 · capex ranges switch')
+# 6 · The ring cards repeat the capex chart (each company's share of the same $730B); their note and mismatched FCF source go too.
+remove('<div class="fcf-cards">', 'Nov 30 · capex ring cards')
+remove('<p class="visual-method">Calendar 2026 guidance midpoints, not free cash flow.', 'Nov 30 · ring-card note', also_comment=False)
+remove('<span class="stat-source">Source: Morgan Stanley, BofA, Pivotal Research, Barclays — 2025 actual vs 2026 projected FCF</span>', 'Nov 30 · ring-card source', also_comment=False)
+
+# ============ Tony's review, Nov 30 · 7: the vibe-coding era is over; personal agents replace it ============
+# Sources checked Nov 30: TechCrunch Oct 29 (Wabi Series A); Meta newsroom Sep 8 + Q3 call Oct 21 (Muse); Dealroom Sep 30
+# (Instinct round; $1.8B raised by personal-agent startups in 2026 vs $620M in 2025); Cognition blog Jul 23 (Poke); GitHub API (OpenClaw stars).
+drop('<cite class="ar-quote-cite">— The Vibe Coding Thesis</cite>', 'Nov 30 · vibe-coding quote')
+replace('<!-- ═══ BLOCK 3: VIBE CODING ERA (EXPANDED) ═══ -->', '<!-- ═══ BLOCK 3: PERSONAL AGENTS ERA (Nov 30) ═══ -->', 'Nov 30 · block comment')
+
+
+def agent_card(name, what, figure, src_text, src_url, dvc=False):
+    badge = '<span class="badge badge-dvc">DVC</span>\n' if dvc else ''
+    return (f'<div class="vibe-card">\n{badge}<strong>{name}</strong>\n<span class="pa-what">{what}</span>\n'
+            f'<span class="tabnum">{figure}</span>\n'
+            f'<span class="stat-source">Source: <a href="{src_url}" rel="noopener" target="_blank">{src_text}</a></span>\n</div>\n')
+
+
+replace_element('<div class="subsection anim-fade">\n<h3 class="subsection-title">"VIBE CODING" ERA</h3>',
+    '<div class="subsection anim-fade">\n<h3 class="subsection-title">PERSONAL AGENTS ERA</h3>\n'
+    '<p class="pa-lead">Agents left the code editor for daily life: they book, buy and message for one person. xAI shipped a personal agent in August 2026, and Meta, Apple and OpenAI in September. Personal-agent startups raised <strong class="tabnum">$1.8B</strong> in 2026 to Sep 30 ($1.4B of it Instinct), against <strong class="tabnum">$620M</strong> in all of 2025.</p>\n'
+    '<div class="vibe-grid pa-grid">\n'
+    + agent_card('Wabi', 'A personal agent in your messenger that builds mini-apps for you and your group chats', '$1.25B valuation · $55M Series A, Oct 2026',
+                 'TechCrunch, Oct 29 2026', 'https://techcrunch.com/2026/10/29/wabi-the-ai-agent-that-builds-mini-apps-now-valued-at-1.25b-after-latest-round/', dvc=True)
+    + agent_card('Instinct', 'You text or call it; it uses its own phone and computer to book, buy and pay bills', '$10B valuation · $1B Series C, Sep 2026',
+                 'Dealroom, Sep 30 2026', 'https://dealroom.co/charts/personal-ai-agent-startups')
+    + agent_card('Poke', 'Lives in your texts and messages you first; bought by Cognition in July 2026', '100M+ messages in three months',
+                 'Cognition, Jul 23 2026', 'https://cognition.com/blog/interaction')
+    + agent_card('Muse (Meta)', 'Sends email, books travel, fills in forms and buys for you, also inside WhatsApp', '10M+ accounts in the US and Canada, Oct 2026',
+                 'Meta Q3 2026 call, Oct 21', 'https://www.ksat.com/business/2026/10/21/meta-q3-revenue-tops-estimates-and-zuckerberg-says-muse-accounts-have-topped-10-million/')
+    + agent_card('Dots (OpenAI)', 'An always-on agent with its own cloud computer; it keeps working on your goals when you are not in the chat', 'Launched Sep 29, 2026 · ChatGPT Pro and Business Premium',
+                 'TechCrunch, Sep 29 2026', 'https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/')
+    + agent_card('Grok Bot (xAI)', 'Always-on agents with their own cloud computer; they sign in to your tools and finish the job', 'Beta since Aug 11, 2026 · SuperGrok and Cursor plans',
+                 'xAI, Aug 11 2026', 'https://x.ai/news/introducing-grok-bot')
+    + '</div>\n<span class="stat-source">Funding totals: <a href="https://dealroom.co/charts/personal-ai-agent-startups" rel="noopener" target="_blank">Dealroom, 49 personal-agent startups, Sep 30 2026</a>.</span>\n</div>',
+    'Nov 30 · personal agents era cards')
+drop('<span>Real-World Evidence — Vibe Coding in Action</span>', 'Nov 30 · 2025 vibe-coding case studies')
+# The coding material that stays now needs its own heading.
+replace('<!-- Stat Bar -->\n<div class="ar-stat-bar anim-fade">',
+        '<h3 class="subsection-title anim-fade pa-coding-title">CODING AGENTS</h3>\n<div class="ar-stat-bar anim-fade">',
+        'Nov 30 · coding agents heading')
+replace('<p>But the ceiling is rising faster than the floor.</p><details class="copy-detail"><summary>Context and qualifications</summary><p>While vibe coding democratizes building, advanced practitioners are diverging fast. Anthropic’s',
+        '<p>Engineers now manage agents that write the code.</p><details class="copy-detail"><summary>Context and qualifications</summary><p>Anthropic’s',
+        'Nov 30 · coding callout lead')
+
+# ============ Tony's review, Nov 30 · 4: Layer 3 shows everyone's capex, so the chip layer below it adds up ============
+# DVC count, calendar 2026 (research Nov 30): top four ~$730B (guidance midpoints after Q3 calls: Amazon 220, Alphabet 200,
+# Microsoft 170, Meta 140; total capex); Oracle $70B (FY Jun 2026-May 2027, net of prepayments; DCD Sep 10); SpaceX/xAI ~$68B
+# (DVC estimate: Q1-Q3 AI capex ~$40B + ~80% of Q4 guide $35-40B; Morningstar, TechCrunch Oct 20); CoreWeave $37-39B (8-K Nov 10);
+# Nebius ~$27B (Nov 12); China ~$167B (Rhodium Sep 17: 13 listed firms RMB 932B ~$139B; ByteDance >RMB 200B ~$28B, SCMP).
+# Sum ~$1.10T. Dell'Oro (Jun 10) also has 2026 data-centre capex above $1T. Chip share: Bernstein (Nov 2025) accelerators 39%,
+# networking ~13%, CPUs ~3% of AI data-centre capex -> 55-60% hardware ~= $600-660B, which covers the ~$520B L2 run-rate.
+L3_TITLE = ('DVC count of 2026 data-centre capex, all buyers. The top four, about $730B: Amazon ~$220B, Alphabet $195–205B, Microsoft ~$170B, Meta $135–145B '
+            '(guidance midpoints after the Q3 calls; total capex, not only AI). Oracle ~$70B (fiscal year to May 2027, net of customer prepayments), '
+            'xAI ~$68B (DVC estimate from SpaceX filings), CoreWeave $37–39B, Nebius ~$27B, China ~$167B (13 listed firms ~$139B per Rhodium; ByteDance ~$28B per press reports). '
+            'Not counted: private neoclouds such as Crusoe and Lambda, Gulf and other sovereign projects, data-centre developers, enterprises’ own data centres. '
+            'About 55–60% of AI data-centre capex buys accelerators, servers and networking (Bernstein); the rest is buildings, power and cooling. '
+            'That $600–660B is what pays for the ~$520B AI-chip run-rate in Layer 2.')
+replace('''<span class="mf-layer-rev tabnum" data-lenses='["$730B", "24–41%", "~80%"]' data-lens-titles='["Calendar 2026 issuer guidance after Q3 calls. Arithmetic sum: Amazon 220 + Alphabet 200 + Microsoft 170 + Meta 140, in billions. Mixed accounting scopes, not total AI spend.", ''',
+        f'''<span class="mf-layer-rev tabnum" data-lenses='["$1.1T", "24–41%", "~80%"]' data-lens-titles='["{L3_TITLE}", ''',
+        'Nov 30 · L3 Scale lens: $1.1T all buyers')
+replace('title="Calendar 2026 issuer guidance after Q3 calls. Arithmetic sum: Amazon 220 + Alphabet 200 + Microsoft 170 + Meta 140, in billions. Mixed accounting scopes, not total AI spend.">$730B</span>',
+        f'title="{L3_TITLE}">$1.1T</span>',
+        'Nov 30 · L3 headline value')
+replace('''data-lenses='["2026 capex guidance, top four", ''', '''data-lenses='["2026 data-centre capex, all buyers", ''', 'Nov 30 · L3 caption (lens data)')
+replace('>2026 capex guidance, top four</span>', '>2026 data-centre capex, all buyers</span>', 'Nov 30 · L3 caption (initial text)')
+replace('''data-lenses='["Different scopes, not a revenue multiple", ''', '''data-lenses='["55–60% buys chips, servers, networking", ''', 'Nov 30 · L3 qualifier (lens data)')
+replace('>Different scopes, not a revenue multiple</span>', '>55–60% buys chips, servers, networking</span>', 'Nov 30 · L3 qualifier (initial text)')
+
+
+def layer_lens_title(layer, k):
+    """The k-th lens tooltip of a Follow the Money layer header, as it stands now."""
+    i = once(f'<div class="mf-layer mf-layer--{layer} ')
+    j = s.index('mf-expand-hint', i)
+    m = re.search(r"data-lens-titles='(\[.*?\])'", s[i:j])
+    assert m, f'no lens titles in layer {layer}'
+    import json as _json
+    return _json.loads(m.group(1))[k]
+
+
+# ============ Tony's review, Nov 30 · 3: Layer 5 is what users pay for AI, counted once; Layer 4 is the labs' part of it ============
+# Apps pay the labs for inference, so app revenue (old L5) and lab API revenue (old L4) overlapped. Now (annualized, autumn 2026):
+# labs ~$151B on one basis, partner sales included (Anthropic $81B run-rate Oct 31; OpenAI ~$70B end-Sep grossed up the way Anthropic
+# counts, FT Oct 8 -- its own net figure is ~$50B; audit item 1) + AI-native apps ~$13.1B + incumbents' AI ~$3.4B
+# - ~$7B the apps pass to the labs as API fees (research Nov 30: 40-60% of AI-native app revenue, coding apps 80-100%, other apps
+# 25-45% per ICONIQ State of AI Jul 2026 and Lovable's 65% margin target; incumbents 10-30%, a guess) = ~$160.5B -> "$160B+".
+# L4 = $151B+, about 94% of the counted total, shown as part of L5 rather than added to it.
+L5_TITLE = ('DVC count of what people and businesses pay for AI, annualized, autumn 2026, each dollar counted once. '
+            'The labs, about $151B on one basis, partner sales included: Anthropic’s $81B run-rate at Oct 31 (amended S-1) and OpenAI’s ~$70B at the end of September '
+            'as investors gross it up to Anthropic’s basis (Axios, Sep 29; OpenAI’s own net figure is ~$50B, FT, Oct 8), consumer and business together. '
+            'AI-native apps, about $13B (Cursor ~$4.6B; Higgsfield, Cognition and Perplexity about $1B each; 15 more), and incumbents’ disclosed AI revenue, about $3.4B '
+            '(Salesforce Agentforce, Workday, Adobe, Kling). Less about $7B the apps pass on to the labs as API fees (DVC estimate: 40–60% of AI-native app revenue, '
+            'more for coding agents), which the labs’ revenue already includes. A floor: Gemini, Microsoft 365 Copilot, xAI, Midjourney and other undisclosed revenue are not counted.')
+rep(layer_lens_title(5, 0), L5_TITLE, 'Nov 30 · L5 Scale tooltip (lens + title)', n=2)
+rep('''data-lenses='["$55B+", "30–75%", "56.8%"]\'''', '''data-lenses='["$160B+", "30–60%", "56.8%"]\'''', 'Nov 30 · L5 lens values')
+rep('>$55B+</span>', '>$160B+</span>', 'Nov 30 · L5 headline value')
+rep(layer_lens_title(5, 1),
+    'DVC estimate of the share of an AI app’s revenue that goes to inference, 2026. ICONIQ’s State of AI (July 2026) projects a 53% average gross margin for AI products; '
+    'Lovable targets 65%; coding agents such as Cursor spend 90% or more. The $1 Journey follows the rest of the dollar.',
+    'Nov 30 · L5 Economics tooltip')
+rep('''data-lenses='["disclosed AI-app revenue, 2026", ''', '''data-lenses='["what users pay for AI, 2026", ''', 'Nov 30 · L5 caption (lens data)')
+rep('>disclosed AI-app revenue, 2026</span>', '>what users pay for AI, 2026</span>', 'Nov 30 · L5 caption (initial text)')
+rep('''data-lenses='["DVC count; a floor, API excluded", ''', '''data-lenses='["DVC count; a floor, nothing counted twice", ''', 'Nov 30 · L5 qualifier (lens data)')
+rep('>DVC count; a floor, API excluded</div>', '>DVC count; a floor, nothing counted twice</div>', 'Nov 30 · L5 qualifier (initial text)')
+
+L4_TITLE = ('DVC count of the model labs’ revenue, annualized, autumn 2026, on one basis with partner sales included: Anthropic $81B (run-rate at Oct 31, amended S-1) '
+            'and OpenAI ~$70B (end of September; ~$50B on OpenAI’s own net basis; FT, Oct 8), consumer subscriptions, business plans and API together. '
+            'This is the labs’ part of the $160B+ users pay in Layer 5, not an amount on top: more than nine in ten counted dollars reach the two labs, '
+            'directly or through apps’ API fees. A floor: Google, xAI, Mistral, Cohere and open-model hosts do not disclose comparable revenue.')
+rep(layer_lens_title(4, 0), L4_TITLE, 'Nov 30 · L4 Scale tooltip (lens + title)', n=2)
+rep('''data-lenses='["$89B+", "−$567M", "$8 / $40"]\'''', '''data-lenses='["$151B+", "−$567M", "$8 / $40"]\'''', 'Nov 30 · L4 lens values')
+rep('>$89B+</span>', '>$151B+</span>', 'Nov 30 · L4 headline value')
+rep('''data-lenses='["lab API and enterprise revenue, 2026", ''', '''data-lenses='["lab revenue, 2026; part of Layer 5", ''', 'Nov 30 · L4 caption (lens data)')
+rep('>lab API and enterprise revenue, 2026</span>', '>lab revenue, 2026; part of Layer 5</span>', 'Nov 30 · L4 caption (initial text)')
+
+# L2 Economics lens: the latest quarter's margin (NVIDIA IR, Nov 17: GAAP 74.8%, non-GAAP 74.9%), as the $1 Journey uses.
+rep(layer_lens_title(2, 1), 'NVIDIA GAAP gross margin in the quarter to Oct 25, 2026 (Q3 FY2027, reported Nov 17); 71.1% for the full FY2026. Company release.',
+    'Nov 30 · L2 Economics tooltip')
+rep('''data-lenses='["$520B+", "71.1%", "$1T+"]\'''', '''data-lenses='["$520B+", "74.8%", "$1T+"]\'''', 'Nov 30 · L2 lens values')
+rep('"NVIDIA gross margin, FY2026"', '"NVIDIA gross margin, Q3 FY2027"', 'Nov 30 · L2 Economics caption')
+
+# ============ Tony's review, Nov 30 · 1: the $1 Journey shows measured margins again, not a calculator ============
+# Research Nov 30 (S-1 and NVIDIA figures re-read at the source): each step is a share of the one above; energy is a share of the compute bill.
+#  1 inference 30-60c: ICONIQ State of AI (Jul 2026) avg AI-product gross margin 53% projected for 2026; Lovable 65% target; Cursor below zero (Q to Jan 2026).
+#  2 lab compute 17-35c: Anthropic S-1/A-3 (Nov 17) compute and infrastructure $18,808M of $33,242M (57%), 9M 2026; cost of revenue $4,812M (14.5%) -> 4-9c serves payers.
+#  3 hardware 6-16c: depreciation 46% of revenue at CoreWeave (10-Q Q3 2026), 36% at Nebius (Q3 2026 6-K); x 17-35c.
+#  4 NVIDIA 3-10c: GPUs ~70-80% of rack cost (HSBC via 24/7 Wall St, Sep 15) x 74.8% GAAP GM (Q3 FY2027, Nov 17) x 6-16c.
+#  5 energy 1-5c: power 7% (Epoch AI, May 14) to ~14% (Foxconn, Jun 20) of yearly data-centre cost, x 17-35c.
+def journey_step(color, amount, title, note):
+    return (f'<div class="mf-journey-step" style="--step-color:{color}">\n<span class="mf-journey-amount tabnum">{amount}</span>\n'
+            f'<span class="mf-journey-text"><strong>{title}</strong><small>{note}</small></span>\n</div>\n')
+
+
+JOURNEY_ARROW = '<div class="mf-journey-arrow">↓</div>\n'
+replace_element('<div class="mf-journey-overlay" id="mfJourneyOverlay">',
+    '<div class="mf-journey-overlay" id="mfJourneyOverlay">\n<div class="mf-journey-inner mf-journey-inner--chain">\n'
+    '<div class="mf-journey-title">Where does <span class="accent-gold">$1</span> of AI revenue go?</div>\n'
+    '<p class="mf-journey-lead">Follow one dollar a user pays an AI app down the stack. Measured margins, 2026.</p>\n'
+    '<div class="mf-journey-steps">\n'
+    + journey_step('#FFD720', '$1.00', 'A user pays an AI app', 'Subscription or usage fee.')
+    + JOURNEY_ARROW
+    + journey_step('#4BB5AB', '30–60¢', 'The app pays a model lab for inference',
+                   'AI products average a projected 53% gross margin in 2026 (ICONIQ). Coding agents pay 90¢ or more.')
+    + JOURNEY_ARROW
+    + journey_step('#8CC0EE', '17–35¢', 'The lab spends it on compute',
+                   'Anthropic spends 57% of revenue on compute (S-1, nine months to Sep 30). Only 4–9¢ serves the paying user; the rest trains models and serves free users.')
+    + JOURNEY_ARROW
+    + journey_step('#2080D6', '6–16¢', 'The cloud buys GPUs, servers and networks',
+                   'Hardware depreciation is 36–46% of a cloud’s revenue (Nebius, CoreWeave, Q3 2026). CoreWeave keeps about 6¢ of operating profit per dollar.')
+    + JOURNEY_ARROW
+    + journey_step('#E07A5F', '3–10¢', 'NVIDIA’s gross profit',
+                   'GPUs are 70–80% of a rack’s cost; NVIDIA’s gross margin was 74.8% in the quarter to Oct 25, 2026.')
+    + JOURNEY_ARROW
+    + journey_step('#F4B6A9', '1–5¢', 'Energy', 'Power is 7–14% of a data centre’s yearly cost.')
+    + '</div>\n'
+    '<p class="mf-journey-note">Each step is a share of the one above; energy is a share of the compute bill. Ranges, not one company. '
+    'Most chip spending is paid from capex ahead of revenue, so NVIDIA earns far more than this chain shows. Sources: '
+    '<a href="https://www.iconiq.com/growth/reports/state-of-ai-2026" rel="noopener" target="_blank">ICONIQ</a> · '
+    '<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm" rel="noopener" target="_blank">Anthropic S-1/A</a> · '
+    '<a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" rel="noopener" target="_blank">CoreWeave 10-Q</a> · '
+    '<a href="https://www.sec.gov/Archives/edgar/data/0001513845/000110465926126008/tm2629571d1_ex99-1.htm" rel="noopener" target="_blank">Nebius Q3</a> · '
+    '<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx" rel="noopener" target="_blank">NVIDIA Q3 FY2027</a> · '
+    '<a href="https://epoch.ai/data-insights/ai-datacenter-cost-breakdown" rel="noopener" target="_blank">Epoch AI</a></p>\n'
+    '<button class="mf-journey-close" id="mfJourneyClose">× Close</button>\n</div>\n</div>',
+    'Nov 30 · $1 Journey: measured margin chain')
+rep('visual-edit.js?v=20261119-visual-d4', 'visual-edit.js?v=20261130-d', 'Nov 30 · visual-edit.js cache version (sliders gone)')
+rep('design-d.css?v=d14', 'design-d.css?v=d16', 'Nov 30 · design-d.css cache version (journey chain, agent cards)')
+
+# ============ Logic audit, Nov 30 (Tony's picks: all but 3, 11, 12; the three "Where the money flows" rivers stay untouched) ============
+# ---- Group A · figures that contradicted each other ----
+# 2 · The application-layer intro no longer claims the apps take most of the value; the first tile shows the pass-through it is built on.
+rep('<p class="d-lede">Top AI application companies by annualized recurring revenue. The application layer is the fastest-growing segment of AI revenue; in every past computing wave it is where most value accrued.</p>',
+    '<p class="d-lede">The biggest AI products by annualized revenue. Two labs take most of what users pay for AI; the AI-native application layer is about $13B of disclosed revenue.</p>',
+    'audit 2 · application-layer intro')
+rep('<div><strong class="tabnum">~$35B</strong><span>flows to inference and infrastructure: 30–75% of app revenue is consumed by compute</span></div>',
+    '<div><strong class="tabnum">~$7B</strong><span>of app revenue goes back to the labs as API fees: 40–60% for AI-native apps, more for coding agents (DVC estimate)</span></div>',
+    'audit 2 · pass-through tile')
+# 5 · One IEA series for data-centre electricity (485 TWh in 2025 -> 950 TWh in 2030, shown in the stack); the older 460/1,000/1,300 row goes.
+rep(' Data center electricity: 460 TWh (2024) → 1,000 TWh (2030) → 1,300 TWh (2035).', '', 'audit 5 · second TWh series')
+# 7 · Baidu Apollo Go: 30 cities everywhere (Baidu Q3 2026 results).
+rep('<span class="pai-av-stat-num">28</span>\n<span class="pai-av-stat-label">cities worldwide</span>',
+    '<span class="pai-av-stat-num">30</span>\n<span class="pai-av-stat-label">cities worldwide</span>', 'audit 7 · Baidu cities')
+# 8 · Waymo's ~500K rides a week is its last disclosure (March 27), not a measured plateau.
+rep('The 1M rides/week year-end target needs a 2× from ~500K, which has been flat since March.',
+    'The 1M rides/week year-end target needs a 2× from ~500K, the last figure Waymo disclosed (March 27).', 'audit 8 · Waymo card')
+rep('Waymo already delivers ~500,000 paid rides per week with ~3,871 vehicles',
+    'Waymo delivered ~500,000 paid rides per week at its last disclosure (March 2026), with ~3,871 vehicles', 'audit 8 · Waymo hypothesis')
+# 14, 15 · Macro tiles: the Ramp figure once; the Gartner total (hardware and construction included) is not comparable with Layer 5.
+drop('of businesses in Ramp’s October sample pay for AI', 'audit 14 · duplicate Ramp tile')
+drop('projected worldwide AI spending in 2026', 'audit 15 · Gartner tile')
+# 17 · Subscriptions are a third of the labs' revenue by the report's own count.
+rep('<p class="biz-paradigm-desc">Useful on-ramp / distribution bundle — not the value-capture engine.</p>',
+    '<p class="biz-paradigm-desc">Subscriptions bring the two labs about $40B a year (ChatGPT ~$25B, Claude $14–17B). Ads are about $1B.</p>',
+    'audit 17 · subscriptions card')
+# 18 · One spelling for Higgsfield's run-rate; ElevenLabs shows revenue like its neighbours.
+rep('<span class="mf-pill-val tabnum" data-visual-metric="voiceEnterprise">55% enterprise</span>', '<span class="mf-pill-val tabnum">$600M</span>', 'audit 18 · ElevenLabs pill value')
+rep('data-tooltip="55% · Revenue mix disclosed September 30, 2026. Enterprise share of company revenue, not share of the voice market.">\n<span class="mf-pill-name">ElevenLabs</span>',
+    'data-tooltip="ElevenLabs: $600M ARR (CEO, Sep 24 2026); 55% of revenue from enterprise (Sep 30 2026).">\n<span class="mf-pill-name">ElevenLabs</span>', 'audit 18 · ElevenLabs pill tooltip')
+# ---- Group B · blocks that said nothing ----
+# 28 · The Counterpoint ARPU note explained why it showed no numbers.
+drop('<strong>Eyeballs vs wallets.</strong>', 'audit 28 · Eyeballs vs wallets')
+# 30 · Pills without a figure.
+remove('<div class="mf-pill" data-tooltip="GitHub Copilot: Microsoft does not disclose GitHub Copilot revenue.">', 'audit 30 · L5 GitHub Copilot pill', also_comment=False)
+remove('<div class="mf-pill" data-tooltip="Replit: No 2026 revenue figure disclosed; $9B valuation (Mar 2026).">', 'audit 30 · L5 Replit pill', also_comment=False)
+drop('ARR not printed — no first-party disclosure', 'audit 30 · revenue-row GitHub Copilot pill')
+# ---- Group C · charts and controls without a point ----
+# 32 · Five round sizes are not a valuation cascade.
+drop('Selected financing checks · different transaction types', 'audit 32 · financing-checks bar chart')
+# 33 · A two-bar chart repeated the 485 -> 950 TWh line of the stack (visual-charts.js now skips a missing canvas).
+drop('<h3 class="chart-title">Data-center electricity: observed baseline and outlook</h3>', 'audit 33 · two-bar electricity chart')
+# 35 · Capex chart: the Oracle "FY scope" button did nothing; the yellow note repeated the chart note and cited April sources for Q3 figures.
+remove('<button class="capex-tog active" data-company="oracle"', 'audit 35 · Oracle button', also_comment=False)
+drop('Selected issuers use different lease and reporting scopes. The comparison is calendar-year guidance, not AI revenue.', 'audit 35 · repeated capex note')
+# 37 · Third-party market projections.
+drop('AV market 2024→2032 (78.5% CAGR)', 'audit 37 · AV market CAGR cell')
+rep('Source: ARK Invest, Waymo, Tesla, Grand View Research, 2025–2026', 'Source: ARK Invest, Waymo, Tesla, 2025–2026', 'audit 37 · per-mile source')
+remove('<div class="pai-market-arrow anim-fade">', 'audit 37 · humanoid $0.5B to $5T projection')
+# ---- Group D · stale ----
+# 44 · Groq is inside NVIDIA's own inference architecture now (licence and acqui-hire, Dec 2025).
+rep('<span class="chip">Cerebras</span><span class="chip">Groq LPU</span>', '<span class="chip">Cerebras</span>', 'audit 44 · Groq out of challengers')
+# 46 · The trillion-dollar AI companies exist, on usage fees and subscriptions.
+rep('<strong>The next trillion-dollar company might run on a business model we haven\'t seen yet.</strong> Subscriptions, usage-based pricing, ads, marketplaces, agent-to-agent payments — AI is still auditioning revenue models, and the winners may not look like any software company that came before.',
+    '<strong>The first trillion-dollar AI companies run on two old models: usage fees and subscriptions.</strong> Anthropic listed at about $1.5T on API consumption and subscriptions; OpenAI, last valued at $1.25T, adds business plans and a young ads line. Outcome pricing and agent-to-agent payments are still being tested.',
+    'audit 46 · Business Models opener')
+# 47 · "Branding restraint" (Mythos, GPT-5.5-Cyber) is two model generations old.
+drop('A new pattern: branding restraint.', 'audit 47 · branding restraint')
+# ---- Group E · text ----
+# 50 · The ads card opened with a compute-spend projection; the industrial intro had a sentence fragment; the pill legend names all four types.
+rep('<strong>OpenAI</strong> — Projects ~$856B of compute and infrastructure spend through 2030 (FT, Sep 2026). Launched ChatGPT ads Feb 2026.',
+    '<strong>OpenAI</strong> — Launched ChatGPT ads Feb 2026.', 'audit 50 · ads card opener')
+rep(' A historical 2025 industrial spending model. Click the flows to explore buyers, cost pools and the AI opportunity.',
+    ' The river below is a historical 2025 spending model: click the flows to explore buyers, cost pools and the AI opportunity.', 'audit 50 · industrial intro fragment')
+rep('</strong> = Most revenue from consumers/enterprise seats</p>',
+    '</strong> = Most revenue from consumers/enterprise seats \xa0|\xa0 <strong>Mixed</strong> = both \xa0|\xa0 <strong>Enterprise</strong> = sold to companies</p>', 'audit 50 · pill legend')
+rep('visual-charts.js?v=20261119-visual', 'visual-charts.js?v=20261130-d', 'audit · visual-charts cache version')
+
+# ---- Logic audit, batch 2 ----
+# 9 · OpenClaw appears once (agent landscape), with the Nov 30 star count from the GitHub API.
+rep('~392K GitHub stars', '~395K GitHub stars', 'audit 9 · OpenClaw stars (card)')
+rep('The repository has about <strong>392K stars</strong>', 'The repository has about <strong>395K stars</strong> (Nov 30)', 'audit 9 · OpenClaw stars (text)')
+# 10 + 40 · Export-control timeline: DeepSeek belongs to January 2025; 2026 carries the Nov 16 rule (Nov 19 edition, wire reports).
+rep('<span class="geo-year">2024</span>\n<p>DeepSeek proves constraints accelerate innovation</p>',
+    '<span class="geo-year">2024</span>\n<p>December: controls extended to high-bandwidth memory and more chip-making tools</p>', 'audit 10 · timeline 2024')
+rep('<p>Three-tier diffusion framework proposed in January, rescinded in May; replaced by case-by-case licensing</p>',
+    '<p>January: DeepSeek-R1 shows the controls did not stop China’s labs. A three-tier diffusion framework is proposed in January and rescinded in May, replaced by case-by-case licensing</p>', 'audit 10 · timeline 2025')
+rep('<p>Bifurcated AI ecosystem solidifying — two dominant stacks plus contested middle</p>',
+    '<p>November 16: Commerce requires licences for advanced-chip exports to Indonesia, Malaysia, Singapore, Thailand and Brazil, and closes remote access by Chinese AI developers to data centres in third countries (reported by wire services)</p>', 'audit 10+40 · timeline 2026: Nov 16 chip rule')
+# 21 · Capex mix with figures instead of three "Scenario" labels (Bernstein, Nov 2025, via Investing.com; Epoch AI, May 14 2026).
+replace_element('<div class="mf-capex-breakdown">',
+    '<div class="mf-capex-breakdown">\n<h4>Where AI data-centre capex goes</h4>\n<div class="mf-donut-row">\n'
+    '<div class="mf-donut-item" style="--donut-color:#E07A5F"><div class="mf-donut-bar" style="width:39%"></div><span>Accelerators (GPUs, custom chips)</span><span class="tabnum">39%</span></div>\n'
+    '<div class="mf-donut-item" style="--donut-color:#2080D6"><div class="mf-donut-bar" style="width:33%"></div><span>Power and mechanical</span><span class="tabnum">~33%</span></div>\n'
+    '<div class="mf-donut-item" style="--donut-color:#4BB5AB"><div class="mf-donut-bar" style="width:13%"></div><span>Networking</span><span class="tabnum">~13%</span></div>\n'
+    '<div class="mf-donut-item" style="--donut-color:#8CC0EE"><div class="mf-donut-bar" style="width:4%"></div><span>Cooling</span><span class="tabnum">~4%</span></div>\n'
+    '<div class="mf-donut-item" style="--donut-color:#A0A8BC"><div class="mf-donut-bar" style="width:3%"></div><span>CPUs</span><span class="tabnum">~3%</span></div>\n'
+    '</div>\n<p class="d-note">Bernstein, Nov 2025; the rest is land, shell and fit-out. Epoch AI (May 2026) puts all IT hardware at 69% of upfront cost.</p>\n</div>',
+    'audit 21 · capex mix with figures')
+rep('<div class="mf-capex-timeline">\n<span class="tabnum">2024: $224B</span>', '<div class="mf-capex-timeline">\n<span>Top four:</span>\n<span class="tabnum">2024: $224B</span>', 'audit 21 · capex trend labelled top four')
+# 23 · App economics as margins (ICONIQ State of AI, Jul 2026; Sifted on Lovable's deck; The Information and Sacra on Cursor).
+replace_element('<div class="mf-margin-detail">',
+    '<div class="mf-margin-detail">\n'
+    '<div class="mf-margin-row"><span>Traditional SaaS</span><span class="tabnum">70–80% gross margin</span><span>The comparison point</span></div>\n'
+    '<div class="mf-margin-row"><span>AI products, average</span><span class="tabnum accent-teal">53%</span><span>Projected for 2026, up from 45% in 2025 (ICONIQ, ~300 builders)</span></div>\n'
+    '<div class="mf-margin-row"><span>Lovable</span><span class="tabnum accent-gold">65% target</span><span>Target for H2 2026 in its investor deck (Sifted)</span></div>\n'
+    '<div class="mf-margin-row"><span>Cursor</span><span class="tabnum accent-coral">about zero</span><span>−23% in the quarter to Jan 2026; slightly positive by April (The Information, Sacra)</span></div>\n'
+    '</div>', 'audit 23 · app margins with figures')
+# 31 · Agent-use bars: each bar is its own percentage; the two rows without a number go.
+rep('style="--target-width:92%">\n<span class="ar-task-value tabnum">44% of AI app spend</span>', 'style="--target-width:44%">\n<span class="ar-task-value tabnum">44% of AI app spend</span>', 'audit 31 · coding bar width')
+rep('style="--target-width:40%">\n<span class="ar-task-value tabnum">19% of adults</span>', 'style="--target-width:19%">\n<span class="ar-task-value tabnum">19% of adults</span>', 'audit 31 · personal-productivity bar width')
+drop('<span class="ar-task-value tabnum">Core use case</span>', 'audit 31 · row without a number (research)', 'div', 3)
+drop('<span class="ar-task-value tabnum">Emerging</span>', 'audit 31 · row without a number (home automation)', 'div', 3)
+# 34 · The incumbents matrix says what its order and bars are.
+rep('<div aria-hidden="true" class="inc-detail" id="incDetail">',
+    '<p class="d-note inc-matrix-note">Columns are in the order of DVC’s view of each company’s AI position today. Bar length is our judgment of strength on that row, not a measured score.</p>\n<div aria-hidden="true" class="inc-detail" id="incDetail">',
+    'audit 34 · matrix legend, under the matrix')
+# 36 + 40 · "Who is funding the buildout?" answers its question with the November facts (Nov 19 edition: LSEG via Finimize, Meta Q3, IFR, Alphabet Q3).
+rep('<p style="color:#A0A8BC;font-size:0.875rem;margin:0 0 1.25rem;max-width:680px">Capital commitments and cash generation must be underwritten separately.</p>',
+    '<p style="color:#A0A8BC;font-size:0.875rem;margin:0 0 1.25rem;max-width:680px">Until this year the buildout ran on the companies’ own cash flow. In 2026 the gap is filled with record bond sales and new equity.</p>',
+    'audit 36 · funding lead')
+replace_element('<div class="debt-ticker anim-fade">',
+    '<div class="debt-ticker anim-fade">\n<div class="debt-ticker-inner">\n'
+    '<div class="debt-stat">\n<span class="debt-num tabnum">$370.7B</span>\n<span class="debt-label">US investment-grade bonds sold by hyperscalers in 2026 through Nov 4, about a fifth of all US supply; Microsoft sold $25B, its first US deal since 2017</span>\n</div>\n<div class="debt-divider"></div>\n'
+    '<div class="debt-stat">\n<span class="debt-num tabnum">$37.5B</span>\n<span class="debt-label">Meta equity and equity-linked raise in Q3, the first phase of a plan of up to $97.5B; Alphabet raised $84.75B of equity in June</span>\n</div>\n<div class="debt-divider"></div>\n'
+    '<div class="debt-stat">\n<span class="debt-num tabnum">−$9.1B</span>\n<span class="debt-label">Alphabet free cash flow in Q3, a second negative quarter, with $0 of buybacks (Q3 2025: $11.5B)</span>\n</div>\n'
+    '</div>\n<span class="stat-source">Sources: LSEG via Finimize · Meta Q3 2026 · IFR (Meta equity) · Alphabet Q3 2026 · The Next Web (Microsoft bond), Oct–Nov 2026</span>\n</div>',
+    'audit 36 · funding figures')
+# 38 · The jobs block (2024–25 headlines, a March 2026 hiring snapshot) leaves the investing chapter.
+remove('<div class="gr-wrap anim-fade">', 'audit 38 · The Great Reallocation')
+# 40 · November news the report did not carry (figures from the fact-checked Nov 19 edition).
+rep('<h3 class="subsection-title">SILICON CHALLENGERS</h3>',
+    '<p class="d-lede">NVIDIA reported $115.8B of revenue for the quarter to Oct 25, above its own guide, and guided the next quarter to $130B. Six days earlier Jensen Huang resigned as CEO, president and director; CFO Colette Kress is interim CEO (8-K, Nov 11).</p>\n<h3 class="subsection-title">SILICON CHALLENGERS</h3>',
+    'audit 40 · NVIDIA quarter and Huang exit')
+rep('and 64% in Q3 2026 ($102B of $159B, Crunchbase).',
+    'and 64% in Q3 2026 ($102B of $159B, Crunchbase). In October AI took 66% of $59B, led by DeepSeek’s $15.9B round at a $90B valuation (Crunchbase, Nov 3).',
+    'audit 40 · October venture')
+rep('<span class="pai-stat-num">$18.8B</span>\n<span class="pai-stat-label">Robotics VC in 2026 by mid-June <span class="pai-up">vs $15B in all of 2025</span></span>\n<span class="stat-source">Source: Crunchbase, Jun 22 2026</span>',
+    '<span class="pai-stat-num">$11.9B</span>\n<span class="pai-stat-label">Humanoid funding in 2026 to Nov 23 <span class="pai-up">vs $4.8B in all of 2025</span></span>\n<span class="stat-source">Source: Dealroom, Nov 23 2026</span>',
+    'audit 40+43 · humanoid funding stat')
+# 41 · DeepSeek: one paragraph, then and now; the January 2025 detail (o1 benchmarks, Qwen 2.5, the NVIDIA sell-off) goes.
+rep('<p class="d-lede anim-fade">In January 2025 DeepSeek-R1 showed that efficiency gains, better architectures and RL-heavy post-training can narrow the frontier with much less capital than the market had assumed.</p>',
+    '<p class="d-lede anim-fade">DeepSeek is the reference case. In January 2025 its R1 model showed that efficiency gains and RL-heavy post-training can narrow the frontier with far less capital. In October 2026 it raised $15.9B at a $90B valuation, the largest private round by a Chinese technology company (Crunchbase, Nov 3); its current open model is V4.1-Flash, under an MIT licence.</p>',
+    'audit 41 · DeepSeek then and now')
+remove('<details class="d-fold"><summary>DeepSeek, January 2025: the figures and the full story</summary>', 'audit 41 · DeepSeek January 2025 detail', also_comment=False)
+# 45 + 49 · The Mac mini household day folds; its repeated 81.1% line goes.
+rep(' Cloud still held 81.1% of agent market share in 2025. The day below is an illustrative community setup.', ' The day below is an illustrative community setup.', 'audit 49 · repeated cloud-share line')
+wrap(once('<!-- ═══ BLOCK 7: SMART HOME USE CASE TIMELINE ═══ -->'), enc('↓ Skip to Infrastructure', 'div', 1),
+     'A day with a household agent: an illustrative Mac mini setup', 'audit 45 · Mac mini household day')
+# 49 · Told once: the Cursor deal (kept in the Cursor card and Coalitions) and the 42% figure.
+drop('<p>Compute access was part of the price.</p>', 'audit 49 · repeated Cursor deal callout')
+rep('More on coding agents: code as a throwaway artifact, compute access in the Cursor deal, the governed agent stack, open-source speed',
+    'More on coding agents: code as a throwaway artifact, the governed agent stack, open-source speed', 'audit 49 · fold summary')
+rep('fact rather than a maintained asset. <span class="tabnum" style="color:#FFD720">42%</span> of all committed code is now AI-generated <em>or significantly AI-assisted</em> (SonarSource, survey of ~1,150 developers, Jan 2026); developers themselves forecast',
+    'fact rather than a maintained asset. In the SonarSource survey behind the 42% figure (~1,150 developers, Jan 2026), developers themselves forecast', 'audit 49 · repeated 42%')
+
+# ---- Logic audit, batch 3 (research Nov 30: vendor pricing pages, model cards, Hugging Face, Artificial Analysis) ----
+# 24 · Every model card carries a price or a licence instead of a placeholder; Google's flagship is Gemini 4 Carbon (GA Nov 10).
+def model_card(name, stat, tip, new_name=None, nth=0):
+    global s
+    key = f'<p class="model-name">{name}</p>'
+    hits = [m.start() for m in re.finditer(re.escape(key), s)]
+    assert len(hits) > nth, f'model card {name!r}: {len(hits)} found'
+    start = s.rfind('<div class="model-card"', 0, hits[nth]); end = element_end(s, start)
+    card = s[start:end]
+    assert "'" not in tip
+    card, n1 = re.subn(r"""data-tip=(?:'[^']*'|"[^"]*")""", lambda m: f"data-tip='{tip}'", card, count=1)
+    card, n2 = re.subn(r'(<p class="model-stat[^>]*>)(.*?)(</p>)', lambda m: m.group(1) + stat + m.group(3), card, count=1, flags=re.S)
+    assert n1 == 1 and n2 == 1, f'model card {name!r}: tip {n1}, stat {n2}'
+    if new_name:
+        card = card.replace(key, f'<p class="model-name">{new_name}</p>')
+    s = s[:start] + card + s[end:]
+    log.append(f'model card: {name} -> {new_name or name}: {stat}')
+
+
+model_card('Gemini 4 Argon', '$4 / $20 from Dec 1', 'Gemini 4 Carbon, generally available since Nov 10, 2026: $2 / $10 per 1M input / output tokens through Nov 30, then $4 / $20. Google AI Studio pricing, checked Nov 30.', new_name='Gemini 4 Carbon')
+model_card('Grok 4.7', '$2 / $6', 'Grok 4.7: $2 / $6 per 1M input / output tokens for prompts under 200K, $4 / $12 above. xAI documentation, checked Nov 30, 2026.')
+model_card('Nova 2 Pro', '$1.25 / $10 · preview', 'Amazon Nova 2 Pro: $1.25 / $10 per 1M input / output tokens, still labelled Preview. Price per Artificial Analysis, checked Nov 30, 2026.')
+model_card('Muse Wonder', '$4 / $20 · closed weights', 'Meta Muse Wonder (Oct 12, 2026): $4 / $20 per 1M input / output tokens; weights are not released. The Batch, Oct 23, 2026.', nth=0)
+model_card('Muse Wonder', '816B · Muse licence', 'Muse Spark Open: 816B parameters under the Muse Model licence, free for companies under $20M of revenue. The only Muse model with released weights. The Batch, Oct 23, 2026.', new_name='Muse Spark Open', nth=1)
+model_card('Qwen3.8 2.4T', '2.4T · custom licence', 'Qwen3.8-2.4T-A95B: 2.4T parameters, 95B active, under a custom Qwen licence (Aug 2026). The 27B variant is Apache 2.0. Hugging Face, checked Nov 30, 2026.')
+model_card('GLM-5.3', 'Custom GLM licence', 'GLM-5.3: weights released Aug 25, 2026 under a custom GLM-5.3 licence; API $1.40 / $4.40 per 1M tokens. Checked Nov 30, 2026.')
+model_card('Kimi K3', '2.8T · Kimi licence', 'Kimi K3: 2.8T parameters, 104B active; weights released Jul 27, 2026 under a custom MIT-like licence (large model-as-a-service businesses need a separate agreement). VentureBeat.')
+model_card('Medium 3.5', '128B · Modified MIT', 'Mistral Medium 3.5 (Apr 28, 2026): open weights, 128B parameters, Modified MIT licence; API $1.50 / $7.50 per 1M tokens. Mistral documentation.')
+model_card('Nemotron 3 Ultra', '550B · OpenMDW-1.1', 'NVIDIA Nemotron 3 Ultra (Jun 4, 2026): 550B parameters, 55B active, OpenMDW-1.1 licence. Hugging Face.')
+model_card('gpt-oss-120b', '117B · Apache 2.0', 'gpt-oss-120b (Aug 5, 2025): 117B parameters, Apache 2.0. Still the newest general-purpose open-weight model from OpenAI on Nov 30, 2026.')
+model_card('Step-5-Preview', '600B · StepFun licence', 'Step-5-Preview (Sep 2026): 600B parameters, 27B active, open weights under StepFun Model License 1.0; API $1.00 / $2.70 per 1M tokens. Artificial Analysis.')
+model_card('MiniMax-M3', '428B · community licence', 'MiniMax-M3 (Jun 1, 2026): about 428B parameters, 23B active, open weights under the MiniMax community licence. Hugging Face.')
+model_card('Beam 1.0', '501B · Apache 2.0', 'Reflection Beam 1.0: 501B parameters, 23B active, Apache 2.0; weights on Hugging Face since Oct 16, 2026. TechCrunch.')
+rep('— flagship set as of October 16, 2026; Anthropic and OpenAI prices updated November 19</span>', '— prices checked November 30, 2026</span>', 'audit 24 · proprietary grid date')
+rep('Source: each lab’s model card, license and Hugging Face page, checked Oct 16, 2026', 'Source: each lab’s model card, licence and Hugging Face page, checked Nov 30, 2026', 'audit 24 · open grid source date')
+assert 'Release-specific' not in s and 'Price not quoted' not in s and 'Distinct releases' not in s
+# 9 · OpenClaw card: the creator joined OpenAI on Feb 14, before the April cut-off (Bloomberg, Feb 15; OpenClaw Foundation post, Jul 8).
+rep('<p><strong>Rise (Mar 2026):</strong> Jensen Huang at GTC 2026 called it',
+    '<p><strong>Rise (Jan–Mar 2026):</strong> renamed OpenClaw on Jan 30; its creator joined OpenAI on Feb 14; in March it passed React as the most-starred software project on GitHub, and Jensen Huang at GTC 2026 called it', 'audit 9 · OpenClaw rise')
+rep('<strong>Fall (Apr 2026):</strong> Systematically absorbed by Anthropic over about four weeks — trademark warning, OAuth blocked, key features cloned, then Anthropic\'s "Channels" subsumed the last differentiator. The creator left to join OpenAI.',
+    '<strong>Squeeze (Apr 2026):</strong> Anthropic stopped Claude subscriptions from covering OpenClaw on Apr 4, after a trademark warning and OAuth blocks, and moved the overlapping features into its own product.', 'audit 9 · OpenClaw squeeze')
+rep('it is now run by the OpenClaw Foundation, which reportedly counts OpenAI as a sponsor.', 'since Jul 8 it is run by the OpenClaw Foundation, which reportedly counts OpenAI as a sponsor.', 'audit 9 · OpenClaw foundation date')
+# 27 · The deployment-JV card names the deals (OpenAI and Anthropic releases, May 2026; amounts for Anthropic per press).
+rep('<p style="color:#C8CCD4;font-size:0.875rem;margin:0.35rem 0 0;line-height:1.55">Frontier labs are moving beyond model APIs into implementation services and partner vehicles.</p>',
+    '<p style="color:#C8CCD4;font-size:0.875rem;margin:0.35rem 0 0;line-height:1.55">OpenAI launched its Deployment Company on May 11, 2026 with more than $4B from TPG, Advent, Bain Capital and Brookfield. A week earlier Anthropic set up an enterprise AI services firm with Blackstone, Hellman &amp; Friedman and Goldman Sachs, at about $1.5B per press reports.</p>',
+    'audit 27 · deployment JVs named')
+# 29 · Robotics cards carry a dated fact each.
+rep('<span class="pai-brain-model">Gemini Robotics 2 (VLA)</span>\n<div class="pai-brain-stats">\n<span class="tabnum">VLA architecture</span>\n</div>\n<span class="stat-source">Source: Google DeepMind, Jul 2026</span>',
+    '<span class="pai-brain-model">Gemini Robotics 2 (VLA)</span>\n<div class="pai-brain-stats">\n<span class="tabnum">3 models; only ER 2 is public</span>\n</div>\n<span class="stat-source">Partners: Apptronik, Boston Dynamics, Agile Robots · Google DeepMind, Jul 30 2026</span>',
+    'audit 29 · Gemini Robotics 2')
+rep('<span class="stat-source">Source: NVIDIA GTC, 2025–2026</span>',
+    '<span class="tabnum">GR00T N1.7 · 274K+ downloads</span>\n<span class="stat-source">GR00T 2 announced Nov 9, 2026 · NVIDIA developer page, Aug 2026</span>', 'audit 29 · NVIDIA GR00T')
+rep('<span class="pai-tier-val accent-teal">FSD neural nets</span>\n<span class="stat-source">Source: Tesla Q2 2026 Update</span>',
+    '<span class="pai-tier-val accent-teal">In production at Fremont; no deliveries</span>\n<span class="stat-source">Source: Tesla Q3 2026 Update, Oct 21</span>', 'audit 29 · Tesla Optimus')
+# 42 + 19 · Meta, in order and up to November 2026.
+rep('<span class="rabbit-hole-title">Meta: Weakest AI Can Still Win</span>', '<span class="rabbit-hole-title">Meta: Distribution First, Models Catching Up</span>', 'audit 42 · Meta title')
+rep('Meta can stuff AI into Facebook, Instagram, WhatsApp, Messenger, ad tools, smart glasses and creator tools across billions of users — even with a weaker model.',
+    'Meta can put AI into Facebook, Instagram, WhatsApp, Messenger, ad tools, smart glasses and creator tools across billions of users, even with a weaker model. Muse, its personal agent, launched on Sep 8, 2026 and passed 10M accounts in the US and Canada by Oct 21, about a quarter of them daily users.',
+    'audit 42 · Meta distribution + Muse')
+rep('<strong style="color:#F4B6A9;font-size:0.875rem">Frontier Struggles &amp; the Brute-Force Pivot (2025)</strong>', '<strong style="color:#F4B6A9;font-size:0.875rem">From Llama 4 to Muse (2025–2026)</strong>', 'audit 42 · Meta models heading')
+META_OLD_START = 'In 2025, Llama 4 received poor reception (benchmark-tuning controversy).'
+META_OLD_END = 'in compensation over 6 years.'
+_i = once(META_OLD_START); _j = s.index(META_OLD_END, _i) + len(META_OLD_END)
+s = s[:_i] + ('<strong>2025:</strong> Llama 4 was poorly received and DeepSeek took the open-weight lead. In June Meta paid <span class="tabnum">$14.3B</span> for 49% of Scale AI and its founder Alexandr Wang came to lead Meta Superintelligence Labs; Meta also recruited Andrew Tulloch of Thinking Machines Lab, reportedly for up to <span class="tabnum">$1.5B</span> over 6 years. '
+                '<strong>2026:</strong> the lab shipped Muse Spark on Apr 8 and made it Meta’s first paid API model on Jul 9. In May Meta cut ~<span class="tabnum">8,000</span> jobs ($1.18B severance) while guiding <span class="tabnum">$135–145B</span> of 2026 capex. Muse Wonder followed on Oct 12, with closed weights at $4/$20; it scores 44–50 on the Artificial Analysis index against 59–65 for the four leading models.') + s[_j:]
+log.append('replaced: audit 42+19 · Meta in chronological order')
+rep('<span class="stat-source">Source: Reuters (Jun-Aug 2025), META FY2025 filings and Q2 2026 results, SemiAnalysis</span>',
+    '<span class="stat-source">Source: Reuters (Jun–Aug 2025), Meta FY2025 filings and Q3 2026 results (Oct 21), Axios (Jul 9, Sep 8, 2026), The Batch (Oct 23, 2026), Artificial Analysis (Nov 17, 2026)</span>',
+    'audit 42 · Meta sources')
+rep('evidence-additions-data.js?v=20261119-visual', 'evidence-additions-data.js?v=20261130-d', 'audit 39 · benchmark data cache version')
+rep('evidence-visuals.js?v=20261128-d', 'evidence-visuals.js?v=20261130-d', 'audit 39 · benchmark renderer cache version')
+
+# ---- Logic audit, batch 4 (research Nov 30: filings, IFR, Menlo, a16z, Crunchbase, EY, Microsoft, CoreWeave, SpaceX) ----
+# 6 · Nebius–Meta: up to ~$27B ($12B dedicated + up to $15B contingent; Nebius 6-K, Mar 16 2026) in both places.
+rep('$17.4B MSFT + ~$15B Meta contracts', '$17.4B MSFT + up to $27B Meta contracts', 'audit 6 · Nebius Meta contract')
+# 13 + 43 · IFR World Robotics 2026: domestic suppliers 55% in 2025 (57% in 2024, the first year above half); density 152 per 10,000 (2025 data).
+rep('Chinese manufacturers now hold <span class="tabnum">55%</span> domestic market share (2025).',
+    'Chinese manufacturers hold <span class="tabnum">55%</span> of the domestic market (2025; 57% in 2024, the first year above half).', 'audit 13 · China domestic share')
+rep('China\'s robot density: <span class="tabnum">470</span> per 10K workers (#3 globally, 2023).', 'China\'s robot density: <span class="tabnum">193</span> per 10,000 employees (2025; world average 152).', 'audit 43 · China robot density')
+rep('<span class="pai-stat-num">132<small>/10K</small></span>\n<span class="pai-stat-label">Robot density — 98.7% still human</span>\n<span class="stat-source">Source: IFR World Robotics 2025 (2024 data)</span>',
+    '<span class="pai-stat-num">152<small>/10K</small></span>\n<span class="pai-stat-label">Robot density — 98.5% still human</span>\n<span class="stat-source">Source: IFR, Nov 12 2026 (2025 data)</span>', 'audit 43 · robot density, IFR 2026')
+# 4 + 26 + 16 · Multiples computed from the report's own figures; "100x+" and "50–100x" do not survive the arithmetic.
+def mult_row(name, val, rev, mult, dvc=False):
+    badge = ' <span class="badge badge-dvc badge-sm">DVC</span>' if dvc else ''
+    return f'<tr><td>{name}{badge}</td><td>{val}</td><td>{rev}</td><td class="tabnum"><strong>{mult}</strong></td></tr>'
+
+
+replace_element('<div class="valuation-table anim-fade">',
+    '<div class="valuation-table anim-fade">\n<h3 class="subsection-title">WHAT THE MARKET PAYS PER DOLLAR OF REVENUE</h3>\n<table>\n<thead>\n<tr>\n<th>Company</th>\n<th>Valuation</th>\n<th>Annualized revenue</th>\n<th>Multiple</th>\n</tr>\n</thead>\n<tbody>'
+    + mult_row('Cognition', '$48B<br/><small>round, Sep 8, 2026</small>', '$1B run-rate<br/><small>Sep 25, 2026</small>', '48×')
+    + mult_row('Sierra', '$15.8B<br/><small>round, May 2026</small>', '$400M+ ARR<br/><small>Oct 30, 2026</small>', '~40×')
+    + mult_row('Harvey', '$15.5B<br/><small>round, Sep 9, 2026</small>', '~$400M ARR<br/><small>Sacra estimate, Aug 2026</small>', '~39×')
+    + mult_row('ElevenLabs', '$22B<br/><small>tender, Sep 30, 2026</small>', '$600M ARR<br/><small>Sep 24, 2026</small>', '~37×')
+    + mult_row('Lovable', '$13.3B<br/><small>round, Aug 12, 2026</small>', '$600M+ run-rate<br/><small>Sep 24, 2026</small>', '~22×')
+    + mult_row('Anthropic', '~$1.5T<br/><small>IPO, fully diluted, Nov 18, 2026</small>', '$81B run-rate<br/><small>Oct 31, 2026</small>', '~18×')
+    + mult_row('OpenAI', '$1.25T<br/><small>round, Nov 6, 2026</small>', '~$70B on Anthropic’s basis<br/><small>end of Sep 2026; ~$50B net</small>', '~18×')
+    + mult_row('Cursor', '$60B<br/><small>SpaceX all-stock deal, signed Jun 16, 2026</small>', '$4B ARR<br/><small>Jun 2026</small>', '15×')
+    + mult_row('Higgsfield', '$5.4B<br/><small>Series B, Aug 17, 2026</small>', '~$700M run-rate<br/><small>Aug 2026; $1B by September</small>', '~8×', dvc=True)
+    + '</tbody>\n</table>\n<span class="stat-source">Valuation at the dated transaction divided by annualized revenue at the nearest disclosure; DVC arithmetic on company-disclosed run-rates, which are not audited revenue. '
+      'Etched ($21B, Aug 2026) and Rhoda ($1.7B per Bloomberg, Mar 2026) have not disclosed revenue.</span>\n</div>',
+    'audit 4+26+16 · multiples table')
+rep('<h4>App Layer at 100x+</h4>\n<p>Distribution advantages can evaporate when models improve</p>',
+    '<h4>App Layer at 8–48×</h4>\n<p>Priced on run-rates that have to keep growing; distribution advantages can evaporate when models improve</p>', 'audit 4 · app-layer risk card')
+rep('>Late-stage 50–100x</span>', '>Late-stage 15–50×</span>', 'audit 4 · cascade chip')
+# 22 · A real GPU cloud's quarter instead of the $300K-server calculator (CoreWeave Q3 2026 results, Nov 10).
+_i = once('<p class="visual-method">Scenario: $300K asset, $150K annual revenue, $45K other annual costs, zero residual value.')
+_j = once('<div class="mf-dep-table">')
+s = s[:_i] + ('<h4>Where a GPU-cloud dollar goes <small>(CoreWeave, Q3 2026, on $3.66B of revenue)</small></h4>\n<div class="mf-dep-result" id="mfDepResult">\n'
+              '<div class="mf-dep-item"><span>Depreciation</span><span class="tabnum mf-dep-val">52%</span></div>\n'
+              '<div class="mf-dep-item"><span>Rent, power, facilities</span><span class="tabnum mf-dep-val">32%</span></div>\n'
+              '<div class="mf-dep-item"><span>Operating profit</span><span class="tabnum mf-dep-val">6%</span></div>\n'
+              '<div class="mf-dep-item"><span>Net interest</span><span class="tabnum mf-dep-val">23%</span></div>\n</div>\n'
+              '<p class="d-note">Interest is larger than operating profit, so the quarter closed with a $709M net loss. CoreWeave Q3 2026 results, Nov 10.</p>\n') + s[_j:]
+log.append('replaced: audit 22 · CoreWeave quarter instead of the server calculator')
+rep('"Scenario in the GPU server model below: a $300K server on a 4-year life with $150K annual revenue and $45K cash opex breaks even near 80% utilisation."',
+    '"CoreWeave Q3 2026: net interest expense of $846M on $3,661M of revenue, against operating income of $207M (6%). Company results, Nov 10, 2026."', 'audit 22 · L3 Constraints tooltip')
+rep('''data-lenses='["$1.1T", "24–41%", "~80%"]\'''', '''data-lenses='["$1.1T", "24–41%", "23%"]\'''', 'audit 22 · L3 Constraints value')
+rep('"utilisation to break even, 4-year GPU server"', '"of CoreWeave revenue goes to interest, Q3 2026"', 'audit 22 · L3 Constraints caption')
+rep('"Scenario, not a measured rate"', '"One company, one quarter"', 'audit 22 · L3 Constraints qualifier')
+rep('<span class="tabnum accent-teal">72% GM</span><span class="tabnum accent-coral">-0.9% OM</span><span class="tabnum">$5.1B rev (FY2025)</span>',
+    '<span class="tabnum accent-teal">68% GM</span><span class="tabnum accent-coral">6% OM</span><span class="tabnum">$3.7B rev (Q3 2026)</span>', 'audit 43 · CoreWeave card, Q3 2026')
+rep('<span class="tabnum" style="color:#A0A8BC">Cloud GM 71% (FY24)</span>', '<span class="tabnum" style="color:#A0A8BC">Microsoft Cloud GM 66% (FY27 Q1)</span>', 'audit 43 · Microsoft cloud margin')
+# 43 · Stale 2025 statistics replaced where a 2026 figure exists, removed where none does.
+rep('<p class="tabnum" style="color:#E8E9ED;font-size:0.875rem;margin:0 0 0.75rem">74% of startups report inference-dominant costs</p>',
+    '<p class="tabnum" style="color:#E8E9ED;font-size:0.875rem;margin:0 0 0.75rem">$177B a year spent running AI vs $103B building it</p>', 'audit 43 · Menlo 2026 in Three Pillars')
+rep('Source: Menlo Ventures 2025 / NVIDIA GTC 2026', 'Source: Menlo Ventures, Nov 2026 / NVIDIA GTC 2026', 'audit 43 · Three Pillars source')
+rep('<span class="aa-stat-number tabnum">37%</span>\n<span class="aa-stat-label">of enterprises use 5+ models in production.',
+    '<span class="aa-stat-number tabnum">81%</span>\n<span class="aa-stat-label">of enterprises use three or more model families, up from 68% (a16z, Jan 2026).', 'audit 43 · a16z model families')
+rep('<span class="big tabnum" style="color:#2080D6">88%</span><span class="label">of Fortune 100 signed up for E2B sandboxes</span>',
+    '<span class="big tabnum" style="color:#2080D6">94</span><span class="label">of the Fortune 100 have E2B sandbox accounts (company, Oct 2026)</span>', 'audit 43 · E2B')
+rep('From talent base to builder: about 19% of GitHub AI projects (2023 data);',
+    'From talent base to builder: 5.2% of GitHub AI projects with 10+ stars in 2025, against 31.7% for the US and 11.0% for China (AI Index 2026);', 'audit 43 · India summary')
+rep('<span class="tabnum">~19%</span> of all GitHub AI projects globally (2023 data). 2nd-largest contributor after the US. Talent base expected to <span class="tabnum">2×</span> by 2027.',
+    '<span class="tabnum">5.2%</span> of GitHub AI projects with 10+ stars in 2025 (US 31.7%, China 11.0%; Stanford AI Index 2026).', 'audit 43 · India detail')
+rep('<span class="stat-source">Source: Figure, Sep 2025</span>', '<span class="stat-source">Source: Figure, Sep 2025; no priced round since</span>', 'audit 43 · Figure valuation label')
+rep('<span class="a2a-invest-num tabnum">$700M</span>\n<span>in agent seed rounds in 2025 alone</span>',
+    '<span class="a2a-invest-num tabnum">$1.8B</span>\n<span>raised by personal-agent startups in 2026 to Sep 30 (Dealroom)</span>', 'audit 43 · agent funding stat')
+# Cloud share of agents (Mordor, 2025): no 2026 figure, so the number, its bar and the "fastest growing" badge go.
+drop('<span class="ar-deploy-bar-label tabnum">81%</span>', 'audit 43 · 81% cloud-share bar')
+remove('<div class="ar-deploy-callout anim-fade">', 'audit 43 · Mordor cloud-share callout')
+rep('<span class="ar-deploy-badge">FASTEST GROWING</span>\n', '', 'audit 43 · unsupported badge')
+rep('<p class="ar-deploy-examples">ChatGPT Agent, Devin, Manus</p>', '<p class="ar-deploy-examples">OpenAI Dots, Devin, Manus</p>', 'audit 43 · ChatGPT Agent is now Dots')
+# Venture concentration and geography, 2026 (Crunchbase: Jul 2, Jul 23, Jun 15, Oct 5).
+rep('<span class="tabnum" style="display:block;font-size:2.2rem;font-weight:800;color:#F4B6A9">5</span>\n<span style="display:block;font-size:0.75rem;color:#A0A8BC;margin-top:0.25rem">companies raised</span>\n<span class="tabnum" style="display:block;font-size:1.5rem;font-weight:700;color:#E8E9ED;margin-top:0.15rem">$84B</span>\n<span style="display:block;font-size:0.75rem;color:#A0A8BC;margin-top:0.15rem">= 20% of ALL venture capital in 2025</span>',
+    '<span class="tabnum" style="display:block;font-size:2.2rem;font-weight:800;color:#F4B6A9">2</span>\n<span style="display:block;font-size:0.75rem;color:#A0A8BC;margin-top:0.25rem">companies raised</span>\n<span class="tabnum" style="display:block;font-size:1.5rem;font-weight:700;color:#E8E9ED;margin-top:0.15rem">$217B</span>\n<span style="display:block;font-size:0.75rem;color:#A0A8BC;margin-top:0.15rem">OpenAI and Anthropic = 43% of all startup funding in H1 2026</span>',
+    'audit 43 · concentration tile 1')
+rep('<span class="tabnum" style="display:block;font-size:2.2rem;font-weight:800;color:#FFD720">10</span>\n<span style="display:block;font-size:0.75rem;color:#A0A8BC;margin-top:0.25rem">companies captured</span>\n<span class="tabnum" style="display:block;font-size:1.5rem;font-weight:700;color:#E8E9ED;margin-top:0.15rem">41%</span>\n<span style="display:block;font-size:0.75rem;color:#A0A8BC;margin-top:0.15rem">of all venture dollars in H1 2025</span>',
+    '<span class="tabnum" style="display:block;font-size:2.2rem;font-weight:800;color:#FFD720">60%</span>\n<span style="display:block;font-size:0.75rem;color:#A0A8BC;margin-top:0.25rem">of global funding came in</span>\n<span class="tabnum" style="display:block;font-size:1.5rem;font-weight:700;color:#E8E9ED;margin-top:0.15rem">$1B+ rounds</span>\n<span style="display:block;font-size:0.75rem;color:#A0A8BC;margin-top:0.15rem">about $320B, 2026 to July</span>',
+    'audit 43 · concentration tile 2')
+rep('<span class="tabnum" style="display:block;font-size:2.2rem;font-weight:800;color:#4BB5AB">58%</span>\n<span style="display:block;font-size:0.75rem;color:#A0A8BC;margin-top:0.25rem">of AI funding was in</span>\n<span style="display:block;font-size:1.5rem;font-weight:700;color:#E8E9ED;margin-top:0.15rem">Mega-rounds</span>\n<span style="display:block;font-size:0.75rem;color:#A0A8BC;margin-top:0.15rem">deals of $500M or more</span>',
+    '<span class="tabnum" style="display:block;font-size:2.2rem;font-weight:800;color:#4BB5AB">27</span>\n<span style="display:block;font-size:0.75rem;color:#A0A8BC;margin-top:0.25rem">rounds of $1B or more</span>\n<span style="display:block;font-size:1.5rem;font-weight:700;color:#E8E9ED;margin-top:0.15rem">in Q3 2026</span>\n<span style="display:block;font-size:0.75rem;color:#A0A8BC;margin-top:0.15rem">a record for one quarter</span>',
+    'audit 43 · concentration tile 3')
+rep('NEW ENTRANT: SOVEREIGN WEALTH</h4>', 'SOVEREIGN WEALTH</h4>', 'audit 43 · sovereign heading')
+rep('Sovereign wealth funds put <strong class="tabnum" style="color:#2080D6">$46B</strong> into AI ventures in 2025 (EY); Global SWF counts $66B on a broader AI and digitalisation scope. Saudi PIF, Abu Dhabi\'s Mubadala, Singapore\'s GIC and Temasek are now among the largest AI investors.',
+    'Sovereign funds are forecast to put more than <strong class="tabnum" style="color:#2080D6">$100B</strong> into AI and digitalisation in 2026, up from $66B in 2025 (EY, Aug 2026). Saudi PIF, Abu Dhabi\'s Mubadala, Singapore\'s GIC and Temasek are among the largest AI investors.',
+    'audit 43 · sovereign funds 2026')
+rep('Source: EY Global GenAI VC Report, Dec 2025', 'Source: EY, Aug 2026', 'audit 43 · sovereign source')
+rep('<strong class="tabnum" style="color:#4BB5AB">97%</strong> of AI deal value went to North America (OECD). The San Francisco Bay Area alone raised <strong class="tabnum" style="color:#4BB5AB">$122B</strong> in 2025, more than three quarters of US AI funding (Crunchbase, Dec 2025).',
+    'The US took nearly <strong class="tabnum" style="color:#4BB5AB">88%</strong> of AI startup funding in 2026 to mid-June, $319B. In Q3 the San Francisco Bay Area alone took <strong class="tabnum" style="color:#4BB5AB">24%</strong> of all global venture funding (Crunchbase).',
+    'audit 43 · geography 2026')
+rep('Source: OECD, Crunchbase 2025 data', 'Source: Crunchbase, Jun 15 and Oct 5, 2026', 'audit 43 · geography source')
+rep('In McKinsey’s early-2025 survey, 13% of employees already used gen AI for 30%+ of tasks and 34% expected to within a year.',
+    'In McKinsey’s 2026 survey (May–June, 1,719 respondents), 40% of those at companies with $1B+ of revenue say they are scaling AI agents, up from 27% a year earlier; smaller firms are flat at 22%.', 'audit 43 · McKinsey 2026')
+rep('Source: McKinsey 2025, WEF 2030 Scenarios', 'Source: McKinsey State of AI, Aug 2026 (via Diginomica); WEF 2030 Scenarios', 'audit 43 · McKinsey source')
+rep('30M+ paid Microsoft 365 Copilot seats at FY26 Q4 (up from ~20M a quarter earlier); Azure passed $100B for the fiscal year.',
+    'Over 30M paid Microsoft 365 Copilot seats (Jul 29, 2026, the last update). In the quarter to September Azure grew 48% and Microsoft Cloud reached $63.9B, up 30%.', 'audit 43 · Microsoft FY27 Q1')
+rep('Source: Microsoft FY26 Q4 earnings, OpenAI (Apr 2026 partnership amendment)', 'Source: Microsoft FY26 Q4 and FY27 Q1 earnings (Oct 28, 2026), OpenAI (Apr 2026 partnership amendment)', 'audit 43 · Microsoft source')
+rep('while the AI segment (X + xAI) lost ~$6.4B on $3.2B of revenue.',
+    'while the AI segment (X + xAI) lost ~$6.4B on $3.2B of revenue. In the first nine months of 2026 the segment, renamed Super Intelligence and including Cursor from Aug 14, had $10.9B of revenue and a $3.3B operating loss, and made $431M in Q3 (10-Q, Oct 22).', 'audit 43 · SpaceX AI segment 2026')
+rep('<div class="mf-mc"><strong>xAI</strong><span class="accent-coral">Op. loss ~2× rev (2025)</span><span></span></div>',
+    '<div class="mf-mc"><strong>xAI (SpaceX)</strong><span class="accent-coral">+$431M op. profit (Q3’26)</span><span>−$3.3B over nine months</span></div>', 'audit 43 · xAI card 2026')
+rep('<strong>Big tech contracted 10 GW+ of new US nuclear capacity in 2025.</strong>',
+    '<strong>In 2026 Meta (up to 6.6 GW), Amazon (690 MW) and Google (890 MW) signed about 8 GW of nuclear deals, most of it existing plants and uprates.</strong>', 'audit 43 · nuclear deals 2026')
+rep('<span class="biz-player">Anthropic <span class="tabnum biz-price">3× in 4mo</span></span>', '<span class="biz-player">Anthropic <span class="tabnum biz-price">$30B → $81B in 6 mo</span></span>', 'audit 43 · Anthropic run-rate growth')
+rep('Tier 2 states bargain for room to maneuver. Export controls force countries to choose alignment.',
+    'Countries in between bargain for room to manoeuvre. The November 16 rule added licence requirements for five more of them.', 'audit 43 · contested middle')
+rep('DeepSeek, Llama and Qwen open-weight models look close', 'DeepSeek, Qwen and Kimi open-weight models look close', 'audit 43 · open-weight names')
+s = s.replace('>Meta / Llama</span>', '>Meta</span>').replace('data-tip="Meta / Llama: original', 'data-tip="Meta: original')
+log.append('replaced: audit 43 · Meta in the agent stack (the row names labs, not products)')
+rep('attack-angles.js?v=20261119-visual', 'attack-angles.js?v=20261130-d', 'audit 25 · attack-angles cache version')
+
+# ---- Tony's review, Nov 30: DVC portfolio companies shown without the DVC label ----
+# Found by scanning every standalone company label against the report's own portfolio list
+# (portfolio-domains.js). The industrial money river is left as it is.
+DVC_BADGE = '<span class="badge badge-dvc badge-sm">DVC</span>'
+rep('<span class="chip">Etched</span>', '<span class="chip">Etched ' + DVC_BADGE + '</span>',
+    'DVC label · Etched chips (custom silicon, silicon challengers)', n=2)
+rep('<strong style="color:#E8E9ED;font-size:0.875rem">Thinking Machines Lab</strong></div>',
+    '<strong style="color:#E8E9ED;font-size:0.875rem">Thinking Machines Lab</strong>' + DVC_BADGE + '</div>',
+    'DVC label · Thinking Machines Lab card')
+rep('<span class="biz-player">Perplexity <span class="biz-tag">sub-first</span></span>',
+    '<span class="biz-player">Perplexity ' + DVC_BADGE + ' <span class="biz-tag">sub-first</span></span>',
+    'DVC label · Perplexity in business models')
+
+# ---- Tony's review, Nov 30: captions belong under their block in small type; one DVC label ----
+# The open-weight caveat sat above the model cards at body size; it joins the source line under them.
+remove('<p class="anim-fade" style="max-width:780px;color:#C8CCD4;font-size:1rem;line-height:1.6;margin:0 0 1.5rem">Public benchmark proximity is not proof of parity on held-out tasks.</p>',
+       'caption · open-weight caveat above the cards')
+rep('Source: each lab’s model card, licence and Hugging Face page, checked Nov 30, 2026',
+    'Public benchmark proximity is not proof of parity on held-out tasks. Source: each lab’s model card, licence and Hugging Face page, checked Nov 30, 2026',
+    'caption · open-weight caveat joins the source line')
+# The label reads "DVC" everywhere (it read "DVC PORTFOLIO" on one card and "DVC Portfolio" on another).
+rep('<span class="badge badge-dvc">DVC PORTFOLIO</span>', '<span class="badge badge-dvc">DVC</span>', 'DVC label wording · Perplexity Computer card')
+rep('<span class="aa-dvc-badge">DVC Portfolio</span>', '<span class="aa-dvc-badge">DVC</span>', 'DVC label wording · AG-UI card')
+rep('design-d.css?v=d16', 'design-d.css?v=d18', 'design-d.css cache version (DVC label, notes under their blocks)')
+# 31 · The agent-use method note sits under the bars, inside the chart, in small type.
+rep('<span class="ar-task-evidence">Email, to-dos — Menlo Consumer</span>\n</div>\n\n</div>',
+    '<span class="ar-task-evidence">Email, to-dos — Menlo Consumer</span>\n</div>\n<p class="d-note">Each bar is the percentage its own source reports. The measures differ (share of enterprise AI-app spend, enterprise adoption, consumer use), so read each row on its own.</p>\n</div>',
+    'audit 31 · agent-use note, under the bars')
+# The two jump buttons under the agents chapter go: "Skip to Infrastructure" threw the reader back up the page.
+drop('↓ Skip to Infrastructure', 'jump buttons under the agents chapter', 'div', 1)
+
+# ---- Tony's review, Nov 30: thesis blocks. The claim is visible, its evidence sits in cells, nothing hides
+# under "Context and qualifications". Claims are kept word for word; the evidence is cut to a line or two per item.
+def source_of(anchor):
+    """The source line of the callout that starts at anchor, links included."""
+    i = tag_start(anchor)
+    j = element_end(s, i)
+    m = re.search(r'<span class="stat-source[^>]*>.*?</span>', s[i:j], re.S)
+    assert m, 'no source line in: ' + anchor[:60]
+    return m.group(0)
+
+
+def t_cell(*parts):
+    return '<div class="d-thesis-cell">' + ''.join(parts) + '</div>\n'
+
+
+def t_fig(v):
+    return f'<span class="d-thesis-fig tabnum">{v}</span>'
+
+
+def t_num(v):
+    return f'<span class="d-thesis-num tabnum">{v}</span>'
+
+
+def t_role(v):
+    return f'<span class="d-thesis-role">{v}</span>'
+
+
+def t_who(v):
+    return f'<strong class="d-thesis-who">{v}</strong>'
+
+
+def t_txt(v):
+    return f'<span class="d-thesis-txt">{v}</span>'
+
+
+def t_cells(cols, *cells):
+    return f'<div class="d-thesis-cells d-thesis-cells--{cols}">\n' + ''.join(cells) + '</div>\n'
+
+
+def thesis(accent, anchor, body, label):
+    src = source_of(anchor)
+    replace_element(anchor, f'<div class="d-thesis d-thesis--{accent}">\n{body}{src}\n</div>', label)
+
+
+# 1 · Engineers manage agents.
+thesis('yellow', '<div class="callout-box anim-fade" style="border-left:3px solid #FFD720;margin:2rem 0">\n<p>Engineers now manage agents that write the code.</p>',
+    '<h4 class="d-thesis-claim">Engineers now manage agents that write the code.</h4>\n'
+    '<p class="d-thesis-lead">“Software development is shifting from writing code to orchestrating agents that write code.” <span class="d-thesis-cite">Anthropic, 2026 Agentic Coding Trends Report</span></p>\n'
+    '<p class="d-thesis-label">The new job: a tech lead managing a team of AI juniors</p>\n'
+    + t_cells(4,
+        t_cell(t_num('01'), '<strong class="d-thesis-step">Decompose tasks</strong>'),
+        t_cell(t_num('02'), '<strong class="d-thesis-step">Spin up agents</strong>'),
+        t_cell(t_num('03'), '<strong class="d-thesis-step">Review their PRs</strong>'),
+        t_cell(t_num('04'), '<strong class="d-thesis-step">Resolve merge conflicts</strong>'))
+    + t_cells(3,
+        t_cell(t_fig('In parallel'), t_txt('Several agents work on one codebase, each on its own git worktree, tracked on a kanban board (Vibe Kanban, AutoForge)')),
+        t_cell(t_fig('Hundreds'), t_txt('of parallel subagents fan out from one prompt in Claude Code’s dynamic workflows')),
+        t_cell(t_fig('800+'), t_txt('AI agents deployed internally at one company')))
+    + '<h4 class="d-thesis-claim d-thesis-claim--sub">The throughput signal is real before the headcount signal is.</h4>\n'
+    '<p class="d-thesis-lead">Code-contribution volume has risen far faster than US software-developer employment. AI is changing throughput and the unit of work faster than it is clearly compressing headcount — the work is shifting shape before the labor market does.</p>\n',
+    'thesis block · engineers manage agents')
+
+# 2 · The nature of code.
+thesis('blue', '<div class="callout-box anim-fade" style="border-left:3px solid #8CC0EE;margin:2rem 0">\n<p>The nature of code itself is changing.</p>',
+    '<h4 class="d-thesis-claim">The nature of code itself is changing.</h4>\n'
+    '<p class="d-thesis-lead">Humans write abstractions — functions, classes, design patterns — primarily so other humans can read and maintain the code. AI does not need that. It can generate and re-generate from scratch faster than it can navigate a complex abstraction hierarchy. Code is becoming a throwaway artifact rather than a maintained asset.</p>\n'
+    '<p class="d-thesis-label">The verification gap: a survey of about 1,150 developers, January 2026</p>\n'
+    + t_cells(3,
+        t_cell(t_fig('42% → 65%'), t_txt('of committed code is AI-generated or significantly AI-assisted: today, and developers’ own forecast for 2027')),
+        t_cell(t_fig('96%'), t_txt('do not fully trust that AI-generated code is functionally correct')),
+        t_cell(t_fig('48%'), t_txt('always check it before committing'))),
+    'thesis block · the nature of code')
+
+# 3 · The agent stack becomes governed infrastructure.
+thesis('blue', '<div class="callout-box anim-fade" style="border-left:3px solid #8CC0EE;margin:2rem 0">\n<p>The agent stack is no longer startup middleware — it is becoming governed execution infrastructure.</p>',
+    '<h4 class="d-thesis-claim d-thesis-claim--wide">The agent stack is no longer startup middleware — it is becoming governed execution infrastructure.</h4>\n'
+    '<p class="d-thesis-lead">The frontier has shifted from “can an agent answer?” to “can an agent safely do work inside the enterprise?” Above the 7-layer agent stack, a governance and control-plane layer is forming, and the hyperscalers and enterprise incumbents are racing to own it.</p>\n'
+    '<p class="d-thesis-label">The product surfaces above the seven-layer base</p>\n'
+    + t_cells(4,
+        t_cell(t_role('Governance / control plane'), t_who('Microsoft'), t_txt('<b>Agent 365</b>: $15 per user a month on top of M365 Copilot. Shadow-agent discovery, identity, observability, policy and an Agent Registry.')),
+        t_cell(t_role('Critical-infra control plane'), t_who('Cisco'), t_txt('<b>Cloud Control</b>: humans and agents operate and defend critical IT infrastructure from one data layer, with 50+ third-party connectors and MCP.')),
+        t_cell(t_role('Toolkit / runtime'), t_who('AWS'), t_txt('<b>Agent Toolkit and MCP Server</b>: 40+ agent skills, IAM-scoped guardrails, CloudWatch and CloudTrail logging, sandboxed execution.')),
+        t_cell(t_role('System of action'), t_who('ServiceNow'), t_txt('<b>Action Fabric</b>: any agent runs governed ServiceNow workflows through MCP, with identity checks, permission scoping, audit trails and metering.')),
+        t_cell(t_role('Secure managed runtime'), t_who('Google'), t_txt('<b>Managed Agents API / Spark</b>: agents run in isolated, ephemeral Google-hosted VMs; high-risk actions need explicit approval.')),
+        t_cell(t_role('Managed-agent reliability'), t_who('Anthropic'), t_txt('<b>Dreaming</b> (cross-session memory), <b>Outcomes</b> (rubric-graded eval loops) and multi-agent orchestration. Memory lives at the agent layer; the weights do not change.')),
+        t_cell(t_role('Orchestrated and scheduled runs'), t_who('Claude Code'), t_txt('<b>Dynamic workflows</b> run hundreds of parallel subagents in one session and verify the output; <b>Routines</b> adds scheduled, API- and webhook-triggered jobs.')),
+        t_cell(t_role('Agent-to-agent protocol'), t_fig('150+'), t_txt('organizations support <b>A2A</b>, natively in Google, Microsoft and AWS. It complements MCP as the cross-organization layer.'))),
+    'thesis block · governed execution infrastructure')
+
+# 4 · Open source. The claim was the last hidden sentence; it leads now. The creator of OpenClaw joined OpenAI in
+# February, before the April squeeze (same chronology as the OpenClaw card), so "later joined" is corrected.
+thesis('coral', '<div class="callout-box anim-fade" style="border-left:3px solid #F4B6A9;margin:2rem 0 3rem">\n<p>How fast does open source move?</p>',
+    '<p class="d-thesis-kicker">How fast does open source move?</p>\n'
+    '<h4 class="d-thesis-claim">Proprietary code is a temporary state.</h4>\n'
+    '<p class="d-thesis-lead">Once a useful interface reaches the open internet, the community can absorb and reimplement it rapidly. Open source does not merely compete with proprietary software; it shortens the half-life of differentiation.</p>\n'
+    + t_cells(2,
+        t_cell(t_role('Late March 2026'), t_who('Claude Code'), t_txt('Anthropic accidentally shipped Claude Code’s source in an npm package. The community archived it and reimplemented the core in other languages within days.')),
+        t_cell(t_role('January to April 2026'), t_who('OpenClaw'), t_txt('An open-source wrapper forced a platform response: trademark and authentication friction arrived, and overlapping features moved into Anthropic’s own product. Its creator had joined OpenAI in February.'))),
+    'thesis block · open source speed')
+
+# 5 · Computer use.
+thesis('teal', '<div class="callout-box anim-fade" style="border-left:3px solid #4BB5AB;margin-bottom:2rem">\n<p>Agents now see your screen.</p>',
+    '<h4 class="d-thesis-claim">Agents now see your screen.</h4>\n'
+    '<p class="d-thesis-lead">Agents no longer need a custom API for every tool — they operate software through the same interface you do. That is a massive unlock for automating legacy systems that will never get an API.</p>\n'
+    + t_cells(3,
+        t_cell(t_who('Claude'), t_txt('Computer Use lets Claude see your desktop, launch apps, browse the web and fill spreadsheets.')),
+        t_cell(t_who('OpenAI'), t_txt('Native computer use arrived in the GPT-5 generation.')),
+        t_cell(t_who('OpenClaw'), t_txt('Brought the pattern to open source.'))),
+    'thesis block · computer use')
+
+# The fifteen short "Context and qualifications" folds in the other chapters open into plain text: each hid one to
+# five sentences, several of them the point of the paragraph.
+_folds = re.findall(r'<details class="copy-detail"><summary>Context and qualifications</summary>(.*?)</details>', s, re.S)
+assert len(_folds) == 15, f'copy-detail folds left: {len(_folds)}'
+assert not any('<details' in f for f in _folds), 'nested fold'
+s = re.sub(r'<details class="copy-detail"><summary>Context and qualifications</summary>(.*?)</details>', r'\1', s, flags=re.S)
+log.append('unfolded: 15 "Context and qualifications" folds')
+rep('logo-names.js?v=20261130-d', 'logo-names.js?v=20261130b-d', 'logo-names cache version (thesis blocks)')
+rep('design-d.css?v=d18', 'design-d.css?v=d19', 'design-d.css cache version (thesis blocks)')
+
+# ---- Tony's review, Nov 30: Physical AI ----
+# Two blocks he called good were folded shut; they open by default (the reader can still close them).
+rep('<details class="d-fold"><summary>All robotaxi and trucking players, the Waymo chart and unit economics</summary>',
+    '<details class="d-fold" open><summary>All robotaxi and trucking players, the Waymo chart and unit economics</summary>', 'physical AI · robotaxi fold open by default')
+rep('<details class="d-fold"><summary>The $38T labour market by sector, and what is automatable</summary>',
+    '<details class="d-fold" open><summary>The $38T labour market by sector, and what is automatable</summary>', 'physical AI · labour-market fold open by default')
+# The robotics money river opens with a headline, like the healthcare and industrial rivers (it was a small subsection label).
+rep('<h3 class="subsection-title anim-fade">FOLLOW THE MONEY, NOT THE DEMO</h3>', '<h2 class="section-headline anim-fade">FOLLOW THE MONEY, NOT THE DEMO</h2>',
+    'physical AI · money-river heading as a headline')
+# OpenAI has no robot brain to show (a plan and no prototype), so its card leaves the Brains grid.
+remove('<div class="pai-brain-card" data-tooltip="Figure left its OpenAI collaboration agreement', 'physical AI · OpenAI card out of Brains')
+
+# ---- Tony, Nov 30: products in Layer 5, model revenue in Layer 4, each dollar once.
+# Layer 5 = AI applications, the labs' own apps included: ChatGPT consumer ~$25B (half of OpenAI's ~$50B on its own net basis, CFO Nov 6)
+# + Claude subscriptions $14-17B (21% of nine-month revenue, amended S-1, on the $81B run-rate) + AI-native apps ~$13.1B
+# + incumbents' AI products ~$3.4B = $55.5-58.5B -> "~$57B".
+# Layer 4 = the labs' revenue outside their own apps: Anthropic $64-67B ($81B run-rate less subscriptions) + OpenAI ~$45B
+# (~$70B with partner sales included, less ~$25B of ChatGPT consumer) = $109-112B -> "~$110B".
+# Total users pay: 57 + 110 - ~7 (apps' API fees to the labs, counted in both layers) = $160B+, one line above the stack.
+L5_APPS_TITLE = ('DVC count of what users pay for AI applications, annualized, autumn 2026. The labs’ own apps, about $40B: ChatGPT consumer about $25B '
+                 '(half of OpenAI’s revenue on its own net basis, per its CFO on Nov 6) and Claude subscriptions $14–17B (21% of revenue in Anthropic’s amended S-1). '
+                 'AI-native apps, about $13B (Cursor ~$4.6B; Higgsfield, Cognition and Perplexity about $1B each; 15 more), and incumbents’ disclosed AI revenue, '
+                 'about $3.4B (Salesforce Agentforce, Workday, Adobe, Kling). The split of lab revenue between apps and API is an estimate. '
+                 'About $7B of app revenue goes on to the labs as API fees and is also in Layer 4. '
+                 'A floor: Microsoft 365 Copilot, Gemini apps, Midjourney and other undisclosed revenue are not counted.')
+rep(L5_TITLE, L5_APPS_TITLE, 'layers · L5 Scale tooltip: applications, the labs’ own apps included', n=2)
+rep('''data-lenses='["$160B+", "30–60%", "56.8%"]\'''', '''data-lenses='["~$57B", "30–60%", "56.8%"]\'''', 'layers · L5 lens values')
+rep('>$160B+</span>', '>~$57B</span>', 'layers · L5 headline value')
+rep('''data-lenses='["what users pay for AI, 2026", ''', '''data-lenses='["AI applications, 2026, ChatGPT and Claude included", ''', 'layers · L5 caption (lens data)')
+rep('>what users pay for AI, 2026</span>', '>AI applications, 2026, ChatGPT and Claude included</span>', 'layers · L5 caption (initial text)')
+rep('''data-lenses='["DVC count; a floor, nothing counted twice", ''', '''data-lenses='["DVC count; the app and API split of lab revenue is an estimate", ''', 'layers · L5 qualifier (lens data)')
+rep('>DVC count; a floor, nothing counted twice</div>', '>DVC count; the app and API split of lab revenue is an estimate</div>', 'layers · L5 qualifier (initial text)')
+
+L4_LABS_TITLE = ('DVC count of the model labs’ revenue outside their own apps, annualized, autumn 2026: API and enterprise sales. '
+                 'Anthropic $64–67B: its $81B run-rate at Oct 31 less $14–17B of Claude subscriptions (amended S-1). '
+                 'OpenAI about $45B: ~$70B at the end of September with partner sales included, the way Anthropic counts (Axios, Sep 29; ~$50B on OpenAI’s own net basis, '
+                 'FT, Oct 8), less about $25B of ChatGPT consumer revenue. About $7B of it comes from Layer 5 apps as API fees. '
+                 'A floor: Google, xAI, Mistral, Cohere and open-model hosts do not disclose comparable revenue.')
+rep(L4_TITLE, L4_LABS_TITLE, 'layers · L4 Scale tooltip: lab revenue outside their own apps', n=2)
+rep('''data-lenses='["$151B+", "−$567M", "$8 / $40"]\'''', '''data-lenses='["~$110B", "−$567M", "$8 / $40"]\'''', 'layers · L4 lens values')
+rep('>$151B+</span>', '>~$110B</span>', 'layers · L4 headline value')
+rep('''data-lenses='["lab revenue, 2026; part of Layer 5", ''', '''data-lenses='["lab API and enterprise revenue, 2026", ''', 'layers · L4 caption (lens data)')
+rep('>lab revenue, 2026; part of Layer 5</span>', '>lab API and enterprise revenue, 2026</span>', 'layers · L4 caption (initial text)')
+
+# Pills name products in Layer 5 and labs in Layer 4, so nothing carries an "L5+L4" tag any more.
+extract('<div class="mf-pill" data-tooltip="~$50B · September 2026 annualized pace.')
+extract('<div class="mf-pill" data-tooltip="$81B run-rate at Oct 31, 2026 (amended S-1, Nov 10).')
+log.append('moved: company pills for OpenAI and Anthropic out of Layer 5')
+rep('<div class="mf-pills">\n',
+    '<div class="mf-pills">\n'
+    '<div class="mf-pill" data-tooltip="ChatGPT: about $25B a year of consumer revenue, subscriptions and ads. Half of OpenAI’s revenue on its own net basis (CFO Sarah Friar, Nov 6, 2026). An estimate, not a reported line.">\n'
+    '<span class="mf-pill-name">ChatGPT</span>\n<span class="mf-pill-val tabnum">~$25B</span>\n</div>\n'
+    '<div class="mf-pill" data-tooltip="Claude: $14–17B a year of subscriptions. 21% of revenue in Anthropic’s amended S-1, applied to its $81B run-rate at Oct 31, 2026.">\n'
+    '<span class="mf-pill-name">Claude</span>\n<span class="mf-pill-val tabnum">$14–17B</span>\n</div>\n',
+    'layers · ChatGPT and Claude lead the Layer 5 pills')
+rep('<div class="mf-layer-body">\n<div class="mf-market-share">',
+    '<div class="mf-layer-body">\n<div class="mf-pills">\n'
+    '<div class="mf-pill" data-tooltip="OpenAI: about $45B a year outside ChatGPT consumer. ~$70B at the end of September 2026 with partner sales included, the way Anthropic counts (Axios, Sep 29), less about $25B of ChatGPT consumer revenue. On OpenAI’s own net basis the total is ~$50B (FT, Oct 8).">\n'
+    '<span class="mf-pill-name">OpenAI</span>\n<span class="mf-pill-val tabnum">~$45B API and enterprise</span>\n</div>\n'
+    '<div class="mf-pill" data-tooltip="Anthropic: $64–67B a year outside Claude subscriptions. $81B run-rate at Oct 31, 2026 (amended S-1, Nov 10) less $14–17B of subscriptions. A run-rate, not booked revenue; Q3 2026 GAAP revenue was $16.96B.">\n'
+    '<span class="mf-pill-name">Anthropic</span>\n<span class="mf-pill-val tabnum">$64–67B API and enterprise</span>\n</div>\n'
+    '</div>\n<div class="mf-market-share">',
+    'layers · lab pills at the top of Layer 4')
+rep('<span class="mf-pill-dual">L5+L4</span>\n', '', 'layers · L5+L4 tags removed', n=2)
+# The total, stated once.
+rep('<div class="mf-stack">\n',
+    '<div class="mf-stack">\n<p class="mf-total">Users pay <strong class="tabnum">$160B+</strong> a year for AI: about <strong class="tabnum">$57B</strong> for applications, '
+    'ChatGPT and Claude included, and about <strong class="tabnum">$110B</strong> to the model labs for API and enterprise use, '
+    'less about $7B that the apps pass on to the labs as API fees.</p>\n',
+    'layers · total line above the stack')
+rep('design-d.css?v=d19', 'design-d.css?v=d20', 'design-d.css cache version (stack total line)')
+rep('logo-names.js?v=20261130b-d', 'logo-names.js?v=20261130c-d', 'logo-names cache version (ChatGPT)')
+
+# ---- Tony, Nov 30: the stack keeps Nick's three views (Scale, Economics, Constraints) from the Oct 17 rebuild.
+# A scroll-driven year switch (2024 -> 2025 -> 2026, as in the March-September versions) was rebuilt and then dropped the same day.
+rep('visual-edit.js?v=20261130-d', 'visual-edit.js?v=20261130c-d', 'visual-edit.js cache version')
+rep('design-d.css?v=d20', 'design-d.css?v=d22', 'design-d.css cache version')
+
+# ---- Tony, Nov 30: the revenue ranking is an aligned grid, not a centred cloud of pills; the behaviour callout is a thesis
+# block; the compute chart takes the full width. Source lines leave cards and blocks for a list at the end of each chapter
+# (visual-edit.js builds it), so notes that explain how to read a figure are split from the source they came with.
+def _rank_value(v):
+    m = re.search(r'([\d.]+)\s*([BM])', v)
+    return float(m.group(1)) * (1000 if m.group(2) == 'B' else 1)
+
+
+_ri = s.index('<div class="explosion-pills anim-fade"')
+_rj = s.index('<!-- The application layer is becoming a behavior layer', _ri)
+_pills = re.findall(r'<div class="explosion-pill" data-tooltip="([^"]*)"[^>]*>(.*?)</div>', s[_ri:_rj], re.S)
+assert len(_pills) == 12, f'revenue pills: {len(_pills)}'
+_rows = []
+for _tip, _inner in _pills:
+    _sp = [re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<span[^>]*>(.*?)</span>', _inner, re.S)]
+    _name, _val, _kind = _sp[0], _sp[1], _sp[-1].replace('●', '').strip()
+    if _name == 'OpenAI':
+        # Same basis as Anthropic's $81B and as the stack: partner sales included.
+        assert _tip.startswith('About $50B annualized revenue at the end of September on OpenAI’s own net basis (FT, Oct 8 2026); the ~$70B reported in late September grossed up partner sales the way Anthropic counts them.')
+        _val = '~$70B'
+        _tip = _tip.replace('About $50B annualized revenue at the end of September on OpenAI’s own net basis (FT, Oct 8 2026); the ~$70B reported in late September grossed up partner sales the way Anthropic counts them.',
+                            'About $70B annualized at the end of September with partner sales included, the way Anthropic counts them (Axios, Sep 29 2026); about $50B on OpenAI’s own net basis (FT, Oct 8 2026).')
+    _rows.append((_rank_value(_val), _name, _val, _kind[0].upper() + _kind[1:], 'DVC' in _sp, _tip))
+_rows.sort(key=lambda r: -r[0])
+_cells = ''
+for _n, (_v, _name, _val, _kind, _dvc, _tip) in enumerate(_rows, 1):
+    _badge = '<span class="badge badge-dvc badge-sm">DVC</span>' if _dvc else ''
+    _cells += (f'<div class="d-thesis-cell d-rank-cell" data-tooltip="{_tip}">'
+               f'<span class="d-thesis-num tabnum">{_n:02d}</span>'
+               f'<span class="d-rank-who"><strong class="d-thesis-who">{_name}</strong>{_badge}</span>'
+               f'<span class="d-thesis-fig tabnum">{_val}</span>'
+               f'<span class="d-thesis-role">{_kind}</span></div>\n')
+s = (s[:_ri] + '<div class="d-thesis-cells d-thesis-cells--4 d-rank">\n' + _cells + '</div>\n'
+     '<p class="d-note">Mixed: API and end-user revenue. End-user: mostly consumer or seat revenue. API-heavy: mostly API or platform. Enterprise: sold to companies. '
+     '“Pure application layer”: AI-native companies with their own distribution and disclosed revenue, excluding model providers and generative media.</p>\n'
+     '<span class="stat-source">Source: company disclosures, filings and press reports, latest 2026 figures; DVC count.</span>\n' + s[_rj:])
+log.append('rebuilt: revenue ranking as a twelve-cell grid, sorted by revenue')
+
+# The behaviour-layer callout: the claim as a headline, its six figures in cells.
+_ramp = re.search(r'<a href="([^"]+)"[^>]*>Ramp AI Index</a>', s)
+assert _ramp
+thesis('yellow', '<div class="callout-box anim-fade" style="border-left:3px solid #FFD720;margin:2.25rem auto 0;max-width:820px">',
+    '<h4 class="d-thesis-claim">The application layer is becoming a behavior layer.</h4>\n'
+    '<p class="d-thesis-lead">Revenue ranks one thing; usage habits rank another. ChatGPT still anchors the category, but its lead is narrowing, '
+    'and the habit is spreading across surfaces, not consolidating into one default.</p>\n'
+    + t_cells(3,
+        t_cell(t_fig('70% → 50%'), t_txt('ChatGPT’s share of AI prompts, January to June 2026; 168M desktop conversations in June')),
+        t_cell(t_fig('30%'), t_txt('Gemini’s share of prompts by June')),
+        t_cell(t_fig('2% → 11%'), t_txt('Claude’s prompt share in the first half: 22.3M desktop conversations in June, after a peak near 40M in April')),
+        t_cell(t_fig('35% / 29%'), t_txt('of desktop and mobile users used AI assistant tools in June 2026')),
+        t_cell(t_fig('56.8%'), t_txt(f'of businesses in Ramp’s October sample pay for AI: 44.8% pay Anthropic and 40.6% OpenAI, with overlap (<a href="{_ramp.group(1)}" rel="noopener" target="_blank">Ramp AI Index</a>, Nov 11)')),
+        t_cell(t_fig('21% → 46%'), t_txt('of paid search ads in consumer credit cards ran alongside Google’s AI Overviews, Q2 to Q4 2025'))),
+    'thesis block · the behaviour layer')
+
+# The compute chart uses the page width.
+rep('<div class="chart-container anim-fade" style="max-width:600px;margin:0 auto">', '<div class="chart-container anim-fade compute-wide">', 'compute chart · full width')
+rep('<canvas id="reasoningChart" style="max-height:250px"></canvas>', '<canvas id="reasoningChart"></canvas>', 'compute chart · no fixed canvas height')
+
+# Notes that explain a figure stay under it; only the source moves to the chapter list.
+rep('Public benchmark proximity is not proof of parity on held-out tasks. Source: each lab’s model card, licence and Hugging Face page, checked Nov 30, 2026</span>',
+    'Source: each lab’s model card, licence and Hugging Face page, checked Nov 30, 2026</span>\n<p class="d-note">Public benchmark proximity is not proof of parity on held-out tasks.</p>',
+    'sources · open-weight caveat split from its source')
+rep('<span class="stat-source">Valuation at the dated transaction divided by annualized revenue at the nearest disclosure;',
+    '<span class="d-note">Valuation at the dated transaction divided by annualized revenue at the nearest disclosure;', 'sources · multiples method note stays under the table')
+# The open-weight heading carried the October date although its cards were re-checked today.
+rep('— flagship set as of October 16, 2026</span></h3>', '— licences checked November 30, 2026</span></h3>', 'open-weight heading date')
+rep('visual-edit.js?v=20261130c-d', 'visual-edit.js?v=20261130e-d', 'visual-edit.js cache version (chapter source lists)')
+rep('design-d.css?v=d22', 'design-d.css?v=d24', 'design-d.css cache version (revenue grid, wide chart, source lists)')
+
 # Last: cache version for design-d.js after the cover-module copy change (kept at the end so earlier anchors still match).
-s = s.replace('<script src="design-d.js?v=d7"></script>', '<script src="design-d.js?v=d9"></script>')
+s = s.replace('<script src="design-d.js?v=d7"></script>', '<script src="design-d.js?v=d10"></script>')

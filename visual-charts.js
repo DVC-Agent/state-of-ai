@@ -67,6 +67,7 @@
       update();
     },
     initEnergyChart:function(){
+      if(!document.getElementById('energyChart'))return;
       source(frame('energyChart'),'energy2025','IEA: all global data centers. 2025 actual; 2030 forecast. No interpolated observations.');
       chart('energyChart',{type:'bar',data:{labels:['2025 · actual','2030 · forecast'],datasets:[{label:'Global data-center electricity (TWh)',data:[485,950],backgroundColor:['#4CB5AB','rgba(76,181,171,.25)'],borderColor:'#4CB5AB',borderWidth:1}]},options:options(' TWh')});
     },

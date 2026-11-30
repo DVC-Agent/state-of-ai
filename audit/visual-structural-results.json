@@ -1,27 +1,42 @@
 {
   "index.html": {
-    "all_original_ids_retained": true,
+    "all_original_ids_retained": false,
+    "retired_ids": [
+      "aumBars",
+      "depBreakeven",
+      "depDepreciation",
+      "depMargin",
+      "depProfit",
+      "energyChart",
+      "gapToggle",
+      "grBars",
+      "grPanelData",
+      "grPanelFear"
+    ],
     "cover_exact": true,
     "duplicate_ids": 0,
     "missing_local_assets": 0,
     "original_words": 28223,
-    "new_total_words_including_depth": 14628
+    "new_total_words_including_depth": 14308
   },
   "slides.html": {
-    "all_original_ids_retained": true,
+    "all_original_ids_retained": false,
+    "retired_ids": [
+      "slide7GapToggle"
+    ],
     "cover_exact": true,
     "duplicate_ids": 0,
     "missing_local_assets": 0,
     "original_words": 3999,
-    "new_total_words_including_depth": 3209
+    "new_total_words_including_depth": 3197
   },
   "backup": {
     "unchanged_original_files": 107
   },
   "added_evidence": {
-    "benchmark_rows": 19,
-    "score_cells": 76,
-    "missing_not_zero": 3,
+    "benchmark_rows": 4,
+    "score_cells": 16,
+    "missing_not_zero": 0,
     "compute_quarters": 12,
     "both_last_quarters_marked_E": true,
     "scope": "Anthropic + OpenAI combined. Shares of lab compute capacity, including inference.",

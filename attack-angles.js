@@ -17,7 +17,7 @@
       capital: { label: 'Primarily equity · inference and working capital matter', dots: 2 },
       pricing: 'Seat + usage hybrid',
       marginEconomics: 'Inference, support and human review reduce software margins',
-      profitability: 'Depends on pricing, retention and delivery cost; no universal EBITDA band',
+      profitability: 'AI software runs at 50–60% gross margin against 80–90% for SaaS (Bessemer, Feb 2026)',
       comps: [
         { name: 'Harvey',        detail: 'Legal software for law firms and in-house teams' },
         { name: 'Legora',        detail: 'Harvey’s direct European competitor' },
@@ -49,7 +49,7 @@
       capital: { label: 'Equity; debt where cash flows support it', dots: 3 },
       pricing: 'Outcome / per-task',
       marginEconomics: 'Price the outcome, including exceptions, liability and human delivery',
-      profitability: 'Automation can improve margins, but service responsibility is not optional',
+      profitability: 'Investors target 70–80%+ gross margin for AI-delivered services (Bessemer, Jan 2026); Crescendo reports 60–65% (General Catalyst, Aug 2025)',
       comps: [
         { name: 'Crosby',     detail: 'AI-native law firm for commercial contracts' },
         { name: 'Amperos',    detail: 'AI-enabled billing service for healthcare providers' },
@@ -71,7 +71,7 @@
       capital: { label: 'Equity + Debt · acquisition leverage', dots: 3 },
       pricing: 'Own the P&L · price the work',
       marginEconomics: 'Consolidated service COGS remain; improvement must be demonstrated',
-      profitability: 'Test organic cash conversion and debt service, not a blanket EBITDA target',
+      profitability: 'No published before-and-after EBITDA yet; General Catalyst says Dwelly is doubling its EBITDA margin (Aug 2025)',
       comps: [
         { name: 'Dwelly',     detail: 'Property-management rollup', dvc: true },
         { name: 'Crete',      detail: 'Accounting rollup' },
@@ -100,7 +100,7 @@
       tag: 'MARKET STRUCTURE IS A HEURISTIC, NOT A LAW',
       body: 'Concentration alone does not determine the winning strategy. Bessemer’s AI-native services framework also identifies fragmented supply as an entry advantage. The useful tests are distribution, ownership of delivery, measurable quality, regulatory responsibility and whether the company can retain the automation surplus.'
     },
-    disclosure: 'Evidence cut: October 16, 2026. No strategy-wide gross-margin or EBITDA bands are asserted. <a href="https://www.bvp.com/atlas/the-ai-pricing-and-monetization-playbook" target="_blank" rel="noopener noreferrer">Pricing evidence</a> · <a href="https://www.bvp.com/atlas/owning-the-outcome-bessemer-s-ai-native-services-evaluation-framework" target="_blank" rel="noopener noreferrer">Services framework</a>. Outcomes pricing alone does not turn a software platform into a service operator.'
+    disclosure: 'Evidence cut: November 30, 2026. Margin figures are investor benchmarks and single-company disclosures, not measured industry averages. <a href="https://www.bvp.com/atlas/the-ai-pricing-and-monetization-playbook" target="_blank" rel="noopener noreferrer">Pricing evidence</a> · <a href="https://www.bvp.com/atlas/owning-the-outcome-bessemer-s-ai-native-services-evaluation-framework" target="_blank" rel="noopener noreferrer">Services framework</a>. Outcomes pricing alone does not turn a software platform into a service operator.'
   };
 
   function contextHTML(compact) {

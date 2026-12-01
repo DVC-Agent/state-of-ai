@@ -1,16 +1,18 @@
 /* State of AI report analytics: Google Analytics 4 events plus first-touch attribution for the Apply links.
-   Loaded in <head> of index.html and whats-new.html.
+   Loaded in <head> of index.html, whats-new.html, slides.html and key-figures.html.
    - With no measurement ID set, nothing is sent: events go to the console and to window.__soaiEvents,
      so the wiring can be checked locally. Set GA_MEASUREMENT_ID to switch sending on.
    - EEA, UK and Swiss visitors default to Consent Mode "denied" (cookieless pings, no analytics cookies);
      everyone else defaults to "granted". There is no banner.
    - Apply links keep utm_source=state-of-ai and their placement, and carry the visitor's own source and
-     campaign inside utm_campaign, so the /invest form records where the reader originally came from. */
+     campaign inside utm_campaign, so the /invest form records where the reader originally came from.
+   - "/" and "/index.html" are the same page; both are reported as "/" so the report is one row, not two. */
 (function () {
   'use strict';
   var GA_MEASUREMENT_ID = 'G-GGH264KFQC';
   var EDITION = 'soai-nov-2026';
   var DEBUG = /[?&]ga_debug=1\b/.test(location.search);
+  var PAGE_LOCATION = location.href.replace(/\/index\.html(?=[?#]|$)/, '/');
 
   window.__soaiEvents = [];
   window.dataLayer = window.dataLayer || [];
@@ -28,7 +30,7 @@
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
     document.head.appendChild(tag);
     gtag('js', new Date());
-    gtag('config', GA_MEASUREMENT_ID, { report_edition: EDITION, debug_mode: DEBUG || undefined });
+    gtag('config', GA_MEASUREMENT_ID, { page_location: PAGE_LOCATION, report_edition: EDITION, debug_mode: DEBUG || undefined });
   }
 
   function clip(v) { return v == null ? undefined : String(v).replace(/\s+/g, ' ').trim().slice(0, 100); }
@@ -80,7 +82,7 @@
         var u = new URL(a.href);
         u.searchParams.set('utm_source', 'state-of-ai');
         var pl = placementOf(a);
-        u.searchParams.set('utm_medium', pl === 'report_end' ? 'report-end' : 'report-' + pl.replace(/_/g, '-'));
+        u.searchParams.set('utm_medium', pl === 'report_end' ? 'report-end' : /^slides_/.test(pl) ? pl.replace(/_/g, '-') : 'report-' + pl.replace(/_/g, '-'));
         u.searchParams.set('utm_campaign', campaign());
         a.href = u.toString();
       } catch (e) { /* leave the link as authored */ }
@@ -128,6 +130,7 @@
         if (/theoss\.ai\/invest/.test(href)) { send('apply_click', Object.assign({ placement: placementOf(a) }, chapterOf(a))); return; }
         if (/(^|\/)slides\.html/.test(href)) { send('cta_click', { target: 'slides' }); return; }
         if (/(^|\/)whats-new\.html/.test(href)) { send('cta_click', { target: 'whats_new' }); return; }
+        if (/(^|\/)key-figures\.html/.test(href)) { send('cta_click', { target: 'key_figures' }); return; }
         if (/versions\/pre-seven-chapters/.test(href)) { send('cta_click', { target: 'previous_version' }); return; }
         if (href.charAt(0) === '#') {
           if (a.closest('.d-contents')) send('toc_click', { chapter_name: a.querySelector('.d-ttl') ? a.querySelector('.d-ttl').textContent : href });

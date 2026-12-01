@@ -1,0 +1,51 @@
+# State of AI by Davidovs Venture Collective (DVC)
+
+> An interactive report on the economics of the AI industry: who earns what across the five layers of the AI stack (applications, foundation models, cloud and infrastructure, silicon, energy), plus AI agents, business models, services, healthcare, robotics and investing. Figures updated November 30, 2026.
+
+Publisher: Davidovs Venture Collective (DVC), a venture capital firm that invests across the AI stack, https://dvc.ai/
+Cite as: DVC, State of AI, November 2026, https://state-of-ai.dvc.ai/
+
+## Pages
+
+- [Full report](https://state-of-ai.dvc.ai/): seven chapters, updated November 30, 2026
+- [Key figures](https://state-of-ai.dvc.ai/key-figures.html): 14 questions, each with a figure, what it counts and its date
+- [What changed in this edition](https://state-of-ai.dvc.ai/whats-new.html)
+- [Slideshow](https://state-of-ai.dvc.ai/slides.html): the report in 19 slides, about 20 minutes
+
+## Topic pages
+
+- [Who makes money in AI? The AI stack in 2026](https://state-of-ai.dvc.ai/ai-stack-economics.html): $160B+ a year, what users pay for AI, 2026
+- [How much is spent on AI data centers in 2026?](https://state-of-ai.dvc.ai/ai-data-center-capex.html): $1.1T, 2026 data-centre capex, all buyers
+- [How big is the AI chip market in 2026?](https://state-of-ai.dvc.ai/ai-chip-market.html): $520B+ a year, AI-chip revenue run-rate, 2026
+- [How much electricity do data centers use, and who is powering AI?](https://state-of-ai.dvc.ai/ai-data-center-energy.html): 485 TWh, data-centre electricity, 2025
+- [How much revenue do OpenAI, Anthropic and the other AI labs make?](https://state-of-ai.dvc.ai/ai-model-lab-revenue.html): ~$110B a year, lab API and enterprise revenue, 2026
+- [How much revenue do AI applications make in 2026?](https://state-of-ai.dvc.ai/ai-application-revenue.html): ~$57B a year, what users pay AI applications, 2026
+- [What revenue multiples do AI companies trade at in 2026?](https://state-of-ai.dvc.ai/ai-valuation-multiples.html): 8–48×, the AI application layer, valuation ÷ annualized revenue
+- [How far along are robotaxis and humanoid robots in 2026?](https://state-of-ai.dvc.ai/robotaxis-and-humanoid-robots.html): $11.9B, humanoid funding in 2026 to Nov 23, vs $4.8B in all of 2025
+
+## Chapters
+
+- [AI stack](https://state-of-ai.dvc.ai/#sec-stack)
+- [Agentic revolution and stack](https://state-of-ai.dvc.ai/#sec-agents)
+- [Business Models](https://state-of-ai.dvc.ai/#sec-business)
+- [Services](https://state-of-ai.dvc.ai/#sec-services)
+- [Healthcare](https://state-of-ai.dvc.ai/#sec-health)
+- [Robotics / Physical](https://state-of-ai.dvc.ai/#sec-physical)
+- [Investing and valuations](https://state-of-ai.dvc.ai/#sec-investing)
+
+## Key figures as of November 30, 2026
+
+- How much do users pay for AI in 2026? Users pay $160B+ a year for AI: about $57B for applications, ChatGPT and Claude included, and about $110B to the model labs for API and enterprise use, less about $7B that the apps pass on to the labs as API fees. DVC count, annualized, autumn 2026.
+- How big is the AI application market? Users pay AI applications about $57B a year. The labs’ own apps are about $40B: ChatGPT consumer about $25B and Claude subscriptions $14–17B. AI-native apps are about $13B (Cursor ~$4.6B; Higgsfield, Cognition and Perplexity about $1B each; 15 more), and incumbents’ disclosed AI revenue is about $3.4B. DVC count of what users pay for AI applications, annualized, autumn 2026. The split of lab revenue between apps and API is an estimate. A floor: Microsoft 365 Copilot, Gemini apps, Midjourney and other undisclosed revenue are not counted.
+- How much revenue do the AI model labs make? The model labs earn about $110B a year outside their own apps, from API and enterprise sales. Anthropic: $64–67B, its $81B run-rate at Oct 31 less $14–17B of Claude subscriptions. OpenAI: about $45B, ~$70B at the end of September with partner sales included, less about $25B of ChatGPT consumer revenue. DVC count, annualized, autumn 2026. A floor: Google, xAI, Mistral, Cohere and open-model hosts do not disclose comparable revenue.
+- Which AI application companies have the highest revenue? Top AI application companies by annualized revenue: Anthropic $81B; OpenAI ~$70B; Cursor ~$4.6B; Salesforce AI $1.5B+; Cognition ~$1B; Perplexity ~$1B (DVC portfolio company); Higgsfield $1B (DVC portfolio company); Grammarly $700M; Lovable $600M+; ElevenLabs $600M; Suno $300M; Runway $200M. Company disclosures, filings and press reports, latest 2026 figures; DVC count. OpenAI’s figure includes partner sales, the way Anthropic counts.
+- How much is spent on AI data centers in 2026? Data-centre capex in 2026 is about $1.1T across all buyers. The top four spend about $730B: Amazon ~$220B, Alphabet $195–205B, Microsoft ~$170B, Meta $135–145B. Then Oracle ~$70B, xAI ~$68B, CoreWeave $37–39B, Nebius ~$27B and China ~$167B. DVC count of 2026 data-centre capex, all buyers. Top four: guidance midpoints after the Q3 calls, total capex, not only AI; Oracle is its fiscal year to May 2027; xAI is a DVC estimate. Not counted: private neoclouds such as Crusoe and Lambda, Gulf and other sovereign projects, data-centre developers, enterprises’ own data centres.
+- How big is the AI chip market? AI data-centre chip revenue runs at $520B+ a year: NVIDIA Data Center ~$430B, Broadcom AI semiconductors ~$67B, AMD Instinct GPUs ~$15B, Marvell data centre ~$9B. NVIDIA is about 83%. NVIDIA’s GAAP gross margin was 74.8% in the quarter to Oct 25, 2026. DVC count of AI data-centre chip revenue, latest reported quarter × 4. AMD Instinct is an outside estimate: AMD reports only its Data Center segment. A floor: in-house chips and Chinese accelerators are mostly not counted.
+- How much electricity do data centers use? Data centres used 485 TWh of electricity in 2025, with 950 TWh projected in 2030. The conditional offtake pipeline for small modular reactors stands at 45 GW, versus 25 GW at end-2024 (IEA 2026). 2025 observed baseline; all data centers, not only AI. The SMR pipeline is not operating generation or final investment decisions.
+- What does it cost an AI application to serve its users? An AI app spends 30–60% of its revenue on inference. ICONIQ’s State of AI (July 2026) projects a 53% average gross margin for AI products; Lovable targets 65%; coding agents such as Cursor spend 90% or more. DVC estimate of the share of an AI app’s revenue that goes to inference, 2026.
+- Are the AI labs profitable? Anthropic reported a GAAP operating loss of $567M in Q3 2026 on $16.96B of GAAP revenue. ChatGPT and Claude subscriptions bring about $40B a year, while Anthropic’s compute bill alone was $9.9B in Q3, more than twice its subscription revenue. Anthropic Q3 2026 GAAP operating loss, from the amended S-1 (Nov 10).
+- How much do frontier AI models cost? GPT-6.2 Astra and Claude Fable 5.2 list at $8 / $40 per 1M input / output tokens in November 2026. A list price, not a cost per finished task.
+- How many businesses pay for AI? 56.8% of businesses in Ramp’s October sample pay for AI: 44.8% pay Anthropic and 40.6% OpenAI, with overlap. Ramp AI Index, October 2026 sample (November 11 release): share of businesses paying for any AI tool. Not a census of US companies.
+- Is ChatGPT losing share to Gemini and Claude? ChatGPT’s share of AI prompts went from 70% to 50% between January and June 2026. Gemini’s share of prompts reached 30% by June, and Claude’s went from 2% to 11% in the first half. Comscore Q2 2026 AI Intelligence Report (Sep 22, 2026).
+- How much funding goes into humanoid robots? Humanoid funding in 2026 reached $11.9B by Nov 23, versus $4.8B in all of 2025. Dealroom, Nov 23 2026.
+- How many manufacturers use smart manufacturing? Rockwell’s 2026 survey of 1,560 manufacturers in 17 countries finds 59% actively using smart manufacturing and 18% in pilots. Rockwell, 2026 survey.

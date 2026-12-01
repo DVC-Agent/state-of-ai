@@ -1851,5 +1851,64 @@ rep('— flagship set as of October 16, 2026</span></h3>', '— licences checked
 rep('visual-edit.js?v=20261130c-d', 'visual-edit.js?v=20261130e-d', 'visual-edit.js cache version (chapter source lists)')
 rep('design-d.css?v=d22', 'design-d.css?v=d24', 'design-d.css cache version (revenue grid, wide chart, source lists)')
 
+# ============ Search and AI-assistant readiness (Tony, Dec 1 2026) ============
+# One address for the report, a title and description that say what is in it, a share card and structured data.
+# Crawlers do not run scripts and the cover's update date is written by design-d.js, so the date is stated here
+# for them; the assertion keeps it equal to the cover line. geo.py (run after this) writes key-figures.html, llms.txt
+# and sitemap.xml from the built report and the same date.
+import json as _json
+GEO_SITE = 'https://state-of-ai.dvc.ai/'
+GEO_ORG = 'https://dvc.ai/#organization'
+GEO_UPDATED = '2026-11-30'
+GEO_UPDATED_TEXT = 'November 30, 2026'
+# The link preview image. A new edition gets a new file name, because LinkedIn and Slack cache the image by its address.
+GEO_SHARE_IMAGE = 'share-card-2026-11.png'
+_root = OUT.parent
+assert (_root / GEO_SHARE_IMAGE).exists(), f'{GEO_SHARE_IMAGE} is missing: run _d-build/share_card.cjs'
+assert f'figures updated {GEO_UPDATED_TEXT}' in (_root / 'design-d.js').read_text(encoding='utf-8'), 'the cover date differs from GEO_UPDATED_TEXT'
+GEO_TITLE = 'State of AI — November 2026: the AI stack and where the money flows | DVC'
+GEO_SHARE_TITLE = 'State of AI — November 2026 | DVC'
+GEO_DESC = (f'State of AI by Davidovs Venture Collective (DVC), figures updated {GEO_UPDATED_TEXT}: who earns what across the AI stack, '
+            'from applications and model labs to cloud, chips and energy, plus agents, services, healthcare and robotics.')
+_ch = re.findall(r'<article class="visual-chapter" data-chapter="(\d+)" id="([^"]+)">', s)
+_ch_names = [norm(x) for x in re.findall(r'<div class="chapter-divider[^"]*"[^>]*>.*?<h2[^>]*>(.*?)</h2>', s, re.S)]
+assert len(_ch) == len(_ch_names) == 7, (len(_ch), len(_ch_names))
+_ld = {'@context': 'https://schema.org', '@graph': [
+    # Same @id as the organization on dvc.ai; the profiles are the ones dvc.ai lists for itself.
+    {'@type': 'Organization', '@id': GEO_ORG, 'name': 'Davidovs Venture Collective', 'alternateName': 'DVC', 'url': 'https://dvc.ai/',
+     'logo': {'@type': 'ImageObject', 'url': 'https://dvc.ai/images/logo.svg'},
+     'contactPoint': {'@type': 'ContactPoint', 'contactType': 'general enquiries', 'url': 'https://dvc.ai/contact/'},
+     'sameAs': ['https://www.linkedin.com/company/davidovs-vc/', 'https://x.com/dvc_collective', 'https://instagram.com/dvc_collective',
+                'https://www.youtube.com/@deconstructedvc3863', 'https://www.crunchbase.com/organization/davidovs-venture-collective',
+                'https://github.com/DVC-Agent']},
+    {'@type': 'WebSite', '@id': GEO_SITE + '#website', 'url': GEO_SITE, 'name': 'DVC State of AI', 'publisher': {'@id': GEO_ORG}},
+    {'@type': 'Report', '@id': GEO_SITE + '#report', 'url': GEO_SITE, 'mainEntityOfPage': GEO_SITE, 'isPartOf': {'@id': GEO_SITE + '#website'},
+     'headline': 'State of AI — November 2026', 'description': GEO_DESC, 'inLanguage': 'en', 'dateModified': GEO_UPDATED,
+     'isAccessibleForFree': True, 'image': GEO_SITE + GEO_SHARE_IMAGE, 'author': {'@id': GEO_ORG}, 'publisher': {'@id': GEO_ORG},
+     'about': ['Artificial intelligence industry', 'AI stack economics', 'AI agents', 'Venture capital'],
+     'hasPart': [{'@type': 'Chapter', 'position': int(n), 'name': name, 'url': GEO_SITE + '#' + cid} for (n, cid), name in zip(_ch, _ch_names)]},
+]}
+rep('<meta content="Perplexity Computer" name="author"/>\n', '<meta content="Davidovs Venture Collective (DVC)" name="author"/>\n', 'geo · the author is DVC')
+rep('<meta content="https://www.perplexity.ai/computer" property="og:see_also"/>\n', '', 'geo · no see-also to another site')
+rep('<link href="https://www.perplexity.ai/computer" rel="author"/>\n', '', 'geo · no author link to another site')
+rep('<title>State of AI — November 2026 | DVC</title>', f'<title>{GEO_TITLE}</title>', 'geo · the title names the subject')
+rep('<meta content="A 360° Intelligence Briefing on the State of AI — November 2026 by Davidovs Venture Collective" name="description"/>\n',
+    f'<meta content="{GEO_DESC}" name="description"/>\n'
+    f'<link href="{GEO_SITE}" rel="canonical"/>\n'
+    '<meta content="article" property="og:type"/>\n<meta content="DVC State of AI" property="og:site_name"/>\n'
+    f'<meta content="{GEO_SHARE_TITLE}" property="og:title"/>\n<meta content="{GEO_DESC}" property="og:description"/>\n'
+    f'<meta content="{GEO_SITE}" property="og:url"/>\n<meta content="{GEO_SITE}{GEO_SHARE_IMAGE}" property="og:image"/>\n'
+    '<meta content="1200" property="og:image:width"/>\n<meta content="630" property="og:image:height"/>\n'
+    '<meta content="State of AI, November 2026, by DVC" property="og:image:alt"/>\n'
+    f'<meta content="{GEO_UPDATED}" property="article:modified_time"/>\n<meta content="summary_large_image" name="twitter:card"/>\n'
+    '<script type="application/ld+json">' + _json.dumps(_ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n',
+    'geo · description, one address, share tags, structured data')
+rep('<script src="analytics.js?v=a5"></script>', '<script src="analytics.js?v=a7"></script>', 'analytics.js cache version (one address for / and /index.html; key figures link counted)')
+rep('<a href="versions/pre-seven-chapters/index.html">Previous version</a>',
+    '<a href="key-figures.html">Key figures</a><a href="versions/pre-seven-chapters/index.html">Previous version</a>', 'geo · link to the key figures page')
+rep('<p>© 2026 Davidovs Venture Collective. All rights reserved.</p>\n',
+    '<p>© 2026 Davidovs Venture Collective. All rights reserved.</p>\n<a href="https://dvc.ai/contact/" rel="noopener" target="_blank">Contact DVC</a>\n',
+    'geo · a contact page for readers and agents')
+
 # Last: cache version for design-d.js after the cover-module copy change (kept at the end so earlier anchors still match).
 s = s.replace('<script src="design-d.js?v=d7"></script>', '<script src="design-d.js?v=d10"></script>')

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html class="design-d" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Robotaxis and humanoid robots in 2026: rides, miles, shipments and funding | DVC</title>
+<meta content="Humanoid funding of $11.9B in 2026, about 13,000 humanoids shipped in 2025, Waymo, Tesla, Baidu and other robotaxis, autonomous trucking and robot spending. State of AI by DVC, updated November 30, 2026." name="description"/>
+<link href="https://state-of-ai.dvc.ai/robotaxis-and-humanoid-robots.html" rel="canonical"/>
+<meta content="Davidovs Venture Collective (DVC)" name="author"/>
+<meta content="article" property="og:type"/>
+<meta content="DVC State of AI" property="og:site_name"/>
+<meta content="Robotaxis and humanoid robots in 2026: rides, miles, shipments and funding | DVC" property="og:title"/>
+<meta content="Humanoid funding of $11.9B in 2026, about 13,000 humanoids shipped in 2025, Waymo, Tesla, Baidu and other robotaxis, autonomous trucking and robot spending. State of AI by DVC, updated November 30, 2026." property="og:description"/>
+<meta content="https://state-of-ai.dvc.ai/robotaxis-and-humanoid-robots.html" property="og:url"/>
+<meta content="https://state-of-ai.dvc.ai/share-card-2026-11.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="2026-11-30" property="article:modified_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="brand.css?v=20261119-visual" rel="stylesheet"/>
+<link href="design-d.css?v=d24" rel="stylesheet"/>
+<style>
+html.design-d body { margin: 0; }
+.kf { max-width: 1440px; margin: 0 auto; padding: 56px 40px 96px; box-sizing: border-box; }
+.kf a { color: var(--d-blue); text-underline-offset: 3px; }
+.kf-back { font: 500 16px/24px var(--d-font); }
+.kf-date { font: 500 14px/20px var(--d-font); color: var(--d-text2); margin: 72px 0 0; }
+.kf h1 { font: 400 80px/84px var(--d-font); letter-spacing: -.02em; margin: 24px 0; }
+.kf-lead { font: 400 24px/32px var(--d-font); max-width: 900px; margin: 0 0 56px; }
+.kf-list { border-top: 1px solid var(--d-navy); }
+.kf-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 40px; padding: 32px 0; border-bottom: 1px solid var(--d-line); scroll-margin-top: 24px; }
+.kf-item h2 { font: 500 24px/30px var(--d-font); margin: 0; }
+.kf-fig { font: 400 56px/60px var(--d-font); letter-spacing: -.02em; margin: 0 0 12px; }
+.kf-a { font: 400 18px/28px var(--d-font); margin: 0; max-width: 760px; }
+.kf-note { font: 400 14px/20px var(--d-font); color: var(--d-text2); margin: 12px 0 0; max-width: 760px; }
+.kf-rank { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; max-width: 760px; counter-reset: r; }
+.kf-rank li { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--d-line); font: 400 18px/28px var(--d-font); counter-increment: r; }
+.kf-rank li > span::before { content: counter(r, decimal-leading-zero); color: var(--d-text2); font-size: 14px; margin-right: 12px; }
+.kf-rank strong { font-weight: 500; white-space: nowrap; }
+.kf-rank .badge-dvc { margin-left: 8px; vertical-align: 2px; }
+.kf-more { margin: 72px 0 0; }
+.kf-more h2 { font: 500 24px/30px var(--d-font); margin: 0 0 16px; }
+.kf-chapters { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 40px; border-top: 1px solid var(--d-navy); }
+.kf-chapters li { padding: 12px 0; border-bottom: 1px solid var(--d-line); font: 400 18px/28px var(--d-font); }
+.kf-chapters span { color: var(--d-text2); font-size: 14px; margin-right: 12px; }
+.kf-cite { font: 400 14px/20px var(--d-font); color: var(--d-text2); margin: 40px 0 0; max-width: 900px; }
+.kf .d-subscribe { margin-top: 56px; }
+.kf .d-apply-inline { margin-top: 56px; }
+.kf-topics { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; border-top: 1px solid var(--d-navy); }
+.kf-topics li { padding: 12px 0; border-bottom: 1px solid var(--d-line); font: 400 18px/28px var(--d-font); }
+.kt-hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin: 0 0 24px; }
+.kt-hero .kf-fig { margin: 0; font-size: 80px; line-height: 84px; }
+.kt-fig-label { font: 400 18px/28px var(--d-font); color: var(--d-text2); margin: 0; }
+.kt-block { margin: 64px 0 0; }
+.kt-block > h2 { font: 500 32px/40px var(--d-font); margin: 0 0 20px; }
+.kt-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--d-navy); }
+.kt-table { width: 100%; border-collapse: collapse; font: 400 17px/26px var(--d-font); }
+.kt-table th { text-align: left; font: 500 14px/20px var(--d-font); color: var(--d-text2); padding: 12px 24px 12px 0; border-bottom: 1px solid var(--d-line); white-space: nowrap; }
+.kt-table td { padding: 12px 24px 12px 0; border-bottom: 1px solid var(--d-line); vertical-align: top; }
+.kt-table td:first-child { font-weight: 500; }
+.kt-table td.kt-num { font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kt-table td.kt-wrap-num { font-weight: 500; font-variant-numeric: tabular-nums; }
+.kt-table .badge-dvc { margin-left: 8px; vertical-align: 2px; }
+.kt-wrap.kt-2 { max-width: 900px; }
+.kt-wrap.kt-wide .kt-table { min-width: 760px; }
+.kt-items { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; border-top: 1px solid var(--d-navy); }
+.kt-items li { padding: 12px 0; border-bottom: 1px solid var(--d-line); font: 400 18px/28px var(--d-font); }
+.kt-items .badge-dvc { margin-left: 8px; vertical-align: 2px; }
+.kt-sources { margin: 56px 0 0; font: 400 14px/20px var(--d-font); color: var(--d-text2); }
+.kt-sources summary { cursor: pointer; font: 500 16px/24px var(--d-font); color: var(--d-navy); }
+.kt-sources ul { margin: 12px 0 0; padding-left: 20px; max-width: 900px; }
+.kt-sources li { margin: 4px 0; }
+@media (max-width: 800px) {
+  .kt-hero .kf-fig { font-size: 52px; line-height: 56px; }
+  .kt-block { margin-top: 48px; }
+  .kt-block > h2 { font-size: 24px; line-height: 30px; }
+  .kt-table { font-size: 16px; line-height: 24px; }
+  .kf-topics, .kt-items { grid-template-columns: minmax(0, 1fr); }
+  .kf { padding: 32px 16px 64px; }
+  .kf-date { margin-top: 40px; }
+  .kf h1 { font-size: 44px; line-height: 48px; }
+  .kf-lead { font-size: 20px; line-height: 28px; margin-bottom: 40px; }
+  .kf-item { grid-template-columns: minmax(0, 1fr); padding: 24px 0; }
+  .kf-fig { font-size: 40px; line-height: 44px; }
+  .kf-rank, .kf-chapters { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://dvc.ai/#organization", "name": "Davidovs Venture Collective", "alternateName": "DVC", "url": "https://dvc.ai/"}, {"@type": "Article", "@id": "https://state-of-ai.dvc.ai/robotaxis-and-humanoid-robots.html", "url": "https://state-of-ai.dvc.ai/robotaxis-and-humanoid-robots.html", "mainEntityOfPage": "https://state-of-ai.dvc.ai/robotaxis-and-humanoid-robots.html", "headline": "How far along are robotaxis and humanoid robots in 2026?", "name": "Robotaxis and humanoid robots in 2026: rides, miles, shipments and funding | DVC", "description": "Humanoid funding of $11.9B in 2026, about 13,000 humanoids shipped in 2025, Waymo, Tesla, Baidu and other robotaxis, autonomous trucking and robot spending. State of AI by DVC, updated November 30, 2026.", "inLanguage": "en", "dateModified": "2026-11-30", "image": "https://state-of-ai.dvc.ai/share-card-2026-11.png", "author": {"@id": "https://dvc.ai/#organization"}, "publisher": {"@id": "https://dvc.ai/#organization"}, "isPartOf": {"@id": "https://state-of-ai.dvc.ai/#website"}, "isBasedOn": {"@id": "https://state-of-ai.dvc.ai/#report"}, "isAccessibleForFree": true}]}</script>
+<script src="analytics.js?v=a7"></script>
+<script defer src="subscribe.js?v=s3"></script>
+</head>
+<body>
+<main class="kf">
+<a class="kf-back" href="./">← Full report</a>
+<p class="kf-date">Latest edition · figures updated November 30, 2026</p>
+<h1>How far along are robotaxis and humanoid robots in 2026?</h1>
+<div class="kt-hero"><p class="kf-fig tabnum">$11.9B</p><p class="kt-fig-label">humanoid funding in 2026 to Nov 23, vs $4.8B in all of 2025</p></div>
+<p class="kf-lead">Humanoid funding reached $11.9B in 2026 by Nov 23, versus $4.8B in all of 2025 (Dealroom). About 13,000 humanoids shipped in 2025, about 87% of them in China (Omdia). Waymo gave 15M rides in 2025 and runs about 500K a week in 15 commercial US markets; Tesla counts about 2M unsupervised robotaxi miles in Q3 2026.</p>
+<section class="kt-block">
+<h2>Robotaxis</h2>
+<div class="kt-wrap"><table class="kt-table"><thead><tr><th>Company</th><th>Scale</th><th>Footprint</th></tr></thead><tbody><tr><td>Waymo (Alphabet)</td><td class="kt-wrap-num">15M rides in 2025 · ~500K a week · $126B valuation</td><td>15 commercial US markets</td></tr><tr><td>Tesla</td><td class="kt-wrap-num">~18B FSD miles (Nov 2026) · ~2M unsupervised robotaxi miles (Q3 2026)</td><td>Austin since June 2025; Cybercab production from Q2 2026</td></tr><tr><td>Baidu Apollo Go</td><td class="kt-wrap-num">390M+ autonomous km (Oct 31, 2026)</td><td>30 cities; fully driverless commercial service in Dubai</td></tr><tr><td>Pony.ai</td><td class="kt-wrap-num">2,768 robotaxis (Sep 2026)</td><td>Shenzhen, Shanghai, Beijing, Guangzhou</td></tr><tr><td>WeRide</td><td class="kt-wrap-num">1,800+ robotaxis worldwide</td><td>~400 in the Middle East, fully driverless in Abu Dhabi and Dubai</td></tr><tr><td>Zoox (Amazon)</td><td class="kt-wrap-num">up to 2,500 a year for two years</td><td>first NHTSA commercial exemption for a vehicle with no steering wheel; paid rides start in Las Vegas</td></tr><tr><td>Wayve</td><td class="kt-wrap-num">$8.6B valuation</td><td>supervised Uber robotaxi rides in London since Sep 3, 2026</td></tr></tbody></table></div>
+</section>
+<section class="kt-block">
+<h2>Cost per mile</h2>
+<div class="kt-wrap kt-2"><table class="kt-table"><thead><tr><th>Service</th><th>Per mile</th></tr></thead><tbody><tr><td>Uber / Lyft</td><td class="kt-num">~$1.90</td></tr><tr><td>Waymo</td><td class="kt-num">$1.66–2.50</td></tr><tr><td>Tesla Robotaxi</td><td class="kt-num">$1.40</td></tr><tr><td>ARK at-scale projection</td><td class="kt-num">$0.25</td></tr></tbody></table></div>
+</section>
+<section class="kt-block">
+<h2>Humanoid robot makers</h2>
+<div class="kt-wrap"><table class="kt-table"><thead><tr><th>Company</th><th>Figure</th><th>Note</th></tr></thead><tbody><tr><td>Figure AI</td><td class="kt-num">$39B</td><td>valuation; no priced round since Sep 2025</td></tr><tr><td>Tesla Optimus</td><td class="kt-wrap-num">In production at Fremont</td><td>no deliveries</td></tr><tr><td>1X</td><td class="kt-num">~$6B</td><td>SoftBank talks</td></tr><tr><td>Apptronik</td><td class="kt-num">$935M+ raised</td><td></td></tr><tr><td>Neura Robotics</td><td class="kt-wrap-num">Up to $1.4B Series C</td><td></td></tr><tr><td>Unitree</td><td class="kt-wrap-num">5,511 shipped 2025</td><td>IPO Aug 2026</td></tr><tr><td>Agibot</td><td class="kt-wrap-num">5,100+ shipped 2025</td><td></td></tr><tr><td>Agility Robotics</td><td class="kt-wrap-num">Nasdaq: AGLT since Nov 2026</td><td>customers include GXO and Schaeffler</td></tr></tbody></table></div>
+<p class="kf-note">2025 humanoid shipments: about 13,000 units, China about 87% (Omdia, 13,318 units). Counterpoint and IDC put 2025 at 16,000–18,000.</p>
+</section>
+<section class="kt-block">
+<h2>Robot brains: the models behind physical AI</h2>
+<div class="kt-wrap"><table class="kt-table"><thead><tr><th>Company</th><th>Valuation</th><th>Raised</th></tr></thead><tbody><tr><td>Physical Intelligence</td><td class="kt-wrap-num">$5.6B, in talks at more than $11B</td><td>~$1.07B</td></tr><tr><td>Skild AI</td><td class="kt-num">$14B</td><td>$1.8B</td></tr><tr><td>Rhoda AI <span class="badge badge-dvc badge-sm">DVC</span></td><td class="kt-num">$1.7B</td><td>$450M</td></tr></tbody></table></div>
+<p class="kf-note">DVC marks DVC portfolio companies.</p>
+</section>
+<section class="kt-block">
+<h2>Autonomous trucking</h2>
+<div class="kt-wrap"><table class="kt-table"><thead><tr><th>Company</th><th>Scale</th><th>Note</th></tr></thead><tbody><tr><td>Aurora</td><td class="kt-wrap-num">500K+ commercial driverless miles</td><td>200 trucks by end Feb 2027; about $9M of 2026 revenue expected</td></tr><tr><td>Gatik</td><td class="kt-wrap-num">$600M contracted revenue</td><td>fully driverless trucks at commercial scale; 85,000 driverless orders</td></tr><tr><td>Kodiak</td><td class="kt-wrap-num">37 driverless trucks (Q3 2026)</td><td>first long-haul driverless lane: Dallas–Houston I-45</td></tr></tbody></table></div>
+</section>
+<section class="kt-block">
+<h2>Robot spending and factories</h2>
+<div class="kt-wrap kt-2"><table class="kt-table"><thead><tr><th>Figure</th><th>What it measures</th></tr></thead><tbody><tr><td class="kt-num">About $155B</td><td>of robots and robotic systems bought in 2025; the largest single buyer was defense and public safety</td></tr><tr><td class="kt-num">$15B</td><td>of venture capital buying the next robotics stack before it has revenue</td></tr><tr><td class="kt-num">59%</td><td>of manufacturers actively use smart manufacturing and 18% are in pilots (Rockwell’s 2026 survey of 1,560 manufacturers in 17 countries)</td></tr></tbody></table></div>
+</section>
+<a class="d-apply-inline" data-placement="topic-robotaxis-and-humanoid-robots" href="https://app.theoss.ai/invest?utm_source=state-of-ai&amp;utm_medium=report-topic-robotaxis-and-humanoid-robots&amp;utm_campaign=soai-nov-2026" target="_blank" rel="noopener"><span>DVC invests across the AI stack.</span><strong>Apply to invest with us →</strong></a>
+<section class="kf-more">
+<h2>More from State of AI</h2>
+<ul class="kf-topics">
+<li><a href="ai-stack-economics.html">Who makes money in AI? The AI stack in 2026</a></li><li><a href="ai-data-center-capex.html">How much is spent on AI data centers in 2026?</a></li><li><a href="ai-chip-market.html">How big is the AI chip market in 2026?</a></li><li><a href="ai-data-center-energy.html">How much electricity do data centers use, and who is powering AI?</a></li><li><a href="ai-model-lab-revenue.html">How much revenue do OpenAI, Anthropic and the other AI labs make?</a></li><li><a href="ai-application-revenue.html">How much revenue do AI applications make in 2026?</a></li><li><a href="ai-valuation-multiples.html">What revenue multiples do AI companies trade at in 2026?</a></li><li><a href="key-figures.html">State of AI in numbers: 14 key figures</a></li>
+</ul>
+</section>
+<div class="d-subscribe d-subscribe--inline" data-placement="topic-robotaxis-and-humanoid-robots"><div class="d-subscribe-copy"><p class="d-subscribe-title">We update this report as the market moves.</p><p class="d-subscribe-sub">Get each new edition by email.</p></div><form class="d-subscribe-form" novalidate><label class="d-sr" for="sub-email-topic-robotaxis-and-humanoid-robots">Email</label><input id="sub-email-topic-robotaxis-and-humanoid-robots" type="email" name="EMAIL" placeholder="you@company.com" autocomplete="email" required><div class="d-hp-wrap" aria-hidden="true"><input class="d-hp" type="text" name="b_8e1abc47a24dbf1b221ae3782_f1fd16d180" tabindex="-1" value="" autocomplete="off"></div><button type="submit">Get updates</button></form><p class="d-subscribe-fine">One email per edition. Unsubscribe anytime. <a href="https://dvc.ai/privacy" target="_blank" rel="noopener">Privacy</a></p><p class="d-subscribe-status" role="status" aria-live="polite"></p></div>
+<details class="kt-sources"><summary>Sources</summary><ul><li>Waymo; Tesla Q3 2026 Update (Oct 21, 2026); Baidu Q3 2026 results (Nov 16, 2026); Pony.ai Q3 2026 results (Nov 18, 2026); WeRide Q2 2026 results; NHTSA and Zoox; Wayve and Reuters.</li><li>ARK Invest, Waymo, Tesla, 2025–2026.</li><li>Aurora Q3 2026 shareholder letter (Oct 28, 2026); Gatik, FreightWaves, Aug 2026; Kodiak Q3 2026 results (Nov 5, 2026).</li><li>Every figure on this page is from <a href="./#sec-physical">chapter 6, Robotics / Physical</a> of the report, which lists its sources.</li></ul></details>
+<p class="kf-cite">Published by Davidovs Venture Collective (DVC). Cite as: DVC, State of AI, November 2026, <span style="white-space:nowrap">state-of-ai.dvc.ai</span>. <a href="./">Read the full report</a></p>
+</main>
+</body>
+</html>

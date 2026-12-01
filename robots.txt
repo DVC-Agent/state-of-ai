@@ -1,0 +1,7 @@
+# State of AI by Davidovs Venture Collective (DVC). Search engines and AI assistants are welcome to read and cite it.
+User-agent: *
+# Search engines and AI assistants may show and quote the report; no preference is stated on model training.
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+
+Sitemap: https://state-of-ai.dvc.ai/sitemap.xml

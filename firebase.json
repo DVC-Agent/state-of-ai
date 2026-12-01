@@ -12,7 +12,9 @@
       "qa-full/**",
       "**/*.bak",
       "**/.DS_Store",
-      "_d-build/**"
+      "_d-build/**",
+      "**/five-years.*",
+      "**/assets/five-years/**"
     ],
     "headers": [
       {
@@ -21,6 +23,15 @@
           {
             "key": "Cache-Control",
             "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/versions/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
           }
         ]
       }

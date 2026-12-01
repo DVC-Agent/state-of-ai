@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html class="design-d" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI data center capex 2026: about $1.1T across all buyers | DVC</title>
+<meta content="2026 data-centre capex of about $1.1T, buyer by buyer: Amazon, Alphabet, Microsoft, Meta, Oracle, xAI, CoreWeave, Nebius and China; where the money goes and what the clouds earn. State of AI by DVC, updated November 30, 2026." name="description"/>
+<link href="https://state-of-ai.dvc.ai/ai-data-center-capex.html" rel="canonical"/>
+<meta content="Davidovs Venture Collective (DVC)" name="author"/>
+<meta content="article" property="og:type"/>
+<meta content="DVC State of AI" property="og:site_name"/>
+<meta content="AI data center capex 2026: about $1.1T across all buyers | DVC" property="og:title"/>
+<meta content="2026 data-centre capex of about $1.1T, buyer by buyer: Amazon, Alphabet, Microsoft, Meta, Oracle, xAI, CoreWeave, Nebius and China; where the money goes and what the clouds earn. State of AI by DVC, updated November 30, 2026." property="og:description"/>
+<meta content="https://state-of-ai.dvc.ai/ai-data-center-capex.html" property="og:url"/>
+<meta content="https://state-of-ai.dvc.ai/share-card-2026-11.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="2026-11-30" property="article:modified_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="brand.css?v=20261119-visual" rel="stylesheet"/>
+<link href="design-d.css?v=d24" rel="stylesheet"/>
+<style>
+html.design-d body { margin: 0; }
+.kf { max-width: 1440px; margin: 0 auto; padding: 56px 40px 96px; box-sizing: border-box; }
+.kf a { color: var(--d-blue); text-underline-offset: 3px; }
+.kf-back { font: 500 16px/24px var(--d-font); }
+.kf-date { font: 500 14px/20px var(--d-font); color: var(--d-text2); margin: 72px 0 0; }
+.kf h1 { font: 400 80px/84px var(--d-font); letter-spacing: -.02em; margin: 24px 0; }
+.kf-lead { font: 400 24px/32px var(--d-font); max-width: 900px; margin: 0 0 56px; }
+.kf-list { border-top: 1px solid var(--d-navy); }
+.kf-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 40px; padding: 32px 0; border-bottom: 1px solid var(--d-line); scroll-margin-top: 24px; }
+.kf-item h2 { font: 500 24px/30px var(--d-font); margin: 0; }
+.kf-fig { font: 400 56px/60px var(--d-font); letter-spacing: -.02em; margin: 0 0 12px; }
+.kf-a { font: 400 18px/28px var(--d-font); margin: 0; max-width: 760px; }
+.kf-note { font: 400 14px/20px var(--d-font); color: var(--d-text2); margin: 12px 0 0; max-width: 760px; }
+.kf-rank { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; max-width: 760px; counter-reset: r; }
+.kf-rank li { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--d-line); font: 400 18px/28px var(--d-font); counter-increment: r; }
+.kf-rank li > span::before { content: counter(r, decimal-leading-zero); color: var(--d-text2); font-size: 14px; margin-right: 12px; }
+.kf-rank strong { font-weight: 500; white-space: nowrap; }
+.kf-rank .badge-dvc { margin-left: 8px; vertical-align: 2px; }
+.kf-more { margin: 72px 0 0; }
+.kf-more h2 { font: 500 24px/30px var(--d-font); margin: 0 0 16px; }
+.kf-chapters { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 40px; border-top: 1px solid var(--d-navy); }
+.kf-chapters li { padding: 12px 0; border-bottom: 1px solid var(--d-line); font: 400 18px/28px var(--d-font); }
+.kf-chapters span { color: var(--d-text2); font-size: 14px; margin-right: 12px; }
+.kf-cite { font: 400 14px/20px var(--d-font); color: var(--d-text2); margin: 40px 0 0; max-width: 900px; }
+.kf .d-subscribe { margin-top: 56px; }
+.kf .d-apply-inline { margin-top: 56px; }
+.kf-topics { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; border-top: 1px solid var(--d-navy); }
+.kf-topics li { padding: 12px 0; border-bottom: 1px solid var(--d-line); font: 400 18px/28px var(--d-font); }
+.kt-hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin: 0 0 24px; }
+.kt-hero .kf-fig { margin: 0; font-size: 80px; line-height: 84px; }
+.kt-fig-label { font: 400 18px/28px var(--d-font); color: var(--d-text2); margin: 0; }
+.kt-block { margin: 64px 0 0; }
+.kt-block > h2 { font: 500 32px/40px var(--d-font); margin: 0 0 20px; }
+.kt-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--d-navy); }
+.kt-table { width: 100%; border-collapse: collapse; font: 400 17px/26px var(--d-font); }
+.kt-table th { text-align: left; font: 500 14px/20px var(--d-font); color: var(--d-text2); padding: 12px 24px 12px 0; border-bottom: 1px solid var(--d-line); white-space: nowrap; }
+.kt-table td { padding: 12px 24px 12px 0; border-bottom: 1px solid var(--d-line); vertical-align: top; }
+.kt-table td:first-child { font-weight: 500; }
+.kt-table td.kt-num { font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kt-table td.kt-wrap-num { font-weight: 500; font-variant-numeric: tabular-nums; }
+.kt-table .badge-dvc { margin-left: 8px; vertical-align: 2px; }
+.kt-wrap.kt-2 { max-width: 900px; }
+.kt-wrap.kt-wide .kt-table { min-width: 760px; }
+.kt-items { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; border-top: 1px solid var(--d-navy); }
+.kt-items li { padding: 12px 0; border-bottom: 1px solid var(--d-line); font: 400 18px/28px var(--d-font); }
+.kt-items .badge-dvc { margin-left: 8px; vertical-align: 2px; }
+.kt-sources { margin: 56px 0 0; font: 400 14px/20px var(--d-font); color: var(--d-text2); }
+.kt-sources summary { cursor: pointer; font: 500 16px/24px var(--d-font); color: var(--d-navy); }
+.kt-sources ul { margin: 12px 0 0; padding-left: 20px; max-width: 900px; }
+.kt-sources li { margin: 4px 0; }
+@media (max-width: 800px) {
+  .kt-hero .kf-fig { font-size: 52px; line-height: 56px; }
+  .kt-block { margin-top: 48px; }
+  .kt-block > h2 { font-size: 24px; line-height: 30px; }
+  .kt-table { font-size: 16px; line-height: 24px; }
+  .kf-topics, .kt-items { grid-template-columns: minmax(0, 1fr); }
+  .kf { padding: 32px 16px 64px; }
+  .kf-date { margin-top: 40px; }
+  .kf h1 { font-size: 44px; line-height: 48px; }
+  .kf-lead { font-size: 20px; line-height: 28px; margin-bottom: 40px; }
+  .kf-item { grid-template-columns: minmax(0, 1fr); padding: 24px 0; }
+  .kf-fig { font-size: 40px; line-height: 44px; }
+  .kf-rank, .kf-chapters { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://dvc.ai/#organization", "name": "Davidovs Venture Collective", "alternateName": "DVC", "url": "https://dvc.ai/"}, {"@type": "Article", "@id": "https://state-of-ai.dvc.ai/ai-data-center-capex.html", "url": "https://state-of-ai.dvc.ai/ai-data-center-capex.html", "mainEntityOfPage": "https://state-of-ai.dvc.ai/ai-data-center-capex.html", "headline": "How much is spent on AI data centers in 2026?", "name": "AI data center capex 2026: about $1.1T across all buyers | DVC", "description": "2026 data-centre capex of about $1.1T, buyer by buyer: Amazon, Alphabet, Microsoft, Meta, Oracle, xAI, CoreWeave, Nebius and China; where the money goes and what the clouds earn. State of AI by DVC, updated November 30, 2026.", "inLanguage": "en", "dateModified": "2026-11-30", "image": "https://state-of-ai.dvc.ai/share-card-2026-11.png", "author": {"@id": "https://dvc.ai/#organization"}, "publisher": {"@id": "https://dvc.ai/#organization"}, "isPartOf": {"@id": "https://state-of-ai.dvc.ai/#website"}, "isBasedOn": {"@id": "https://state-of-ai.dvc.ai/#report"}, "isAccessibleForFree": true}]}</script>
+<script src="analytics.js?v=a7"></script>
+<script defer src="subscribe.js?v=s3"></script>
+</head>
+<body>
+<main class="kf">
+<a class="kf-back" href="./">← Full report</a>
+<p class="kf-date">Latest edition · figures updated November 30, 2026</p>
+<h1>How much is spent on AI data centers in 2026?</h1>
+<div class="kt-hero"><p class="kf-fig tabnum">$1.1T</p><p class="kt-fig-label">2026 data-centre capex, all buyers</p></div>
+<p class="kf-lead">Data-centre capex in 2026 is about $1.1T across all buyers, by DVC’s count. The top four, Amazon, Alphabet, Microsoft and Meta, spend about $730B, up from $224B in 2024. About 55–60% of AI data-centre capex buys accelerators, servers and networking (Bernstein); the rest is buildings, power and cooling.</p>
+<section class="kt-block">
+<h2>Who spends it</h2>
+<div class="kt-wrap"><table class="kt-table"><thead><tr><th>Buyer</th><th>2026 capex</th><th>Note</th></tr></thead><tbody><tr><td>Amazon</td><td class="kt-num">~$220B</td><td></td></tr><tr><td>Alphabet</td><td class="kt-num">$195–205B</td><td></td></tr><tr><td>Microsoft</td><td class="kt-num">~$170B</td><td></td></tr><tr><td>Meta</td><td class="kt-num">$135–145B</td><td></td></tr><tr><td>Oracle</td><td class="kt-num">~$70B</td><td>fiscal year to May 2027, net of customer prepayments</td></tr><tr><td>xAI</td><td class="kt-num">~$68B</td><td>DVC estimate from SpaceX filings</td></tr><tr><td>CoreWeave</td><td class="kt-num">$37–39B</td><td></td></tr><tr><td>Nebius</td><td class="kt-num">~$27B</td><td></td></tr><tr><td>China</td><td class="kt-num">~$167B</td><td>13 listed firms ~$139B per Rhodium; ByteDance ~$28B per press reports</td></tr></tbody></table></div>
+<p class="kf-note">DVC count of 2026 data-centre capex, all buyers. Top four: guidance midpoints after the Q3 calls; total capex, not only AI. Not counted: private neoclouds such as Crusoe and Lambda, Gulf and other sovereign projects, data-centre developers, enterprises’ own data centres.</p>
+</section>
+<section class="kt-block">
+<h2>The top four, year by year</h2>
+<div class="kt-wrap kt-2"><table class="kt-table"><thead><tr><th>Year</th><th>Capex</th></tr></thead><tbody><tr><td>2024</td><td class="kt-num">$224B</td></tr><tr><td>2025</td><td class="kt-num">~$402–410B</td></tr><tr><td>2026, estimate</td><td class="kt-wrap-num">$730B mid / up to ~$740B</td></tr></tbody></table></div>
+</section>
+<section class="kt-block">
+<h2>Where AI data-centre capex goes</h2>
+<div class="kt-wrap kt-2"><table class="kt-table"><thead><tr><th>Cost pool</th><th>Share</th></tr></thead><tbody><tr><td>Accelerators (GPUs, custom chips)</td><td class="kt-num">39%</td></tr><tr><td>Power and mechanical</td><td class="kt-num">~33%</td></tr><tr><td>Networking</td><td class="kt-num">~13%</td></tr><tr><td>Cooling</td><td class="kt-num">~4%</td></tr><tr><td>CPUs</td><td class="kt-num">~3%</td></tr></tbody></table></div>
+<p class="kf-note">Bernstein, Nov 2025; the rest is land, shell and fit-out. Epoch AI (May 2026) puts all IT hardware at 69% of upfront cost.</p>
+</section>
+<section class="kt-block">
+<h2>What the clouds earn</h2>
+<div class="kt-wrap kt-wide"><table class="kt-table"><thead><tr><th>Cloud</th><th>Operating margin</th><th>Operating income / revenue</th><th>Period</th></tr></thead><tbody><tr><td>AWS</td><td class="kt-num">35.4%</td><td>$45.6B / $128.7B</td><td>FY2025</td></tr><tr><td>Microsoft Intelligent Cloud</td><td class="kt-num">41.4%</td><td>$57.0B / $137.8B</td><td>FY26</td></tr><tr><td>Google Cloud</td><td class="kt-num">23.7%</td><td>$13.9B / $58.7B</td><td>FY2025; ~36% in Q3’26</td></tr><tr><td>CoreWeave</td><td class="kt-num">6%</td><td>68% gross margin on $3.7B of revenue</td><td>Q3 2026</td></tr></tbody></table></div>
+<p class="kf-note">Segment operating margins from company filings.</p>
+</section>
+<section class="kt-block">
+<h2>Where a GPU-cloud dollar goes: CoreWeave, Q3 2026, on $3.66B of revenue</h2>
+<div class="kt-wrap kt-2"><table class="kt-table"><thead><tr><th>Cost</th><th>Share of revenue</th></tr></thead><tbody><tr><td>Depreciation</td><td class="kt-num">52%</td></tr><tr><td>Rent, power, facilities</td><td class="kt-num">32%</td></tr><tr><td>Operating profit</td><td class="kt-num">6%</td></tr><tr><td>Net interest</td><td class="kt-num">23%</td></tr></tbody></table></div>
+<p class="kf-note">Interest is larger than operating profit, so the quarter closed with a $709M net loss. CoreWeave Q3 2026 results, Nov 10.</p>
+</section>
+<section class="kt-block">
+<h2>Hyperscaler depreciation changes</h2>
+<div class="kt-wrap kt-2"><table class="kt-table"><thead><tr><th>Company</th><th>Depreciation period</th></tr></thead><tbody><tr><td>Microsoft</td><td class="kt-num">4yr → 6yr</td></tr><tr><td>Alphabet</td><td class="kt-num">4yr → 6yr</td></tr><tr><td>Amazon</td><td class="kt-wrap-num">4→5→6yr, reversed subset to 5yr</td></tr><tr><td>Meta</td><td class="kt-num">→ 5.5yr</td></tr><tr><td>CoreWeave</td><td class="kt-num">5yr → 6yr</td></tr></tbody></table></div>
+<p class="kf-note">Expense timing, not cash savings.</p>
+</section>
+<a class="d-apply-inline" data-placement="topic-ai-data-center-capex" href="https://app.theoss.ai/invest?utm_source=state-of-ai&amp;utm_medium=report-topic-ai-data-center-capex&amp;utm_campaign=soai-nov-2026" target="_blank" rel="noopener"><span>DVC invests across the AI stack.</span><strong>Apply to invest with us →</strong></a>
+<section class="kf-more">
+<h2>More from State of AI</h2>
+<ul class="kf-topics">
+<li><a href="ai-stack-economics.html">Who makes money in AI? The AI stack in 2026</a></li><li><a href="ai-chip-market.html">How big is the AI chip market in 2026?</a></li><li><a href="ai-data-center-energy.html">How much electricity do data centers use, and who is powering AI?</a></li><li><a href="ai-model-lab-revenue.html">How much revenue do OpenAI, Anthropic and the other AI labs make?</a></li><li><a href="ai-application-revenue.html">How much revenue do AI applications make in 2026?</a></li><li><a href="ai-valuation-multiples.html">What revenue multiples do AI companies trade at in 2026?</a></li><li><a href="robotaxis-and-humanoid-robots.html">How far along are robotaxis and humanoid robots in 2026?</a></li><li><a href="key-figures.html">State of AI in numbers: 14 key figures</a></li>
+</ul>
+</section>
+<div class="d-subscribe d-subscribe--inline" data-placement="topic-ai-data-center-capex"><div class="d-subscribe-copy"><p class="d-subscribe-title">We update this report as the market moves.</p><p class="d-subscribe-sub">Get each new edition by email.</p></div><form class="d-subscribe-form" novalidate><label class="d-sr" for="sub-email-topic-ai-data-center-capex">Email</label><input id="sub-email-topic-ai-data-center-capex" type="email" name="EMAIL" placeholder="you@company.com" autocomplete="email" required><div class="d-hp-wrap" aria-hidden="true"><input class="d-hp" type="text" name="b_8e1abc47a24dbf1b221ae3782_f1fd16d180" tabindex="-1" value="" autocomplete="off"></div><button type="submit">Get updates</button></form><p class="d-subscribe-fine">One email per edition. Unsubscribe anytime. <a href="https://dvc.ai/privacy" target="_blank" rel="noopener">Privacy</a></p><p class="d-subscribe-status" role="status" aria-live="polite"></p></div>
+<details class="kt-sources"><summary>Sources</summary><ul><li>Every figure on this page is from <a href="./#sec-stack">chapter 1, AI stack</a> of the report, which lists its sources.</li></ul></details>
+<p class="kf-cite">Published by Davidovs Venture Collective (DVC). Cite as: DVC, State of AI, November 2026, <span style="white-space:nowrap">state-of-ai.dvc.ai</span>. <a href="./">Read the full report</a></p>
+</main>
+</body>
+</html>
